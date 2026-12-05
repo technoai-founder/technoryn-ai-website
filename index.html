@@ -1,0 +1,788 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-site-verification" content="9y2kM-PRw_kVeHj2KI2q3S3xHmRziYt07Y-T9y9muWU" />
+
+  <meta name="description" content="TECHNORYN AI — Building Intelligence. Engineering Tomorrow. Intelligent software, AI applications and automation solutions.">
+
+  <meta name="theme-color" content="#f4eee5">
+
+  <title>TECHNORYN AI | Building Intelligence</title>
+
+  <style>
+    :root {
+      --cream: #f4eee5;
+      --white: #fffdf9;
+      --beige: #e7dbcc;
+      --taupe: #b7a18b;
+      --brown: #756252;
+      --dark: #30271f;
+      --muted: #81776e;
+      --border: #e7ded4;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behaviour: smooth;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--white);
+      color: var(--dark);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+      height: 82px;
+      padding: 0 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255,253,249,.96);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-family: Georgia, serif;
+      font-size: 24px;
+      letter-spacing: 2px;
+      font-weight: bold;
+    }
+
+    .brand span {
+      color: var(--brown);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--dark);
+    }
+
+    .nav-contact {
+      padding: 10px 19px;
+      border: 1px solid var(--dark);
+      color: var(--dark);
+    }
+
+    .menu-button {
+      display: none;
+      background: none;
+      border: 0;
+      font-size: 26px;
+      color: var(--dark);
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 100px 8% 95px;
+      min-height: 620px;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      align-items: center;
+      gap: 55px;
+      background:
+        radial-gradient(ellipse at 90% 10%, #e8ded1 0%, transparent 42%),
+        var(--cream);
+      overflow: hidden;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--brown);
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(48px, 6vw, 78px);
+      font-weight: normal;
+      line-height: 1.08;
+      letter-spacing: -2px;
+      margin: 24px 0;
+    }
+
+    .hero h1 em {
+      color: var(--brown);
+      font-weight: normal;
+    }
+
+    .hero-description {
+      max-width: 470px;
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 32px;
+    }
+
+    .primary-button {
+      display: inline-block;
+      background: var(--dark);
+      color: white;
+      padding: 14px 25px;
+      font-size: 13px;
+      letter-spacing: .5px;
+      transition: .3s;
+    }
+
+    .primary-button:hover {
+      background: var(--brown);
+      transform: translateY(-2px);
+    }
+
+    .hero-note {
+      margin-top: 27px;
+      font-family: Georgia, serif;
+      font-style: italic;
+      color: var(--brown);
+      font-size: 14px;
+    }
+
+    /* HERO SHOWCASE */
+
+    .showcase {
+      position: relative;
+      min-height: 410px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .showcase-window {
+      width: 100%;
+      max-width: 530px;
+      background: var(--white);
+      border: 9px solid #30271f;
+      border-radius: 13px;
+      overflow: hidden;
+      box-shadow: 0 25px 65px #57432c25;
+      position: relative;
+      z-index: 2;
+    }
+
+    .window-top {
+      height: 45px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 18px;
+      border-bottom: 1px solid var(--border);
+      font-family: Georgia, serif;
+      font-size: 13px;
+    }
+
+    .window-dots {
+      color: var(--taupe);
+      letter-spacing: 4px;
+    }
+
+    .window-content {
+      min-height: 280px;
+      padding: 30px 27px;
+      background:
+        radial-gradient(circle at 85% 20%, #e7dbcc 0%, transparent 45%),
+        #faf7f1;
+    }
+
+    .window-label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--brown);
+    }
+
+    .window-content h2 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      font-size: 39px;
+      line-height: 1.15;
+      margin: 17px 0;
+      max-width: 270px;
+    }
+
+    .window-content p {
+      font-size: 11px;
+      color: var(--muted);
+      max-width: 250px;
+    }
+
+    .window-decoration {
+      height: 80px;
+      width: 145px;
+      margin-top: 20px;
+      border-radius: 50% 50% 0 0;
+      background: linear-gradient(140deg, #cdb9a2, #ede4d8);
+    }
+
+    .floating-note {
+      position: absolute;
+      right: -15px;
+      bottom: 0;
+      z-index: 3;
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 17px 22px;
+      box-shadow: 0 10px 30px #57432c12;
+      font-family: Georgia, serif;
+      font-size: 16px;
+    }
+
+    /* SHARED SECTIONS */
+
+    .section {
+      padding: 95px 8%;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 13px;
+    }
+
+    .section-heading h2 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      font-size: clamp(32px, 4vw, 46px);
+      letter-spacing: -1px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 12px;
+    }
+
+    /* ABOUT */
+
+    .about {
+      text-align: center;
+      background: var(--white);
+    }
+
+    .about-text {
+      max-width: 750px;
+      margin: auto;
+      font-family: Georgia, serif;
+      font-size: 21px;
+      line-height: 1.9;
+      color: var(--muted);
+    }
+
+    .about-text strong {
+      color: var(--dark);
+      font-weight: normal;
+    }
+
+    /* SERVICES */
+
+    .services {
+      background: var(--cream);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      padding: 32px 27px;
+      min-height: 220px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      transition: .3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px #57432c12;
+    }
+
+    .service-number {
+      font-family: Georgia, serif;
+      font-size: 14px;
+      color: var(--taupe);
+      margin-bottom: 30px;
+    }
+
+    .service-card h3 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      font-size: 23px;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* PRODUCTS */
+
+    .products {
+      text-align: center;
+    }
+
+    .product-panel {
+      max-width: 850px;
+      margin: auto;
+      padding: 55px 25px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+    }
+
+    .product-panel h3 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      font-size: 31px;
+      margin: 15px 0;
+    }
+
+    .product-panel p {
+      max-width: 550px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .product-status {
+      display: inline-block;
+      border: 1px solid var(--taupe);
+      padding: 7px 14px;
+      margin-top: 25px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--brown);
+    }
+
+    /* CONTACT */
+
+    .contact {
+      background: var(--dark);
+      color: var(--white);
+      text-align: center;
+      padding: 85px 8%;
+    }
+
+    .contact .eyebrow {
+      color: var(--taupe);
+    }
+
+    .contact h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(34px, 5vw, 52px);
+      font-weight: normal;
+      margin: 15px 0;
+    }
+
+    .contact p {
+      color: #c5b9ac;
+      font-size: 14px;
+      margin-bottom: 27px;
+    }
+
+    .contact-button {
+      display: inline-block;
+      background: var(--cream);
+      color: var(--dark);
+      padding: 13px 25px;
+      font-size: 13px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 30px 8%;
+      background: #241e19;
+      color: #bdb1a5;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+
+    footer strong {
+      font-family: Georgia, serif;
+      letter-spacing: 1px;
+      color: white;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 800px) {
+      .navbar {
+        height: 72px;
+        padding: 0 6%;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        z-index: 10;
+        top: 72px;
+        left: 0;
+        right: 0;
+        padding: 25px 7%;
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 75px 7%;
+        gap: 35px;
+      }
+
+      .hero h1 {
+        font-size: 53px;
+      }
+
+      .showcase {
+        min-height: 340px;
+      }
+
+      .window-content {
+        min-height: 240px;
+      }
+
+      .floating-note {
+        right: 0;
+      }
+
+      .section {
+        padding: 75px 7%;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-text {
+        font-size: 18px;
+      }
+
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* SUBTLE ENTRANCE */
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-copy, .showcase {
+        animation: appear .8s ease both;
+      }
+
+      @keyframes appear {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    }
+  </style>
+  <link rel="icon" type="image/png"
+ href="/technoryn-ai-favicon.png">  
+  <link rel="icon" type="image/png" href="/technoryn-ai-favicon.png">
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T2R5GC8GX6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T2R5GC8GX6');
+</script>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <header class="navbar">
+    <a href="#" class="brand">TECHNORYN <span>AI</span></a>
+
+    <button class="menu-button" id="menuButton"
+      aria-label="Toggle navigation" aria-expanded="false">
+      ☰
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="projects.html">Projects</a>
+      <a href="https://creator.technorynai.us.ci/">Creator Studio</a>
+      <a href="#contact"
+        class="nav-contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+      <div class="hero-copy">
+        <div class="eyebrow">
+          ARTIFICIAL INTELLIGENCE · TECHNOLOGY
+        </div>
+
+        <h1>
+          Building Intelligence.<br>
+          <em>Engineering Tomorrow.</em>
+        </h1>
+
+        <p class="hero-description">
+          We are an emerging technology venture focused on
+          intelligent software, AI-powered applications and
+          meaningful automation solutions for a smarter future.
+        </p>
+
+        <a href="#services" class="primary-button">
+          Discover What We Do &nbsp; →
+        </a>
+
+        <div class="hero-note">
+          Thoughtful technology. Meaningful possibilities.
+        </div>
+      </div>
+
+      <!-- ABSTRACT TECHNOLOGY SHOWCASE -->
+
+      <div class="showcase">
+
+        <div class="showcase-window">
+
+          <div class="window-top">
+            <strong>TECHNORYN AI</strong>
+            <span class="window-dots">● ● ●</span>
+          </div>
+
+          <div class="window-content">
+            <div class="window-label">
+              INTELLIGENCE FOR TOMORROW
+            </div>
+
+            <h2>Technology with purpose.</h2>
+
+            <p>
+              Exploring intelligent solutions through
+              thoughtful engineering and innovation.
+            </p>
+
+            <div class="window-decoration"></div>
+          </div>
+
+        </div>
+
+        <div class="floating-note">
+          Innovation, thoughtfully designed.
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="section about" id="about">
+
+      <div class="section-heading">
+        <div class="eyebrow">WHO WE ARE</div>
+        <h2>Ideas into Intelligence</h2>
+        <p>Our approach to building meaningful technology.</p>
+      </div>
+
+      <p class="about-text">
+        <strong>TECHNORYN AI</strong> is an emerging technology
+        venture dedicated to exploring and developing intelligent
+        software, practical artificial intelligence applications
+        and automation solutions that address real-world needs.
+      </p>
+
+    </section>
+
+    <!-- SERVICES -->
+
+    <section class="section services" id="services">
+
+      <div class="section-heading">
+        <div class="eyebrow">OUR CAPABILITIES</div>
+        <h2>What We Do</h2>
+        <p>Technology designed around real-world possibilities.</p>
+      </div>
+
+      <div class="service-grid">
+
+        <article class="service-card">
+          <div class="service-number">01 / AI</div>
+          <h3>AI Solutions</h3>
+          <p>
+            Intelligent assistants and AI-powered applications
+            designed to make digital experiences more useful.
+          </p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-number">02 / DIGITAL</div>
+          <h3>Web Development</h3>
+          <p>
+            Thoughtfully designed websites and digital
+            experiences with clarity and functionality.
+          </p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-number">03 / AUTOMATION</div>
+          <h3>Smart Automation</h3>
+          <p>
+            Practical automation concepts that simplify
+            repetitive tasks and everyday workflows.
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- PRODUCTS -->
+
+    <section class="section products" id="products">
+
+      <div class="section-heading">
+        <div class="eyebrow">WHAT WE ARE BUILDING</div>
+        <h2>Ideas in Development</h2>
+        <p>Our journey towards useful intelligent products.</p>
+      </div>
+
+      <div class="product-panel">
+        <div class="eyebrow">THE NEXT CHAPTER</div>
+
+        <h3>Innovation starts with an idea.</h3>
+
+        <p>
+          We are working towards developing intelligent
+          digital products and practical AI experiences.
+          More details will be shared as our projects develop.
+        </p>
+
+        <div class="product-status">
+          EARLY DEVELOPMENT
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="contact" id="contact">
+
+      <div class="eyebrow">LET'S CONNECT</div>
+
+      <h2>Let's Build Tomorrow.</h2>
+
+      <p>
+        Have an idea or a potential collaboration in mind?
+        We'd be pleased to hear from you.
+      </p>
+
+      <a href="mailto:technorynai@gmail.com">
+        subject=TECHNORYN%20AI%20Enquiry"
+        class="contact-button">
+  Email TECHNORYN AI
+      </a>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <strong>TECHNORYN AI</strong>
+
+    <span>
+      © 2026 TECHNORYN AI. All rights reserved.
+    </span>
+
+    <span>
+      Building Intelligence. Engineering Tomorrow.
+    </span>
+    <div class="footer-links">
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="terms.html">Terms &amp; Conditions</a>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", isOpen);
+      menuButton.textContent = isOpen ? "×" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.textContent = "☰";
+      });
+    });
+  </script>
+
+</body>
+  </html>
+  
