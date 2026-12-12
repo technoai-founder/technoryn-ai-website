@@ -473,6 +473,24 @@ to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.tr-person-panel,.tr-armed .tr-leadership-head,.tr-armed .tr-closing-line,.tr-layer,.tr-emblem path{transition:none!important}.tr-layer-flags{animation:none}.tr-armed .tr-person-panel:not(.is-in){opacity:1;--ty:0px}.tr-armed .tr-leadership-head,.tr-armed .tr-closing-line{opacity:1;transform:none}.tr-armed .tr-person-panel:not(.is-in) .tr-emblem path{stroke-dashoffset:0}}
 </style>
 
+
+<style id="tr-global-winter-theme">
+/* Global winter atmosphere: backgrounds only; all existing copy and text styling stay intact. */
+html,body,.viewport{background:#071326}
+.screen{z-index:3}
+#tr-global-winter{position:fixed;inset:0;width:100%;height:100%;z-index:1;display:block;pointer-events:none;opacity:0;transition:opacity 900ms ease;mix-blend-mode:screen}
+main.viewport>.content-section,main.viewport>.vision-section,main.viewport>.site-footer{position:relative;z-index:2}
+.content-section{background:linear-gradient(145deg,rgba(8,20,43,.88) 0%,rgba(10,27,55,.84) 55%,rgba(6,17,37,.9) 100%)}
+.content-section.alt{background:radial-gradient(ellipse at 78% 0%,rgba(154,185,225,.14),transparent 52%),linear-gradient(145deg,rgba(14,31,60,.86) 0%,rgba(8,22,47,.88) 100%)}
+#about.content-section.alt{background:radial-gradient(ellipse at 50% 0%,rgba(169,193,225,.16),transparent 55%),linear-gradient(145deg,rgba(12,27,54,.86),rgba(7,18,39,.9))}
+.founder-panel,.approach-panel,.service-card,.product-card{background:linear-gradient(145deg,rgba(216,228,244,.96) 0%,rgba(185,204,228,.94) 100%)}
+.service-card:hover,.product-card:hover{background:linear-gradient(145deg,#e4edf8 0%,#c8d8ed 100%)}
+.vision-section{background:radial-gradient(ellipse at 50% 42%,rgba(146,176,218,.2),transparent 62%),linear-gradient(145deg,rgba(10,27,56,.91),rgba(5,16,36,.94))}
+.connect-link{background:#d9e5f4}
+.site-footer{background:linear-gradient(180deg,rgba(5,17,38,.94),rgba(3,11,27,.97))}
+@media(prefers-reduced-motion:reduce){#tr-global-winter{transition:none}}
+</style>
+
 </head>
 <body>
 <main class="viewport">
@@ -533,6 +551,8 @@ Explore practical creativity and useful technology, designed with purpose.</p>
     </section>
   </section>
 
+
+  <canvas id="tr-global-winter" aria-hidden="true"></canvas>
 
   <section class="content-section alt" id="about">
     <div class="content-inner">
@@ -833,6 +853,65 @@ Explore practical creativity and useful technology, designed with purpose.</p>
   })},{threshold:.2,rootMargin:"60px 0px"});
   panels.forEach(function(el){io.observe(el)});
   setTimeout(function(){panels.forEach(function(el){if(!el.classList.contains("is-in")&&el.getBoundingClientRect().top<innerHeight)el.classList.add("is-in")})},2500);
+})();
+</script>
+
+
+<script id="tr-global-winter-animation">
+(function(){
+  var canvas=document.getElementById("tr-global-winter");
+  if(!canvas)return;
+  var ctx=canvas.getContext("2d");
+  if(!ctx)return;
+  var w=0,h=0,dpr=1,flakes=[],raf=0,visible=false,reduced=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var TAU=Math.PI*2,last=0;
+  function random(seed){var x=seed>>>0;return function(){x=(x*1664525+1013904223)>>>0;return x/4294967296}}
+  function resize(){
+    dpr=Math.min(window.devicePixelRatio||1,1.5);w=window.innerWidth;h=window.innerHeight;
+    canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    var rnd=random(20261212),count=w<650?58:112;flakes=[];
+    for(var i=0;i<count;i++)flakes.push({x:rnd()*w,y:rnd()*h,z:.25+rnd()*.75,r:.7+rnd()*1.9,phase:rnd()*TAU,drift:7+rnd()*19,speed:9+rnd()*20});
+    paint(0);
+  }
+  function paint(t){
+    ctx.clearRect(0,0,w,h);
+    /* Distant, softly layered alpine ridges. */
+    function ridge(base,amp,seed,colour){
+      var rnd=random(seed),ph=[],freq=[],a=[];
+      for(var k=0;k<4;k++){ph.push(rnd()*TAU);freq.push((1.4+k*1.2)*TAU/w);a.push(amp/(1+k*.8))}
+      ctx.beginPath();ctx.moveTo(0,h);
+      for(var x=0;x<=w;x+=5){var y=base;for(var j=0;j<4;j++)y-=a[j]*(1-Math.abs(Math.sin(x*freq[j]+ph[j])));ctx.lineTo(x,y)}
+      ctx.lineTo(w,h);ctx.closePath();ctx.fillStyle=colour;ctx.fill();
+    }
+    ridge(h*.79,h*.17,7,"rgba(143,169,205,.12)");
+    ridge(h*.87,h*.13,19,"rgba(171,193,221,.12)");
+    if(reduced){
+      flakes.forEach(function(f){ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,TAU);ctx.fillStyle="rgba(245,249,255,.45)";ctx.fill()});
+      return;
+    }
+    flakes.forEach(function(f){
+      var y=(f.y+t*f.speed*f.z)%(h+18)-9;
+      var x=f.x+Math.sin(t*.45+f.phase)*f.drift*f.z;
+      ctx.beginPath();ctx.arc(x,y,f.r*f.z,0,TAU);
+      ctx.fillStyle="rgba(246,250,255,"+(.22+.48*f.z)+")";ctx.fill();
+      if(f.z>.78){ctx.beginPath();ctx.arc(x,y,f.r*2.5,0,TAU);ctx.fillStyle="rgba(220,235,255,.08)";ctx.fill()}
+    });
+  }
+  function frame(now){
+    raf=0;if(!visible||document.hidden)return;
+    var t=now/1000;paint(t);raf=requestAnimationFrame(frame);
+  }
+  function updateVisibility(){
+    visible=window.scrollY>Math.max(120,(document.getElementById("screen")||{offsetHeight:innerHeight}).offsetHeight*.48);
+    canvas.style.opacity=visible?".78":"0";
+    if(visible){if(reduced)paint(0);else if(!raf)raf=requestAnimationFrame(frame)}
+    else if(raf){cancelAnimationFrame(raf);raf=0}
+  }
+  window.addEventListener("resize",function(){resize();updateVisibility()},{passive:true});
+  window.addEventListener("scroll",updateVisibility,{passive:true});
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)updateVisibility();else if(raf){cancelAnimationFrame(raf);raf=0}});
+  resize();updateVisibility();
 })();
 </script>
 
