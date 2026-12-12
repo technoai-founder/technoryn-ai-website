@@ -411,8 +411,18 @@ to{opacity:1;transform:none}}
 
 <style id="technoryn-leadership-truck-styles">
 /* Isolated scroll-driven leadership truck feature. All selectors are scoped. */
-.tr-lead-track{position:relative;display:block;height:360vh;min-height:300vh;margin-bottom:-100vh;margin-bottom:-100dvh;background:transparent;color:#fff;isolation:isolate;overflow:visible;scroll-margin-top:0;z-index:2}
-.tr-lead-scene{position:-webkit-sticky;position:sticky;top:0;z-index:1;height:100vh;height:100svh;height:100dvh;min-height:0;overflow:hidden;background:#080d12}
+/* ROOT-CAUSE FIX: the global "html,body{overflow-x:hidden;overflow-y:auto}" rule turned <body> into a scroll
+   container. position:sticky pins to its nearest scroll container, and <body> (height:auto) never scrolls, so the
+   truck scene could never pin and simply scrolled away, leaving the track's empty black area. The <html> element
+   keeps overflow-x:hidden (it propagates to the viewport, so horizontal clipping is unchanged); <body> only clips
+   (overflow-x:clip does not create a scroll container). Browsers without "clip" fall back to visible. */
+body{overflow:visible;overflow-x:clip}
+/* The track no longer overlaps the next section: the old negative bottom margin slid the warm About section under
+   the sticky scene and hid its first screen. The scene now pins for (track height - scene height) and then scrolls
+   away naturally with #about directly beneath it. */
+.tr-lead-track{position:relative;display:block;height:360vh;min-height:300vh;background:transparent;color:#fff;isolation:isolate;overflow:visible;scroll-margin-top:0;z-index:2}
+.tr-lead-scene{position:-webkit-sticky;position:sticky;top:0;z-index:1;height:100vh;height:100svh;height:100dvh;min-height:0;overflow:hidden;background:#080d12 url("https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/2307e4bf-be39-42b4-b579-e168aeccabf0.jpg") center/cover no-repeat}
+.tr-lead-scene.tr-lead-fallback .tr-lead-video{display:none}
 .tr-lead-video{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;min-width:100%;min-height:100%;object-fit:cover;object-position:center;opacity:.94;background:#080d12}
 .tr-lead-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(4,9,15,.72),rgba(4,9,15,.12) 65%),linear-gradient(0deg,rgba(3,7,12,.88),transparent 64%);pointer-events:none}
 .tr-lead-top{position:absolute;top:clamp(22px,4vw,54px);left:clamp(22px,5vw,72px);right:clamp(22px,5vw,72px);display:flex;justify-content:space-between;gap:18px;align-items:center;font:600 10px/1.4 "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.78)}
@@ -437,7 +447,7 @@ to{opacity:1;transform:none}}
 .tr-lead-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.18)}
 .tr-lead-progress span{display:block;width:100%;height:100%;background:#72d0ff;transform:scaleX(0);transform-origin:left center}
 @media(max-width:760px){
- .tr-lead-track{height:320vh;margin-bottom:-100vh;margin-bottom:-100dvh}
+ .tr-lead-track{height:320vh}
  .tr-lead-scene{height:100vh;height:100svh;height:100dvh;min-height:0}
  .tr-lead-video{object-position:58% center}
  .tr-lead-top{font-size:9px;letter-spacing:.12em}
@@ -678,6 +688,7 @@ Explore practical creativity and useful technology, designed with purpose.</p>
   });
   video.addEventListener("loadeddata", function () {
     videoReady = true;
+    scene.classList.remove("tr-lead-fallback");
     // Prime a decoded frame on mobile browsers, then keep the clip paused for scroll scrubbing.
     var playAttempt = video.play();
     if (playAttempt && playAttempt.then) {
@@ -686,17 +697,33 @@ Explore practical creativity and useful technology, designed with purpose.</p>
   });
   video.addEventListener("error", function () {
     videoReady = false;
-    // The poster remains visible if the remote video cannot be fetched.
+    // Graceful fallback: hide the broken video so the scene's poster image shows instead of black.
+    scene.classList.add("tr-lead-fallback");
   });
+
+  // Some mobile browsers (e.g. iOS low-power mode) refuse the programmatic prime above. Retry once on the first
+  // user gesture so a decoded frame is available for scroll scrubbing.
+  function primeOnGesture() {
+    window.removeEventListener("touchstart", primeOnGesture);
+    window.removeEventListener("pointerdown", primeOnGesture);
+    window.removeEventListener("wheel", primeOnGesture);
+    if (!video.paused || video.readyState < 2) return;
+    var attempt = video.play();
+    if (attempt && attempt.then) attempt.then(function () { video.pause(); }).catch(function () {});
+  }
+  window.addEventListener("touchstart", primeOnGesture, { passive: true });
+  window.addEventListener("pointerdown", primeOnGesture, { passive: true });
+  window.addEventListener("wheel", primeOnGesture, { passive: true });
 
   function update() {
     var rect = track.getBoundingClientRect();
-    // Match the sticky scene's travel to its own height. The final viewport of
-    // the track overlaps the following warm section, so no empty black tail appears.
+    // Sticky travel = track height minus the pinned scene height. Progress 0 -> 1 spans exactly the time the
+    // scene is pinned; afterwards the scene scrolls away and #about follows immediately beneath it.
     var travel = Math.max(1, track.offsetHeight - scene.clientHeight);
     var progress = clamp(-rect.top / travel);
     var maxTime = Math.max(0, duration - 0.10);
-    targetTime = progress * maxTime;
+    // Reach the final frame slightly before the scene unpins so the last frame and closing message always show.
+    targetTime = clamp(progress / 0.94) * maxTime;
 
     ceo.classList.toggle("is-visible", progress >= 0.12);
     manager.classList.toggle("is-visible", progress >= 0.43);
