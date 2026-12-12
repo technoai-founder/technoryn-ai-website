@@ -215,6 +215,8 @@ to{opacity:1;transform:none}}
   border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);font-size:14px}
 .info-links a.primary{background:#fff;color:#111;border-color:#fff}
 @media(max-width:600px){.info-overlay{padding:12px}.info-panel{max-height:88vh;padding:22px 18px}.info-grid{grid-template-columns:1fr}.info-intro{font-size:14px}}
+@media(max-width:900px){.tr-botanical-leaders{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.tr-botanical-leaders{grid-template-columns:1fr;max-width:520px}}
 
 
 /* Scrollable company homepage additions — dashboard hero artwork remains unchanged. */
@@ -438,7 +440,7 @@ to{opacity:1;transform:none}}
 .tr-leadership-head h2{margin:0;color:var(--ink);font:600 clamp(31px,4.6vw,54px)/1.08 var(--tr-serif);letter-spacing:-.03em}
 .tr-leadership-head h2 span{color:#3a4a73;font-style:italic}
 .tr-leadership-head>p:last-child{max-width:540px;margin:15px auto 0;color:rgba(20,24,42,.82);font-size:14px;line-height:1.8}
-.tr-botanical-leaders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,32px);max-width:1040px;margin:34px auto 0;align-items:start}
+.tr-botanical-leaders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);max-width:1240px;margin:34px auto 0;align-items:stretch}
 .tr-person-panel{--ty:0px;--rx:0deg;--ry:0deg;position:relative;overflow:hidden;min-width:0;padding:clamp(22px,3vw,34px);text-align:left;color:var(--ink);
   border:1px solid rgba(255,255,255,.6);border-radius:22px;
   background:linear-gradient(158deg,rgba(236,234,236,.74) 0%,rgba(195,195,205,.55) 55%,rgba(175,184,202,.5) 100%);
@@ -450,11 +452,10 @@ to{opacity:1;transform:none}}
 .tr-person-panel:after{content:"";position:absolute;left:0;right:0;top:0;height:46%;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0))}
 .tr-person-panel>*{position:relative;z-index:1}
 .tr-person-panel:hover{box-shadow:0 32px 70px rgba(14,18,40,.46),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(130,148,179,.45)}
-@media(min-width:701px){.tr-person-manager{margin-top:44px}}
+.tr-person-manager{margin-top:0}
 .tr-person-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;color:rgba(20,24,42,.7);font:500 10px/1.4 var(--tr-sans);letter-spacing:.26em;text-transform:uppercase}
 .tr-person-role{padding:5px 12px;border-radius:99px;letter-spacing:.2em}
-.tr-person-ceo .tr-person-role{color:var(--l1);background:var(--ink)}
-.tr-person-manager .tr-person-role{color:var(--ink);border:1px solid rgba(20,24,42,.6);background:rgba(255,255,255,.28)}
+.tr-person-role{color:var(--l1);background:var(--ink)}
 .tr-emblem{display:block;width:clamp(58px,7vw,84px);margin:26px 0 20px;fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(255,255,255,.8));overflow:visible}
 .tr-emblem path{stroke-dasharray:140;stroke-dashoffset:0}
 .tr-armed .tr-person-panel:not(.is-in) .tr-emblem path{stroke-dashoffset:140}
@@ -614,6 +615,14 @@ Explore practical creativity and useful technology, designed with purpose.</p>
             <h3 class="tr-person-name">Swasthik</h3>
             <p class="tr-person-bio">Responsible for supporting the company's operations, coordinating internal activities, overseeing organisational progress, and helping turn strategic goals into practical execution. Focused on teamwork, operational efficiency, coordination, and ensuring that TECHNORYN AI continues moving towards its vision.</p>
             <div class="tr-person-foot">COORDINATION · TEAMWORK · DELIVERY</div>
+          </article>
+          <article class="tr-person-panel" data-tr-person data-name="Arjun Krishna" data-seed="87">
+            <div class="tr-person-heading"><span class="tr-person-index">03 / LEADERSHIP</span><span class="tr-person-role">General Manager</span></div>
+            <svg class="tr-emblem" viewBox="0 0 48 22" role="img" aria-label="Mountain line mark"><path d="M1 21 L15 4 L24 14 L31 7 L47 21"/><path d="M10 21 L15 15 L19 21"/><path d="M27 21 L31 16 L36 21"/></svg>
+            <p class="tr-person-company">TECHNORYN AI | General Manager</p>
+            <h3 class="tr-person-name">Arjun Krishna</h3>
+            <p class="tr-person-bio">Responsible for overseeing the company's overall operations, coordinating department activities, supporting managers, and ensuring that organisational goals are carried forward effectively. Focused on leadership, collaboration, operational direction, and helping TECHNORYN AI progress towards its vision.</p>
+            <div class="tr-person-foot">OPERATIONS · LEADERSHIP · GROWTH</div>
           </article>
         </div>
         <p class="tr-closing-line">One vision. <span>One team.</span> Beyond tomorrow.</p>
