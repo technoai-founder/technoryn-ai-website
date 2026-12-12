@@ -487,6 +487,41 @@ to{opacity:1;transform:none}}
 @media(max-width:700px){.tr-botanical-leaders{grid-template-columns:1fr;max-width:470px;gap:16px}.tr-flower-canvas{height:230px}.tr-person-panel{padding:21px}.tr-person-bio{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.tr-person-panel{scroll-behavior:auto}}
 </style>
+
+<style id="tr-botanical-final-overrides">
+/* Replace the former orbital-tech leadership treatment with the botanical garden direction. */
+.tr-leadership{
+  margin:clamp(48px,7vw,88px) 0 34px!important;
+  padding:clamp(34px,5vw,64px) clamp(18px,4vw,48px) 42px!important;
+  border:1px solid rgba(217,96,58,.28)!important;border-radius:26px!important;
+  color:#f4eee5!important;
+  background:radial-gradient(ellipse at 50% 30%,rgba(217,96,58,.12),transparent 48%),linear-gradient(145deg,#242321 0%,#1c1c1b 58%,#171715 100%)!important;
+  box-shadow:0 28px 70px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.035)!important;
+}
+.tr-leadership:before,.tr-leadership:after{display:none!important}
+.tr-leadership-head h2{color:#f6eee5!important;font-family:"Playfair Display",Georgia,serif!important;font-weight:500!important;letter-spacing:-.035em}
+.tr-leadership-head h2 span{color:#d9603a!important}
+.tr-leadership-head>p:last-child{color:rgba(244,238,229,.62)!important}
+.tr-eyebrow{color:#d9603a!important;font-family:"DM Mono",monospace!important;letter-spacing:.2em!important}
+.tr-botanical-leaders{max-width:1040px!important;gap:clamp(18px,3vw,30px)!important;margin:26px auto 0!important}
+.tr-person-panel{
+  padding:clamp(20px,3vw,32px)!important;border:1px solid rgba(217,96,58,.25)!important;border-radius:20px!important;
+  background:linear-gradient(160deg,rgba(48,45,41,.96),rgba(28,28,27,.98))!important;
+  box-shadow:0 22px 52px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.045)!important;
+}
+.tr-person-panel:before{background:radial-gradient(ellipse at 50% 42%,rgba(217,65,47,.2),transparent 58%)!important}
+.tr-person-heading,.tr-person-foot{font-family:"DM Mono",monospace!important;color:rgba(232,218,201,.58)!important}
+.tr-person-role,.tr-person-company{color:#d9603a!important}
+.tr-person-company{letter-spacing:.1em!important}
+.tr-flower-canvas{height:clamp(270px,34vw,370px)!important;max-width:100%!important}
+.tr-person-name{color:#f6eee5!important;font-family:"Playfair Display",Georgia,serif!important;font-weight:500!important}
+.tr-person-bio{color:rgba(244,238,229,.72)!important;font-size:13px!important;line-height:1.85!important}
+.tr-person-foot{border-top-color:rgba(217,96,58,.22)!important}
+.tr-closing-line{color:rgba(244,238,229,.65)!important;font-family:"Playfair Display",Georgia,serif!important}
+.tr-closing-line span{color:#d9603a!important}
+@media(max-width:700px){.tr-flower-canvas{height:290px!important}.tr-person-panel{padding:22px!important}}
+@media(prefers-reduced-motion:reduce){.tr-flower-canvas{animation:none!important}}
+</style>
 </head>
 <body>
 <main class="viewport">
@@ -560,20 +595,6 @@ Explore practical creativity and useful technology, designed with purpose.</p>
           <p class="tr-eyebrow">The people behind the vision</p>
           <h2 id="tr-leadership-title">Building <span>beyond tomorrow.</span></h2>
           <p>One vision. Shared commitment. A future shaped by intelligent ideas.</p>
-        </div>
-        <div class="tr-stage" aria-hidden="true">
-          <div class="tr-stage-glow"></div>
-          <div class="tr-orbit tr-orbit-a"></div>
-          <div class="tr-orbit tr-orbit-b"></div>
-          <div class="tr-orbit tr-orbit-c"></div>
-          <div class="tr-core"><span> T </span><i></i></div>
-          <div class="tr-satellite tr-satellite-one"><b></b></div>
-          <div class="tr-satellite tr-satellite-two"><b></b></div>
-          <div class="tr-satellite tr-satellite-three"><b></b></div>
-          <div class="tr-particle tr-particle-one"></div>
-          <div class="tr-particle tr-particle-two"></div>
-          <div class="tr-particle tr-particle-three"></div>
-          <div class="tr-stage-caption">TECHNORYN AI <span>·</span> ONE DIRECTION</div>
         </div>
         <div class="tr-botanical-leaders" aria-label="TECHNORYN AI leadership">
           <article class="tr-person-panel" data-tr-person data-name="Sreetej M." data-seed="21">
