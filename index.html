@@ -411,9 +411,9 @@ to{opacity:1;transform:none}}
 
 <style id="technoryn-leadership-truck-styles">
 /* Isolated scroll-driven leadership truck feature. All selectors are scoped. */
-.tr-lead-track{position:relative;height:360vh;background:#090d12;color:#fff;isolation:isolate;overflow:clip}
-.tr-lead-scene{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#080d12}
-.tr-lead-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.94}
+.tr-lead-track{position:relative;display:block;height:360vh;min-height:300vh;background:#090d12;color:#fff;isolation:isolate;overflow:visible;scroll-margin-top:0}
+.tr-lead-scene{position:-webkit-sticky;position:sticky;top:0;z-index:1;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#080d12}
+.tr-lead-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.94;background:#080d12}
 .tr-lead-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,9,15,.72),rgba(4,9,15,.12) 65%),linear-gradient(0deg,rgba(3,7,12,.88),transparent 64%);pointer-events:none}
 .tr-lead-top{position:absolute;top:clamp(22px,4vw,54px);left:clamp(22px,5vw,72px);right:clamp(22px,5vw,72px);display:flex;justify-content:space-between;gap:18px;align-items:center;font:600 10px/1.4 "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.78)}
 .tr-lead-brand{font:700 clamp(18px,2.2vw,28px)/1 Archivo,sans-serif;letter-spacing:-.06em;color:#fff}
@@ -631,48 +631,90 @@ Explore practical creativity and useful technology, designed with purpose.</p>
 
 <script id="technoryn-leadership-truck-script">
 (function () {
+  "use strict";
   var track = document.getElementById("leadership-truck");
   if (!track) return;
+  var scene = track.querySelector(".tr-lead-scene");
   var video = track.querySelector(".tr-lead-video");
   var ceo = document.getElementById("tr-lead-ceo");
   var manager = document.getElementById("tr-lead-manager");
   var ending = document.getElementById("tr-lead-end");
   var progressFill = document.getElementById("tr-lead-progress-fill");
+  if (!scene || !video || !ceo || !manager || !ending || !progressFill) return;
+
   var desktopVideo = "409763c0-95f4-49d3-a601-dc564d55072b.mp4";
   var mobileVideo = "b3718419-7a0a-478d-bfb0-0ff8bef7f3f7.mp4";
   var cdn = "https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/";
-  var source = cdn + (window.innerWidth <= 900 ? mobileVideo : desktopVideo);
-  video.src = source;
-  video.load();
-  var targetTime = 0, currentTime = 0, duration = 4.04, lastProgress = -1;
+  var activeSource = "";
+  var duration = 4.04;
+  var targetTime = 0;
+  var currentTime = 0;
+  var videoReady = false;
+  var lastFrame = 0;
+
+  function clamp(value, min, max) {
+    return Math.max(min || 0, Math.min(max === undefined ? 1 : max, value));
+  }
+
+  function selectVideo() {
+    var nextSource = cdn + (window.innerWidth <= 900 ? mobileVideo : desktopVideo);
+    if (nextSource === activeSource) return;
+    activeSource = nextSource;
+    videoReady = false;
+    video.pause();
+    video.removeAttribute("src");
+    video.src = nextSource;
+    video.load();
+  }
+
+  video.muted = true;
+  video.playsInline = true;
+  video.preload = "auto";
   video.addEventListener("loadedmetadata", function () {
-    if (isFinite(video.duration) && video.duration > 0) duration = video.duration;
+    if (isFinite(video.duration) && video.duration > 0) {
+      duration = video.duration;
+      videoReady = true;
+    }
   });
-  function clamp(n) { return Math.max(0, Math.min(1, n)); }
+  video.addEventListener("loadeddata", function () {
+    videoReady = true;
+    // Prime a decoded frame on mobile browsers, then keep the clip paused for scroll scrubbing.
+    var playAttempt = video.play();
+    if (playAttempt && playAttempt.then) {
+      playAttempt.then(function () { video.pause(); }).catch(function () {});
+    }
+  });
+  video.addEventListener("error", function () {
+    videoReady = false;
+    // The poster remains visible if the remote video cannot be fetched.
+  });
+
   function update() {
     var rect = track.getBoundingClientRect();
-    var travel = Math.max(1, track.offsetHeight - window.innerHeight);
+    var travel = Math.max(1, track.offsetHeight - scene.clientHeight);
     var progress = clamp(-rect.top / travel);
-    if (progress !== lastProgress) {
-      lastProgress = progress;
-      targetTime = progress * Math.max(0, duration - 0.06);
-      ceo.classList.toggle("is-visible", progress >= 0.12);
-      manager.classList.toggle("is-visible", progress >= 0.43);
-      ending.classList.toggle("is-visible", progress >= 0.78);
-      progressFill.style.transform = "scaleX(" + progress + ")";
-    }
-    if (video.readyState >= 2 && !video.seeking) {
-      currentTime += (targetTime - currentTime) * 0.24;
-      if (Math.abs(video.currentTime - currentTime) > 0.045) {
-        try { video.currentTime = currentTime; } catch (e) {}
+    var maxTime = Math.max(0, duration - 0.10);
+    targetTime = progress * maxTime;
+
+    ceo.classList.toggle("is-visible", progress >= 0.12);
+    manager.classList.toggle("is-visible", progress >= 0.43);
+    ending.classList.toggle("is-visible", progress >= 0.78);
+    progressFill.style.transform = "scaleX(" + progress + ")";
+
+    // Scrub only after metadata and a decoded frame are available. Avoid issuing
+    // overlapping seeks, which can leave a black frame on mobile browsers.
+    if (videoReady && video.readyState >= 2 && !video.seeking) {
+      currentTime += (targetTime - currentTime) * 0.22;
+      if (Math.abs(video.currentTime - currentTime) > 0.065) {
+        try { video.currentTime = clamp(currentTime, 0, maxTime); } catch (error) {}
       }
     }
-    window.requestAnimationFrame(update);
+    lastFrame = window.requestAnimationFrame(update);
   }
-  window.addEventListener("resize", function () {
-    var nextSource = cdn + (window.innerWidth <= 900 ? mobileVideo : desktopVideo);
-    if (video.src !== nextSource) { source = nextSource; video.src = source; video.load(); }
-  }, { passive: true });
+
+  selectVideo();
+  window.addEventListener("resize", selectVideo, { passive: true });
+  if (lastFrame) window.cancelAnimationFrame(lastFrame);
   window.requestAnimationFrame(update);
 })();
 </script>
