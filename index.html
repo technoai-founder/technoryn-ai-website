@@ -798,7 +798,7 @@ Explore practical creativity and useful technology, designed with purpose.</p>
     var canvas=panel.querySelector("canvas"),ctx=canvas.getContext("2d"),bio=panel.querySelector(".tr-person-bio"),full=bio.textContent.trim(),seed=Number(panel.dataset.seed)||index+1;
     var pointer={x:0,y:0},visible=false,started=false,startTime=0,last=0,typed=0,rafId=0;
     function resize(){var r=canvas.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));ctx.setTransform(d,0,0,d,0,0);draw(performance.now())}
-    function replay(){startTime=performance.now();typed=0;bio.textContent="";started=true;draw(startTime)}
+    function replay(){cancelAnimationFrame(rafId);rafId=0;startTime=performance.now();typed=0;bio.textContent="";started=true;draw(startTime)}
     function draw(now){
       if(!visible)return;
       var rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height,t=(now-startTime)/1000;
