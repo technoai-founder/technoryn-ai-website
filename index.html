@@ -472,6 +472,21 @@ to{opacity:1;transform:none}}
 
 
 
+
+<style id="tr-botanical-leadership-styles">
+.tr-botanical-leaders{position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,30px);max-width:1000px;margin:12px auto 0}
+.tr-person-panel{position:relative;overflow:hidden;min-width:0;padding:clamp(20px,3vw,30px);border:1px solid rgba(226,190,139,.22);border-radius:22px;background:linear-gradient(155deg,rgba(29,34,37,.92),rgba(13,17,20,.96));box-shadow:0 18px 48px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.055);text-align:center;transform-style:preserve-3d}
+.tr-person-panel:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 35%,rgba(204,61,47,.12),transparent 54%)}
+.tr-person-heading{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;color:rgba(241,222,194,.55);font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.tr-person-role{color:#e6b779}
+.tr-flower-canvas{position:relative;display:block;width:100%;height:clamp(220px,28vw,300px);margin:8px auto 0;touch-action:pan-y;cursor:pointer}
+.tr-person-company{position:relative;margin:0 0 9px;color:#e3b77c;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.tr-person-name{position:relative;margin:0;color:#fff2e1;font:600 clamp(29px,4vw,39px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.035em}
+.tr-person-bio{position:relative;max-width:590px;margin:14px auto 0;color:rgba(246,235,219,.75);font-size:12px;line-height:1.9;text-align:left}
+.tr-person-foot{position:relative;margin-top:20px;padding-top:14px;border-top:1px solid rgba(226,190,139,.16);color:rgba(241,222,194,.55);font-size:8px;font-weight:700;letter-spacing:.15em;text-align:left}
+@media(max-width:700px){.tr-botanical-leaders{grid-template-columns:1fr;max-width:470px;gap:16px}.tr-flower-canvas{height:230px}.tr-person-panel{padding:21px}.tr-person-bio{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.tr-person-panel{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 <main class="viewport">
@@ -560,22 +575,22 @@ Explore practical creativity and useful technology, designed with purpose.</p>
           <div class="tr-particle tr-particle-three"></div>
           <div class="tr-stage-caption">TECHNORYN AI <span>·</span> ONE DIRECTION</div>
         </div>
-        <div class="tr-leaders">
-          <article class="tr-leader-card tr-leader-ceo" data-tr-tilt>
-            <div class="tr-card-top"><span>01 / LEADERSHIP</span><span class="tr-card-mark">✳</span></div>
-            <div class="tr-avatar tr-avatar-ceo"><span>SM</span><i></i></div>
-            <p class="tr-role">Founder &amp; Chief Executive Officer</p>
-            <h3>Sreetej M.</h3>
-            <p class="tr-bio">Founder of TECHNORYN AI, guiding its vision, strategic direction and creative development. Driven by the ambition to bring together artificial intelligence, human imagination and meaningful innovation.</p>
-            <div class="tr-card-foot"><span>VISION · INNOVATION · DIRECTION</span><span class="tr-foot-line"></span></div>
+        <div class="tr-botanical-leaders" aria-label="TECHNORYN AI leadership">
+          <article class="tr-person-panel" data-tr-person data-name="Sreetej M." data-seed="21">
+            <div class="tr-person-heading"><span class="tr-person-index">01 / LEADERSHIP</span><span class="tr-person-role">CEO / Founder</span></div>
+            <canvas class="tr-flower-canvas" aria-label="Animated red poppy flower artwork for Sreetej M."></canvas>
+            <p class="tr-person-company">TECHNORYN AI | Founder &amp; Chief Executive Officer</p>
+            <h3 class="tr-person-name">Sreetej M.</h3>
+            <p class="tr-person-bio">The visionary founder behind TECHNORYN AI, responsible for establishing the company's mission, defining its long-term direction, driving innovation, and building its international identity. Focused on developing intelligent technologies, creating meaningful AI-powered solutions, and shaping the company's future through ambition, leadership, and strategic thinking.</p>
+            <div class="tr-person-foot">VISION · INNOVATION · DIRECTION</div>
           </article>
-          <article class="tr-leader-card tr-leader-manager" data-tr-tilt>
-            <div class="tr-card-top"><span>02 / LEADERSHIP</span><span class="tr-card-mark">◈</span></div>
-            <div class="tr-avatar tr-avatar-manager"><span>SW</span><i></i></div>
-            <p class="tr-role">Manager</p>
-            <h3>Swasthik</h3>
-            <p class="tr-bio">Supporting team coordination and day-to-day activities, helping keep projects organised and moving forward as TECHNORYN AI continues to grow.</p>
-            <div class="tr-card-foot"><span>COORDINATION · TEAMWORK · DELIVERY</span><span class="tr-foot-line"></span></div>
+          <article class="tr-person-panel" data-tr-person data-name="Swasthik" data-seed="64">
+            <div class="tr-person-heading"><span class="tr-person-index">02 / LEADERSHIP</span><span class="tr-person-role">Manager</span></div>
+            <canvas class="tr-flower-canvas" aria-label="Animated red poppy flower artwork for Swasthik"></canvas>
+            <p class="tr-person-company">TECHNORYN AI | Manager</p>
+            <h3 class="tr-person-name">Swasthik</h3>
+            <p class="tr-person-bio">Responsible for supporting the company's operations, coordinating internal activities, overseeing organisational progress, and helping turn strategic goals into practical execution. Focused on teamwork, operational efficiency, coordination, and ensuring that TECHNORYN AI continues moving towards its vision.</p>
+            <div class="tr-person-foot">COORDINATION · TEAMWORK · DELIVERY</div>
           </article>
         </div>
         <p class="tr-closing-line">One vision. <span>One team.</span> Beyond tomorrow.</p>
@@ -736,5 +751,74 @@ Explore practical creativity and useful technology, designed with purpose.</p>
 })();
 </script>
 
+
+<script id="tr-botanical-leadership-script">
+(function(){
+  var panels=[].slice.call(document.querySelectorAll("[data-tr-person]"));
+  if(!panels.length)return;
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var TAU=Math.PI*2,raf=0,activeCount=0;
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+  function flower(ctx,w,h,t,tilt,seed,still){
+    ctx.clearRect(0,0,w,h);
+    var cx=w*.5+tilt.x*13,ground=h*.91,scale=Math.min(w/300,h/235),s=scale;
+    ctx.save();ctx.translate(cx,ground);ctx.scale(s,s);
+    var sway=still?0:Math.sin(t*.8+seed)*5+tilt.x*5;
+    ctx.save();ctx.rotate(sway*.008);
+    var stem=ctx.createLinearGradient(-5,-5,10,-170);stem.addColorStop(0,"#344f43");stem.addColorStop(.55,"#799276");stem.addColorStop(1,"#a6aa7f");
+    ctx.strokeStyle=stem;ctx.lineWidth=5;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(-8,-55,13,-112,0,-172);ctx.stroke();
+    function leaf(x,y,angle,len){
+      ctx.save();ctx.translate(x,y);ctx.rotate(angle);
+      var g=ctx.createLinearGradient(0,0,len,0);g.addColorStop(0,"#314c3e");g.addColorStop(.55,"#718a65");g.addColorStop(1,"#a0a17a");
+      ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(len*.25,-len*.45,len*.78,-len*.34,len,0);ctx.bezierCurveTo(len*.68,len*.34,len*.24,len*.31,0,0);ctx.fill();
+      ctx.strokeStyle="rgba(222,207,157,.42)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(2,0);ctx.quadraticCurveTo(len*.48,-2,len,0);ctx.stroke();ctx.restore();
+    }
+    leaf(-2,-57,Math.PI+.35,65);leaf(3,-105,-.48,58);leaf(-3,-140,Math.PI+.18,42);
+    ctx.translate(0,-177);ctx.rotate(tilt.x*.12);
+    var bloom=still?1:clamp((t%8)/1.8,0,1),petals=5;
+    for(var layer=0;layer<2;layer++){
+      for(var i=0;i<petals;i++){
+        var a=TAU*i/petals+(layer?.28:0)+Math.sin(t*.65+seed+i)*.025;
+        ctx.save();ctx.rotate(a);ctx.scale(1,layer?.82:1);
+        var pg=ctx.createRadialGradient(0,-15,3,0,-34,48);pg.addColorStop(0,layer?"#ff7862":"#ef5b4d");pg.addColorStop(.48,layer?"#d93432":"#c91f2d");pg.addColorStop(1,"#73151f");
+        ctx.fillStyle=pg;ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(-28,-15,-36,-48,-15,-67);ctx.bezierCurveTo(-5,-78,12,-75,20,-60);ctx.bezierCurveTo(40,-35,22,-9,0,0);ctx.closePath();ctx.fill();
+        ctx.strokeStyle="rgba(255,174,143,.26)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,-5);ctx.quadraticCurveTo(3,-35,2,-64);ctx.stroke();ctx.restore();
+      }
+    }
+    var core=ctx.createRadialGradient(-4,-5,1,0,0,19);core.addColorStop(0,"#f7d28a");core.addColorStop(.35,"#a66b28");core.addColorStop(1,"#302017");
+    ctx.fillStyle=core;ctx.beginPath();ctx.ellipse(0,0,17,14,0,0,TAU);ctx.fill();
+    for(var j=0;j<22;j++){var a=j*2.399,rr=7+(j%4)*2;ctx.fillStyle=j%2?"#f5c86d":"#342016";ctx.beginPath();ctx.arc(Math.cos(a)*rr,Math.sin(a)*rr*.7,1.4,0,TAU);ctx.fill()}
+    ctx.restore();
+    ctx.fillStyle="rgba(0,0,0,.22)";ctx.beginPath();ctx.ellipse(0,2,40,7,0,0,TAU);ctx.fill();
+    ctx.restore();
+    // Fine drifting pollen gives the flower a quiet, living atmosphere.
+    for(var k=0;k<18;k++){var phase=t*.35+k*1.71+seed;var x=cx+Math.sin(phase)*w*.32,y=h*.43+Math.cos(phase*1.3)*h*.27;ctx.fillStyle="rgba(239,190,119,"+(.12+.16*(.5+.5*Math.sin(phase))+")";ctx.beginPath();ctx.arc(x,y,1+(k%3)*.35,0,TAU);ctx.fill()}
+  }
+  function setup(panel,index){
+    var canvas=panel.querySelector("canvas"),ctx=canvas.getContext("2d"),bio=panel.querySelector(".tr-person-bio"),full=bio.textContent.trim(),seed=Number(panel.dataset.seed)||index+1;
+    var pointer={x:0,y:0},visible=false,started=false,startTime=0,last=0,typed=0,rafId=0;
+    function resize(){var r=canvas.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));ctx.setTransform(d,0,0,d,0,0);draw(performance.now())}
+    function replay(){startTime=performance.now();typed=0;bio.textContent="";started=true;draw(startTime)}
+    function draw(now){
+      if(!visible)return;
+      var rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height,t=(now-startTime)/1000;
+      if(!started){startTime=now;started=true}
+      if(reduced){t=1;typed=full.length;bio.textContent=full}
+      else{typed=Math.min(full.length,Math.floor(Math.max(0,t-1.5)*34));bio.textContent=full.slice(0,typed)}
+      ctx.setTransform(Math.min(window.devicePixelRatio||1,2),0,0,Math.min(window.devicePixelRatio||1,2),0,0);
+      flower(ctx,w,h,t,pointer,seed,reduced);
+      if(visible&&!reduced)rafId=requestAnimationFrame(draw);
+    }
+    var observer=new IntersectionObserver(function(entries){var e=entries[0];visible=e.isIntersecting;if(visible){if(!started)replay();else if(!reduced&&!rafId)rafId=requestAnimationFrame(draw)}else{cancelAnimationFrame(rafId);rafId=0}}, {threshold:.35});
+    observer.observe(panel);
+    canvas.addEventListener("pointermove",function(e){var r=canvas.getBoundingClientRect();pointer={x:(e.clientX-r.left)/r.width-.5,y:(e.clientY-r.top)/r.height-.5}});
+    canvas.addEventListener("pointerleave",function(){pointer={x:0,y:0}});
+    canvas.addEventListener("click",replay);
+    if("ResizeObserver"in window)new ResizeObserver(resize).observe(canvas);else window.addEventListener("resize",resize);
+    resize();
+  }
+  panels.forEach(setup);
+})();
+</script>
 </body>
 </html>
