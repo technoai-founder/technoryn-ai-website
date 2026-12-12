@@ -408,6 +408,58 @@ to{opacity:1;transform:none}}
 }
 
 </style>
+
+<style id="technoryn-leadership-truck-styles">
+/* Isolated scroll-driven leadership truck feature. All selectors are scoped. */
+.tr-lead-track{position:relative;height:360vh;background:#090d12;color:#fff;isolation:isolate;overflow:clip}
+.tr-lead-scene{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#080d12}
+.tr-lead-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.94}
+.tr-lead-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,9,15,.72),rgba(4,9,15,.12) 65%),linear-gradient(0deg,rgba(3,7,12,.88),transparent 64%);pointer-events:none}
+.tr-lead-top{position:absolute;top:clamp(22px,4vw,54px);left:clamp(22px,5vw,72px);right:clamp(22px,5vw,72px);display:flex;justify-content:space-between;gap:18px;align-items:center;font:600 10px/1.4 "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+.tr-lead-brand{font:700 clamp(18px,2.2vw,28px)/1 Archivo,sans-serif;letter-spacing:-.06em;color:#fff}
+.tr-lead-brand span{color:#62c9ff}
+.tr-lead-watermark{position:absolute;left:4vw;top:22%;font:400 clamp(76px,16vw,230px)/.82 Anton,Impact,sans-serif;letter-spacing:-.035em;color:rgba(255,255,255,.10);white-space:nowrap;pointer-events:none}
+.tr-lead-content{position:absolute;left:clamp(22px,7vw,100px);right:clamp(22px,7vw,100px);bottom:clamp(38px,8vh,86px);display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,430px);gap:30px;align-items:end}
+.tr-lead-eyebrow{font:600 10px/1.5 "JetBrains Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:#72d0ff;margin-bottom:14px}
+.tr-lead-heading{font:400 clamp(38px,6.5vw,88px)/.92 Anton,Impact,sans-serif;letter-spacing:.005em;text-transform:uppercase;max-width:780px}
+.tr-lead-heading span{color:#75d2ff}
+.tr-lead-copy{font:400 13px/1.7 Archivo,sans-serif;color:rgba(255,255,255,.72);max-width:440px;margin-top:16px}
+.tr-lead-profiles{display:grid;gap:12px}
+.tr-lead-profile{padding:17px 20px 18px;border:1px solid rgba(255,255,255,.24);background:rgba(5,12,20,.66);backdrop-filter:blur(12px);transform:translateY(28px);opacity:0;transition:opacity .65s ease,transform .65s cubic-bezier(.2,.75,.25,1)}
+.tr-lead-profile.is-visible{opacity:1;transform:translateY(0)}
+.tr-lead-profile small{display:block;font:600 9px/1.4 "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:#75d2ff;margin-bottom:8px}
+.tr-lead-profile strong{display:block;font:400 clamp(26px,3vw,40px)/1 Anton,Impact,sans-serif;letter-spacing:.02em}
+.tr-lead-profile em{display:block;margin-top:6px;font:400 11px/1.5 Archivo,sans-serif;color:rgba(255,255,255,.64);font-style:normal}
+.tr-lead-end{position:absolute;top:clamp(110px,19vh,190px);right:clamp(22px,7vw,100px);max-width:330px;text-align:right;opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.tr-lead-end.is-visible{opacity:1;transform:translateY(0)}
+.tr-lead-end strong{display:block;font:400 clamp(25px,3.4vw,46px)/.98 Anton,Impact,sans-serif;text-transform:uppercase}
+.tr-lead-end p{margin-top:10px;font:400 12px/1.65 Archivo,sans-serif;color:rgba(255,255,255,.72)}
+.tr-lead-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.18)}
+.tr-lead-progress span{display:block;width:100%;height:100%;background:#72d0ff;transform:scaleX(0);transform-origin:left center}
+@media(max-width:760px){
+ .tr-lead-track{height:320vh}
+ .tr-lead-scene{min-height:600px}
+ .tr-lead-video{object-position:58% center}
+ .tr-lead-top{font-size:9px;letter-spacing:.12em}
+ .tr-lead-watermark{top:22%;left:3vw;font-size:22vw}
+ .tr-lead-content{left:22px;right:22px;bottom:48px;grid-template-columns:1fr;gap:18px}
+ .tr-lead-heading{font-size:clamp(42px,12vw,68px)}
+ .tr-lead-copy{font-size:12px;max-width:360px}
+ .tr-lead-profiles{grid-template-columns:1fr 1fr;gap:8px}
+ .tr-lead-profile{padding:13px 12px}
+ .tr-lead-profile strong{font-size:clamp(22px,6vw,30px)}
+ .tr-lead-profile em{font-size:10px}
+ .tr-lead-end{top:105px;left:22px;right:22px;text-align:left;max-width:300px}
+}
+@media(max-width:390px){
+ .tr-lead-profiles{grid-template-columns:1fr}
+ .tr-lead-profile{padding:11px 13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .tr-lead-profile,.tr-lead-end{transition:none}
+}
+</style>
+
 </head>
 <body>
 <main class="viewport">
@@ -466,6 +518,41 @@ Explore practical creativity and useful technology, designed with purpose.</p>
         </button>
       </div>
     </section>
+  </section>
+
+
+  <!-- TECHNORYN AI leadership truck presentation: isolated beneath the red-flower hero. -->
+  <section class="tr-lead-track" id="leadership-truck" aria-label="TECHNORYN AI leadership introduction">
+    <div class="tr-lead-scene">
+      <video class="tr-lead-video" muted playsinline preload="auto" poster="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/2307e4bf-be39-42b4-b579-e168aeccabf0.jpg" aria-label="Moving freight truck and container handling sequence"></video>
+      <div class="tr-lead-shade"></div>
+      <div class="tr-lead-top"><span class="tr-lead-brand">TECHNORYN <span>AI</span></span><span>Leadership · Moving forward</span></div>
+      <div class="tr-lead-watermark" aria-hidden="true">LEADERSHIP</div>
+      <div class="tr-lead-end" id="tr-lead-end">
+        <strong>Building tomorrow,<br>together.</strong>
+        <p>Driven by vision, supported by teamwork, and moving forward with purpose.</p>
+      </div>
+      <div class="tr-lead-content">
+        <div>
+          <p class="tr-lead-eyebrow">The people behind the vision</p>
+          <h2 class="tr-lead-heading">One vision.<br><span>Forward together.</span></h2>
+          <p class="tr-lead-copy">Meet the leadership guiding TECHNORYN AI as ideas move towards meaningful digital experiences.</p>
+        </div>
+        <div class="tr-lead-profiles">
+          <article class="tr-lead-profile" id="tr-lead-ceo">
+            <small>Founder &amp; Chief Executive Officer</small>
+            <strong>Sreetej M.</strong>
+            <em>Founder · Vision, strategy and creative direction</em>
+          </article>
+          <article class="tr-lead-profile" id="tr-lead-manager">
+            <small>Manager</small>
+            <strong>Swasthik</strong>
+            <em>Team coordination and day-to-day operations</em>
+          </article>
+        </div>
+      </div>
+      <div class="tr-lead-progress" aria-hidden="true"><span id="tr-lead-progress-fill"></span></div>
+    </div>
   </section>
 
   <section class="content-section alt" id="about">
@@ -540,6 +627,55 @@ Explore practical creativity and useful technology, designed with purpose.</p>
   </footer>
 
 </main>
+
+
+<script id="technoryn-leadership-truck-script">
+(function () {
+  var track = document.getElementById("leadership-truck");
+  if (!track) return;
+  var video = track.querySelector(".tr-lead-video");
+  var ceo = document.getElementById("tr-lead-ceo");
+  var manager = document.getElementById("tr-lead-manager");
+  var ending = document.getElementById("tr-lead-end");
+  var progressFill = document.getElementById("tr-lead-progress-fill");
+  var desktopVideo = "409763c0-95f4-49d3-a601-dc564d55072b.mp4";
+  var mobileVideo = "b3718419-7a0a-478d-bfb0-0ff8bef7f3f7.mp4";
+  var cdn = "https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/";
+  var source = cdn + (window.innerWidth <= 900 ? mobileVideo : desktopVideo);
+  video.src = source;
+  video.load();
+  var targetTime = 0, currentTime = 0, duration = 4.04, lastProgress = -1;
+  video.addEventListener("loadedmetadata", function () {
+    if (isFinite(video.duration) && video.duration > 0) duration = video.duration;
+  });
+  function clamp(n) { return Math.max(0, Math.min(1, n)); }
+  function update() {
+    var rect = track.getBoundingClientRect();
+    var travel = Math.max(1, track.offsetHeight - window.innerHeight);
+    var progress = clamp(-rect.top / travel);
+    if (progress !== lastProgress) {
+      lastProgress = progress;
+      targetTime = progress * Math.max(0, duration - 0.06);
+      ceo.classList.toggle("is-visible", progress >= 0.12);
+      manager.classList.toggle("is-visible", progress >= 0.43);
+      ending.classList.toggle("is-visible", progress >= 0.78);
+      progressFill.style.transform = "scaleX(" + progress + ")";
+    }
+    if (video.readyState >= 2 && !video.seeking) {
+      currentTime += (targetTime - currentTime) * 0.24;
+      if (Math.abs(video.currentTime - currentTime) > 0.045) {
+        try { video.currentTime = currentTime; } catch (e) {}
+      }
+    }
+    window.requestAnimationFrame(update);
+  }
+  window.addEventListener("resize", function () {
+    var nextSource = cdn + (window.innerWidth <= 900 ? mobileVideo : desktopVideo);
+    if (video.src !== nextSource) { source = nextSource; video.src = source; video.load(); }
+  }, { passive: true });
+  window.requestAnimationFrame(update);
+})();
+</script>
 
 <script>
 (function () {
