@@ -411,10 +411,10 @@ to{opacity:1;transform:none}}
 
 <style id="technoryn-leadership-truck-styles">
 /* Isolated scroll-driven leadership truck feature. All selectors are scoped. */
-.tr-lead-track{position:relative;display:block;height:360vh;min-height:300vh;background:#090d12;color:#fff;isolation:isolate;overflow:visible;scroll-margin-top:0}
-.tr-lead-scene{position:-webkit-sticky;position:sticky;top:0;z-index:1;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#080d12}
-.tr-lead-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.94;background:#080d12}
-.tr-lead-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,9,15,.72),rgba(4,9,15,.12) 65%),linear-gradient(0deg,rgba(3,7,12,.88),transparent 64%);pointer-events:none}
+.tr-lead-track{position:relative;display:block;height:360vh;min-height:300vh;margin-bottom:-100vh;margin-bottom:-100dvh;background:transparent;color:#fff;isolation:isolate;overflow:visible;scroll-margin-top:0;z-index:2}
+.tr-lead-scene{position:-webkit-sticky;position:sticky;top:0;z-index:1;height:100vh;height:100svh;height:100dvh;min-height:0;overflow:hidden;background:#080d12}
+.tr-lead-video{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;min-width:100%;min-height:100%;object-fit:cover;object-position:center;opacity:.94;background:#080d12}
+.tr-lead-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(4,9,15,.72),rgba(4,9,15,.12) 65%),linear-gradient(0deg,rgba(3,7,12,.88),transparent 64%);pointer-events:none}
 .tr-lead-top{position:absolute;top:clamp(22px,4vw,54px);left:clamp(22px,5vw,72px);right:clamp(22px,5vw,72px);display:flex;justify-content:space-between;gap:18px;align-items:center;font:600 10px/1.4 "JetBrains Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.78)}
 .tr-lead-brand{font:700 clamp(18px,2.2vw,28px)/1 Archivo,sans-serif;letter-spacing:-.06em;color:#fff}
 .tr-lead-brand span{color:#62c9ff}
@@ -437,8 +437,8 @@ to{opacity:1;transform:none}}
 .tr-lead-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.18)}
 .tr-lead-progress span{display:block;width:100%;height:100%;background:#72d0ff;transform:scaleX(0);transform-origin:left center}
 @media(max-width:760px){
- .tr-lead-track{height:320vh}
- .tr-lead-scene{min-height:600px}
+ .tr-lead-track{height:320vh;margin-bottom:-100vh;margin-bottom:-100dvh}
+ .tr-lead-scene{height:100vh;height:100svh;height:100dvh;min-height:0}
  .tr-lead-video{object-position:58% center}
  .tr-lead-top{font-size:9px;letter-spacing:.12em}
  .tr-lead-watermark{top:22%;left:3vw;font-size:22vw}
@@ -691,6 +691,8 @@ Explore practical creativity and useful technology, designed with purpose.</p>
 
   function update() {
     var rect = track.getBoundingClientRect();
+    // Match the sticky scene's travel to its own height. The final viewport of
+    // the track overlaps the following warm section, so no empty black tail appears.
     var travel = Math.max(1, track.offsetHeight - scene.clientHeight);
     var progress = clamp(-rect.top / travel);
     var maxTime = Math.max(0, duration - 0.10);
