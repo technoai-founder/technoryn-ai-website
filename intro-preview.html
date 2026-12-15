@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f2fa">
+<title>TECHNORYN AI — Intro Preview</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;background:#f6f2fa;color:#fff}
+.stage{position:relative;width:100%;height:100svh;min-height:520px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 52%,#fff 0%,#f7f3fb 55%,#eee8f4 100%)}
+.glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.5),transparent 62%);pointer-events:none}
+.sphere{position:absolute;border-radius:50%;overflow:hidden;transform-style:preserve-3d;will-change:transform;
+ background:
+ radial-gradient(ellipse at 30% 23%,rgba(255,255,255,.98) 0 1.2%,rgba(255,255,255,.42) 4%,transparent 15%),
+ radial-gradient(ellipse at 70% 82%,rgba(255,92,226,.9),transparent 24%),
+ radial-gradient(ellipse at 25% 75%,rgba(45,215,255,.86),transparent 27%),
+ radial-gradient(ellipse at 78% 28%,rgba(166,89,255,.95),transparent 30%),
+ radial-gradient(circle at 38% 34%,#333044 0%,#100e1c 42%,#03030a 68%,#000 100%);
+ box-shadow:inset -16px -22px 34px rgba(0,0,0,.72),inset 8px 8px 20px rgba(255,255,255,.48),0 22px 55px rgba(37,20,52,.18)}
+.sphere:before{content:"";position:absolute;inset:2%;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 9%,rgba(72,235,255,.9) 12%,rgba(255,255,255,.15) 17%,transparent 25%,rgba(255,74,215,.75) 42%,transparent 52%,rgba(87,184,255,.75) 68%,transparent 76%);filter:blur(2px);opacity:.9;mask:linear-gradient(#000,transparent 45%,#000)}
+.sphere:after{content:"";position:absolute;left:13%;top:10%;width:42%;height:19%;border-radius:50%;transform:rotate(-28deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent);filter:blur(5px)}
+.s1{width:min(48vw,480px);aspect-ratio:1;left:-13%;top:14%;animation:float1 9s ease-in-out infinite}
+.s2{width:min(9vw,88px);aspect-ratio:1;right:8%;top:12%;animation:float2 7s ease-in-out infinite}
+.s3{width:min(12vw,118px);aspect-ratio:1;left:34%;bottom:9%;animation:float2 8s ease-in-out infinite reverse}
+.s4{width:min(5vw,52px);aspect-ratio:1;right:15%;bottom:19%;animation:float1 6s ease-in-out infinite reverse}
+.s5{width:min(18vw,180px);aspect-ratio:1;right:16%;bottom:-13%;animation:float2 10s ease-in-out infinite}
+.brand{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:2}
+.brand-inner{opacity:0;transform:translateY(22px) scale(.97);animation:reveal 1.15s cubic-bezier(.2,.8,.2,1) .45s forwards}
+.wordmark{font-size:clamp(27px,6.4vw,76px);font-weight:650;letter-spacing:clamp(.22em,1.1vw,.42em);padding-left:.42em;color:#fff;text-shadow:0 2px 18px rgba(58,42,76,.12);white-space:nowrap}
+.rule{height:1px;width:min(240px,45vw);margin:22px auto 16px;background:linear-gradient(90deg,transparent,rgba(110,85,132,.55),transparent);transform:scaleX(0);animation:rule 800ms ease 1.15s forwards}
+.tagline{font-size:clamp(10px,1.6vw,14px);letter-spacing:.24em;text-transform:uppercase;color:#766a80;opacity:0;animation:fade 700ms ease 1.45s forwards}
+.hint{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:rgba(94,78,108,.55);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+@keyframes reveal{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes rule{to{transform:scaleX(1)}}
+@keyframes fade{to{opacity:1}}
+@keyframes float1{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(18px,-22px,0) rotate(8deg)}}
+@keyframes float2{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-12px,18px,0)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}.brand-inner,.tagline{opacity:1;transform:none}.rule{transform:none}}
+</style>
+</head>
+<body>
+<main class="stage" aria-label="TECHNORYN AI intro animation preview">
+ <div class="glow"></div>
+ <div class="sphere s1"></div><div class="sphere s2"></div><div class="sphere s3"></div><div class="sphere s4"></div><div class="sphere s5"></div>
+ <section class="brand"><div class="brand-inner">
+  <div class="wordmark">TECHNORYN AI</div>
+  <div class="rule"></div>
+  <div class="tagline">Building Intelligence. Engineering Tomorrow.</div>
+ </div></section>
+ <div class="hint">Brand intro · visual preview</div>
+</main>
+</body>
+</html>
