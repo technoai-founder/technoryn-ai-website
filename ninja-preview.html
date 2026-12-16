@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100d0b"><title>TECHNORYN AI — Ninja Experience Preview</title>
+<style>
+:root{--bg:#100d0b;--cream:#f3e9dc;--muted:#c7b8a8;--cyan:#31d4e5;--brown:#513729}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:Inter,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}.nav{position:absolute;z-index:5;top:0;left:0;width:100%;padding:26px clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:850;letter-spacing:.13em;font-size:14px}.brand b{color:var(--cyan)}.nav a:last-child{font-size:13px;color:#e7ddd2;border:1px solid #ffffff30;border-radius:99px;padding:11px 17px;background:#160f0bcc}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 73% 43%,#493124 0%,#241810 35%,#100d0b 76%)}
+#scene{position:absolute;inset:0;z-index:-1;width:100%;height:100%;display:block}
+.hero:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(16,13,11,.97) 0%,rgba(16,13,11,.78) 35%,rgba(16,13,11,.12) 72%,rgba(16,13,11,.22) 100%),linear-gradient(0deg,#100d0b 0%,transparent 23%,transparent 80%,#100d0b88)}
+.copy{position:relative;z-index:2;width:min(600px,90%);margin-left:clamp(22px,8vw,130px);padding:100px 0 70px;pointer-events:none}
+.kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--cyan);font-weight:700}
+h1{font-size:clamp(48px,8vw,104px);line-height:.94;letter-spacing:-.065em;font-weight:800;margin:22px 0}
+h1 span{color:#d8b18c}.desc{font-size:clamp(15px,1.6vw,18px);line-height:1.8;color:#d2c4b7;max-width:440px}
+.actions{display:flex;gap:12px;margin-top:30px;pointer-events:auto;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;gap:12px;padding:14px 20px;border-radius:8px;font-size:13px;font-weight:750;background:var(--cream);color:#21160f}.btn.secondary{background:#ffffff0b;border:1px solid #ffffff40;color:var(--cream)}
+.scroll{position:absolute;z-index:2;bottom:26px;left:clamp(22px,8vw,130px);font-size:10px;letter-spacing:.2em;color:#b8a99b}
+.scroll:before{content:"";display:inline-block;width:36px;height:1px;background:var(--cyan);vertical-align:middle;margin-right:12px}
+section.info{padding:110px 8vw;background:#100d0b}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:.25em;text-transform:uppercase}.info h2{font-size:clamp(34px,5vw,62px);max-width:800px;line-height:1.05;letter-spacing:-.04em;margin:18px 0}.info p{max-width:610px;color:#c8b9ab;line-height:1.8}.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:42px}.pillar{padding:25px;border:1px solid #ffffff1d;border-radius:14px;background:linear-gradient(145deg,#2a1c14aa,#17110d99)}.pillar strong{display:block;font-size:16px;margin-bottom:10px}.pillar span{color:#b9a99b;font-size:13px;line-height:1.7}
+footer{padding:28px 8vw;border-top:1px solid #ffffff1c;color:#a99889;font-size:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:700px){.hero{align-items:flex-end}.hero:after{background:linear-gradient(0deg,#100d0b 0%,rgba(16,13,11,.9) 27%,rgba(16,13,11,.18) 75%,#100d0b66 100%)}.copy{margin:0 22px;padding:0 0 100px;width:calc(100% - 44px)}#scene{height:78%;top:4%;}.pillars{grid-template-columns:1fr}.nav{padding:20px}.scroll{bottom:28px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="nav"><a class="brand" href="https://technorynai.us.ci/">TECHNORYN <b>AI</b></a><a href="https://technorynai.us.ci/">← Back to current website</a></nav>
+<main>
+<section class="hero">
+<canvas id="scene" aria-label="Animated three-dimensional TECHNORYN ninja character"></canvas>
+<div class="copy"><div class="kicker">A new face of intelligent creation</div><h1>Silent focus.<br><span>Bold intelligence.</span></h1><p class="desc">Meet the TECHNORYN ninja — a symbol of precision, curiosity and fearless innovation. A new immersive direction for our digital world.</p><div class="actions"><a class="btn" href="#vision">Explore the vision <span>↗</span></a><a class="btn secondary" href="https://technorynai.us.ci/">Visit TECHNORYN AI</a></div></div>
+<div class="scroll">SCROLL TO EXPLORE</div>
+</section>
+<section class="info" id="vision"><div class="eyebrow">The TECHNORYN spirit</div><h2>Precision in every move.<br>Intelligence in every idea.</h2><p>This is a visual concept preview: a cinematic 3D ninja hero, warm atmospheric lighting, subtle cyan technology accents and smooth motion. The existing live website remains untouched until you approve the direction.</p><div class="pillars"><div class="pillar"><strong>Think precisely</strong><span>Clarity, research and thoughtful problem-solving.</span></div><div class="pillar"><strong>Build boldly</strong><span>Turning ambitious ideas into useful technology.</span></div><div class="pillar"><strong>Move intelligently</strong><span>Focused execution, crafted with purpose.</span></div></div></section>
+</main><footer><span>TECHNORYN AI</span><span>Building Intelligence. Engineering Tomorrow.</span><span>Concept preview · Not the live homepage</span></footer>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const canvas=document.querySelector('#scene');
+const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x21150f,.045);
+const camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.1,100);camera.position.set(0,1.25,8.8);
+scene.add(new THREE.HemisphereLight(0xd8e7ff,0x29150c,2.1));
+const key=new THREE.DirectionalLight(0xffd7ad,3.2);key.position.set(3,6,5);scene.add(key);
+const rim=new THREE.PointLight(0x26d7e7,18,10);rim.position.set(-3,2,1);scene.add(rim);
+const warm=new THREE.PointLight(0xc77d43,16,9);warm.position.set(3,1,-2);scene.add(warm);
+const mat=(c,metal=0,rough=.5)=>new THREE.MeshStandardMaterial({color:c,metalness:metal,roughness:rough});
+const suit=mat(0x171e28,.48,.3),hood=mat(0x222d3b,.3,.34),cloth=mat(0x0d121a,.2,.6),cyan=mat(0x23d5e6,.65,.22),skin=mat(0xd8b28e,0,.8),belt=mat(0x725039,.2,.45),eye=mat(0xf2e7d9,.1,.25);
+const ninja=new THREE.Group();scene.add(ninja);ninja.position.set(1.55,-1.55,.15);ninja.rotation.y=-.18;
+function ball(parent,m,pos,scale,seg=32){const o=new THREE.Mesh(new THREE.SphereGeometry(1,seg,seg),m);o.position.set(...pos);o.scale.set(...scale);parent.add(o);return o}
+function cyl(parent,m,a,b,r1,r2=r1){const d=new THREE.Vector3(...b).sub(new THREE.Vector3(...a));const o=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),24),m);o.position.copy(new THREE.Vector3(...a).add(new THREE.Vector3(...b)).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());parent.add(o);return o}
+function limb(parent,m,a,b,r){const d=new THREE.Vector3(...b).sub(new THREE.Vector3(...a));const o=new THREE.Mesh(new THREE.CapsuleGeometry(r,Math.max(.01,d.length()-2*r),5,12),m);o.position.copy(new THREE.Vector3(...a).add(new THREE.Vector3(...b)).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());parent.add(o);return o}
+// Body, armour and belt
+ball(ninja,suit,[0,1.22,0],[.58,.76,.38]);ball(ninja,hood,[0,1.12,.03],[.61,.62,.4]);
+cyl(ninja,belt,[-.48,.77,0],[.48,.77,0],.095);ball(ninja,cyan,[0,.77,.39],[.09,.07,.035]);
+// Head and hood silhouette
+ball(ninja,hood,[0,2.12,0],[.65,.7,.53]);ball(ninja,suit,[0,2.1,.36],[.53,.43,.25]);
+// Face opening, mask and eyes
+ball(ninja,skin,[0,2.02,.53],[.43,.22,.08]);ball(ninja,cloth,[0,1.86,.55],[.45,.16,.1]);
+ball(ninja,eye,[-.19,2.09,.61],[.105,.052,.035]);ball(ninja,eye,[.19,2.09,.61],[.105,.052,.035]);
+ball(ninja,cloth,[-.19,2.09,.64],[.04,.05,.025]);ball(ninja,cloth,[.19,2.09,.64],[.04,.05,.025]);
+// Hood crest and cyan trim
+const crest=cyl(ninja,cyan,[0,2.63,.02],[0,3.02,.02],.045,.008);crest.rotation.z=-.24;
+const trim=new THREE.Mesh(new THREE.TorusGeometry(.59,.025,8,48,Math.PI),cyan);trim.position.set(0,2.18,.02);trim.rotation.x=Math.PI/2;ninja.add(trim);
+// Arms, forearm guards, hands
+limb(ninja,suit,[-.48,1.62,0],[-.88,1.02,.18],.18);limb(ninja,hood,[-.88,1.02,.18],[-1.12,.72,.38],.15);
+limb(ninja,suit,[.48,1.62,0],[.86,1.22,.25],.18);limb(ninja,hood,[.86,1.22,.25],[1.15,1.55,.5],.15);
+ball(ninja,skin,[-1.12,.68,.4],[.17,.14,.16]);ball(ninja,skin,[1.17,1.59,.51],[.16,.14,.15]);
+// Legs and boots
+limb(ninja,suit,[-.25,.72,0],[-.37,.08,.03],.2);limb(ninja,suit,[.25,.72,0],[.38,.08,.03],.2);
+ball(ninja,cloth,[-.39,-.02,.14],[.28,.15,.42]);ball(ninja,cloth,[.4,-.02,.14],[.28,.15,.42]);
+// Shoulder plates and chest emblem
+ball(ninja,hood,[-.52,1.64,.04],[.3,.22,.34]);ball(ninja,hood,[.52,1.64,.04],[.3,.22,.34]);
+const emblem=new THREE.Mesh(new THREE.TorusGeometry(.16,.026,8,32),cyan);emblem.position.set(0,1.3,.39);ninja.add(emblem);
+// Ground and cinematic vertical light shafts
+const floor=new THREE.Mesh(new THREE.CircleGeometry(5,64),mat(0x21150f,.1,.8));floor.rotation.x=-Math.PI/2;floor.position.y=-1.75;scene.add(floor);
+for(let i=0;i<22;i++){const h=2+Math.random()*4;const g=new THREE.Mesh(new THREE.CylinderGeometry(.015,.035,h,8),new THREE.MeshBasicMaterial({color:i%3===0?0x28b9c7:0x75513b,transparent:true,opacity:.14}));g.position.set((Math.random()-.5)*12,h/2-1.6,-2-Math.random()*5);scene.add(g)}
+const particles=new THREE.Group();scene.add(particles);for(let i=0;i<85;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.012+Math.random()*.018,8,8),new THREE.MeshBasicMaterial({color:i%4===0?0x32d7e5:0xd9a879,transparent:true,opacity:.6}));p.position.set((Math.random()-.5)*9,Math.random()*5-1.5,(Math.random()-.5)*5-1);particles.add(p)}
+let targetX=0,targetY=0;addEventListener('pointermove',e=>{targetX=(e.clientX/innerWidth-.5);targetY=(e.clientY/innerHeight-.5)});
+const clock=new THREE.Clock();function animate(){const t=clock.getElapsedTime();ninja.position.y=-1.55+Math.sin(t*1.2)*.055;ninja.rotation.y=-.18+Math.sin(t*.55)*.12+targetX*.12;ninja.rotation.x=targetY*.035;particles.children.forEach((p,i)=>{p.position.y+=Math.sin(t*.35+i)*.0009;if(p.position.y>3.8)p.position.y=-1.7});camera.position.x+=(targetX*.28-camera.position.x)*.018;camera.lookAt(.5,.9,0);renderer.render(scene,camera);requestAnimationFrame(animate)}animate();
+addEventListener('resize',()=>{renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()});
+</script></body></html>
