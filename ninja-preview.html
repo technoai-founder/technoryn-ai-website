@@ -32,9 +32,9 @@ button{font:inherit}
  radial-gradient(ellipse at 76% 27%,rgba(255,195,126,.28),transparent 24%),
  linear-gradient(90deg,rgba(17,11,8,.96) 0%,rgba(17,11,8,.87) 29%,rgba(17,11,8,.36) 57%,rgba(17,11,8,.08) 100%),
  linear-gradient(0deg,#17100d 0%,transparent 22%,transparent 80%,rgba(12,8,7,.55) 100%)}
-.hero:after{content:"";position:absolute;z-index:1;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,var(--amber),transparent);box-shadow:0 0 18px #d99750}
+.hero:after{content:"";position:absolute;z-index:1;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,var(--amber),transparent);box-shadow:0 0 18px #d99750}.hero-glow{position:absolute;z-index:1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 72% 48%,rgba(255,176,100,.16),transparent 36%);mix-blend-mode:screen;transition:opacity .2s}
 .hero-art-wrap{position:absolute;z-index:0;right:0;bottom:-3%;height:112%;width:min(66vw,950px);display:flex;justify-content:flex-end;align-items:flex-end;pointer-events:none;will-change:transform}
-.hero-art{display:block;height:100%;width:100%;object-fit:contain;object-position:right bottom;filter:drop-shadow(-22px 18px 42px rgba(0,0,0,.35));-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.5) 12%,#000 27%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.5) 12%,#000 27%)}
+.hero-art{display:block;height:100%;width:100%;object-fit:contain;object-position:right bottom;filter:drop-shadow(-22px 18px 42px rgba(0,0,0,.35));animation:ninjaIdle 5.5s ease-in-out infinite alternate;transform-origin:65% 75%;will-change:transform; -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.5) 12%,#000 27%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.5) 12%,#000 27%)}
 .hero-copy{position:relative;z-index:3;width:min(630px,54%);margin-left:clamp(24px,7.2vw,112px);padding:112px 0 95px;will-change:transform}
 .eyebrow{display:flex;align-items:center;gap:12px;color:#e5b77f;text-transform:uppercase;letter-spacing:.24em;font-weight:700;font-size:10px}
 .eyebrow:before{content:"";width:35px;height:1px;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
@@ -52,7 +52,7 @@ button{font:inherit}
 .scroll-cue:before{content:"";display:inline-block;width:36px;height:1px;vertical-align:middle;background:var(--cyan);margin-right:12px}
 .ambient{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
 .ember{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffc17b;box-shadow:0 0 12px 2px rgba(255,171,91,.42);opacity:.65;animation:floatEmber 9s linear infinite}
-@keyframes floatEmber{from{transform:translate3d(0,30px,0);opacity:0}15%{opacity:.7}85%{opacity:.4}to{transform:translate3d(35px,-110vh,0);opacity:0}}
+@keyframes ninjaIdle{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-10px,-15px,0) scale(1.025)}}\n@keyframes floatEmber{from{transform:translate3d(0,30px,0);opacity:0}15%{opacity:.7}85%{opacity:.4}to{transform:translate3d(35px,-110vh,0);opacity:0}}
 .section{position:relative;padding:clamp(88px,11vw,150px) clamp(22px,7.2vw,112px);overflow:hidden}
 .section-inner{width:min(var(--max),100%);margin:0 auto}
 .section-kicker{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan);font-weight:750}
@@ -117,7 +117,7 @@ footer{padding:30px clamp(22px,7.2vw,112px);display:flex;justify-content:space-b
 <main>
 <section class="hero" id="home">
  <div class="hero-art-wrap" id="heroArt"><img class="hero-art" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NSuu6b0mqC5StJ1k808DKKqme9/130a21cf-f5c4-4265-ac23-cb30cae8822b.png" alt="TECHNORYN AI ninja mascot in a cinematic mountain temple environment" fetchpriority="high"></div>
- <div class="ambient" aria-hidden="true" id="embers"></div>
+ <div class="hero-glow" id="heroGlow"></div><div class="ambient" aria-hidden="true" id="embers"></div>
  <div class="hero-copy" id="heroCopy">
   <div class="eyebrow">Building Intelligence. Engineering Tomorrow.</div>
   <h1>TECHNORYN <span>AI.</span></h1>
@@ -151,7 +151,7 @@ footer{padding:30px clamp(22px,7.2vw,112px);display:flex;justify-content:space-b
 <script>
 (function(){
  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const progress=document.getElementById('progress'),art=document.getElementById('heroArt'),copy=document.getElementById('heroCopy');
+ const progress=document.getElementById('progress'),art=document.getElementById('heroArt'),copy=document.getElementById('heroCopy'),glow=document.getElementById('heroGlow'),hero=document.querySelector('.hero');
  let ticking=false;
  function update(){
   const max=document.documentElement.scrollHeight-innerHeight;
