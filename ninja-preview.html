@@ -157,9 +157,12 @@ footer{padding:30px clamp(22px,7.2vw,112px);display:flex;justify-content:space-b
   const max=document.documentElement.scrollHeight-innerHeight;
   progress.style.width=(max>0?(scrollY/max)*100:0)+'%';
   if(!reduce){
-   const y=Math.min(scrollY,innerHeight*1.1);
-   art.style.transform='translate3d(0,'+(y*.19)+'px,0) scale('+(1+Math.min(y/innerHeight,.12)*.06)+')';
-   copy.style.transform='translate3d(0,'+(y*.10)+'px,0)';
+   const y=Math.min(scrollY,innerHeight*1.35),p=Math.min(scrollY/innerHeight,1);
+   art.style.transform='translate3d('+(-p*42)+'px,'+(y*.34)+'px,0) scale('+(1+p*.22)+') rotate('+(-p*1.2)+'deg)';
+   copy.style.transform='translate3d(0,'+(y*.22)+'px,0)';
+   art.style.opacity=String(1-Math.max(0,p-.68)*2.8);
+   if(glow) glow.style.opacity=String(1-p*.8);
+   hero.style.setProperty('--scroll-progress',p.toFixed(3));
   }
   ticking=false;
  }
