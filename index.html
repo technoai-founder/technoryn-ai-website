@@ -515,6 +515,16 @@ main.viewport>.content-section,main.viewport>.content-section.alt,main.viewport>
 .team-invite-inner{padding:clamp(34px,5vw,64px);border:1px solid rgba(255,255,255,.16);border-radius:22px;background:linear-gradient(145deg,rgba(216,228,244,.10),rgba(185,204,228,.045));text-align:center}
 .team-invite-inner .section-title,.team-invite-inner .section-copy{margin-left:auto;margin-right:auto}
 .team-invite-inner .connect-link{margin-top:26px;background:#d9e5f4;color:#101a2d;border-color:#d9e5f4}
+
+/* Compact, responsive leadership profiles on the main homepage. */
+.team-section{position:relative;padding:clamp(68px,8vw,104px) clamp(20px,6vw,8vw);background:radial-gradient(ellipse at 50% 0%,rgba(75,101,110,.13),transparent 60%),#070b0e;border-top:1px solid rgba(255,255,255,.07);scroll-margin-top:88px}
+.team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:32px}
+.team-card{min-width:0;padding:clamp(18px,2.5vw,26px);border:1px solid rgba(255,255,255,.14);border-radius:16px;background:linear-gradient(145deg,rgba(28,38,42,.68),rgba(8,14,17,.82));box-shadow:0 12px 34px rgba(0,0,0,.16)}
+.team-index{margin:0 0 13px;color:rgba(220,229,230,.5);font-size:10px;letter-spacing:.16em}
+.team-role{margin:0 0 7px;color:rgba(225,232,233,.78);font-size:12px;font-weight:650;line-height:1.5}
+.team-card h3{margin:0 0 10px;color:#fff;font-size:clamp(22px,3vw,29px);font-weight:520;letter-spacing:-.035em;overflow-wrap:anywhere}
+.team-card>p:last-child{margin:0;color:rgba(226,232,233,.7);font-size:13px;line-height:1.75}
+@media(max-width:620px){.team-section{padding:64px 20px}.team-grid{grid-template-columns:1fr;gap:12px}.team-card{padding:20px}.team-card h3{font-size:25px}}
 </style>
 </head>
 <body>
@@ -593,14 +603,37 @@ Explore practical creativity and useful technology, designed with purpose.</p>
         <h2 class="section-title">Technology with a <span>purpose.</span></h2>
         <p class="section-copy">TECHNORYN AI is an independent technology initiative focused on exploring artificial intelligence and creating useful digital products. Our ambition is to make advanced technology feel intuitive, accessible and meaningful.</p>
       </div>
-      <section class="team-invite content-section alt" id="team">
-  <div class="content-inner team-invite-inner">
-    <p class="section-kicker">The people behind the vision</p>
-    <h2 class="section-title">Meet the people <span>building tomorrow.</span></h2>
-    <p class="section-copy">Discover the people, roles and shared commitment behind TECHNORYN AI.</p>
-    <a class="connect-link" href="team.html">Explore our team ↗</a>
-  </div>
-</section>
+      <section class="team-section" id="team" aria-labelledby="team-title">
+        <div class="content-inner">
+          <div class="scroll-reveal">
+            <p class="section-kicker">The people behind the vision</p>
+            <h2 class="section-title" id="team-title">Meet our <span>leadership team.</span></h2>
+            <p class="section-copy">The people contributing to TECHNORYN AI's direction, operations and continued development.</p>
+          </div>
+          <div class="team-grid">
+            <article class="team-card scroll-reveal">
+              <p class="team-index">01 / LEADERSHIP</p><p class="team-role">Founder &amp; Chief Executive Officer</p>
+              <h3>Sreetej M.</h3><p>Founder of TECHNORYN AI, setting the company's mission, long-term direction and vision for intelligent technology.</p>
+            </article>
+            <article class="team-card scroll-reveal">
+              <p class="team-index">02 / LEADERSHIP</p><p class="team-role">Junior Chief Executive Officer</p>
+              <h3>Sriyan</h3><p>Supports the company's leadership and vision, contributing ideas, teamwork and the company's continued development.</p>
+            </article>
+            <article class="team-card scroll-reveal">
+              <p class="team-index">03 / LEADERSHIP</p><p class="team-role">Manager</p>
+              <h3>Swasthik</h3><p>Supports company operations, coordinates internal activities and helps turn organisational goals into practical progress.</p>
+            </article>
+            <article class="team-card scroll-reveal">
+              <p class="team-index">04 / LEADERSHIP</p><p class="team-role">General Manager</p>
+              <h3>Arjun Krishna</h3><p>Oversees operational activities, supports coordination and helps keep the company's work aligned with its goals.</p>
+            </article>
+            <article class="team-card scroll-reveal">
+              <p class="team-index">05 / LEADERSHIP</p><p class="team-role">HR &amp; Social Media Associate</p>
+              <h3>Devanand PS</h3><p>Supports people operations and HR coordination while helping manage the company's social media and digital presence.</p>
+            </article>
+          </div>
+        </div>
+      </section>
       <div class="approach-panel scroll-reveal">
         <div><p class="section-kicker">Our approach</p><h3>Built around ideas.<br>Driven by possibility.</h3></div>
         <p>We believe the best technology does more than demonstrate what is possible. It helps people create, solve problems and move forward. Every experience should have a clear purpose and a thoughtful design.</p>
