@@ -547,54 +547,65 @@ main.viewport>.site-footer{position:relative;z-index:2}
 
 
 <style id="tr-mobile-scroll-navigation-repair">
-/* Mobile browser repair: make the document the sole vertical scroll surface. */
-html,body{
+/* One natural document scroll surface across phones, tablets and desktop browsers. */
+html{
   width:100%!important;height:auto!important;min-height:100%!important;
-  overflow-x:hidden!important;overflow-y:auto!important;
-  overscroll-behavior-y:auto!important;touch-action:pan-y pinch-zoom!important;
-  scroll-behavior:auto!important;
+  overflow-x:hidden!important;overflow-y:scroll!important;
+  scroll-behavior:auto!important;overscroll-behavior-y:auto!important;
 }
-body{position:relative!important;display:block!important}
+body{
+  position:static!important;display:block!important;
+  width:100%!important;height:auto!important;min-height:100%!important;
+  overflow:visible!important;overscroll-behavior-y:auto!important;
+}
 main.viewport{
-  position:relative!important;display:block!important;inset:auto!important;
+  position:static!important;display:block!important;inset:auto!important;
   width:100%!important;height:auto!important;min-height:100svh!important;
   overflow:visible!important;transform:none!important;
 }
 main.viewport>.screen{
   position:relative!important;display:block!important;
   width:100%!important;height:100svh!important;min-height:100svh!important;
-  overflow:visible!important;touch-action:pan-y pinch-zoom!important;
+  overflow:visible!important;
 }
 .screen>.hero{
   position:absolute!important;inset:0!important;overflow:hidden!important;
-  touch-action:pan-y pinch-zoom!important;
 }
 .header{position:fixed!important;z-index:1000!important}
 .tr-lower-video-bg,.tr-grass-fixed-bg,.tr-hero-flower-video,.tr-hero-second-video{
   pointer-events:none!important;
 }
-/* Prevent the hero headline from being horizontally compressed or clipped on phones. */
+/* Full slogan headline, sized to fit narrow phones and wide laptop screens. */
+.hero-title{width:auto!important;max-width:100%!important;overflow:visible!important}
+.hero-title .line{overflow:visible!important}
+.hero-title .line-reveal{display:block!important;overflow:visible!important}
+.hero-title .line-one{transform:none!important}
+.hero-title .line-one .line-reveal{
+  font-size:clamp(25px,4.2vw,62px)!important;
+  line-height:1.12!important;letter-spacing:-.035em!important;
+  white-space:nowrap!important;
+}
 @media(max-width:619px){
-  .screen{--display-size:clamp(36px,10.2vw,48px)!important;--display-leading:1.12!important}
+  .screen{--display-size:clamp(32px,9vw,42px)!important;--display-leading:1.12!important}
   .hero-content{
     left:var(--gutter-start)!important;right:var(--gutter-end)!important;
     width:auto!important;max-width:none!important;
   }
-  .hero-title{
-    width:100%!important;max-width:100%!important;
-    font-size:var(--display-size)!important;line-height:var(--display-leading)!important;
-    letter-spacing:-1.2px!important;white-space:normal!important;
-    overflow:visible!important;
-  }
+  .hero-title{width:100%!important;white-space:normal!important}
   .hero-title .line{
     display:block!important;width:100%!important;height:auto!important;
-    min-height:var(--display-leading)!important;overflow:visible!important;
-    transform:none!important;white-space:normal!important;
+    min-height:0!important;overflow:visible!important;transform:none!important;
+    white-space:normal!important;
   }
-  .hero-title .line-reveal{
-    display:block!important;transform:none!important;
-    white-space:normal!important;overflow:visible!important;
+  .hero-title .line-one .line-reveal{
+    font-size:clamp(24px,7.1vw,30px)!important;
+    letter-spacing:-.045em!important;
   }
+  .hero-title .line-two .line-reveal{
+    font-size:clamp(31px,8.8vw,40px)!important;
+    letter-spacing:-.04em!important;
+  }
+  .hero-title .line-reveal{white-space:nowrap!important;transform:none!important}
 }
 </style>
 
@@ -654,7 +665,7 @@ main.viewport>.screen{
       </div>
       <div class="hero-content">
         <h1 class="hero-title">
-          <span class="line line-one"><span class="line-reveal">Intelligence.</span></span>
+          <span class="line line-one"><span class="line-reveal">Building Intelligence.</span></span>
           <span class="line line-two"><span class="line-reveal">Built for tomorrow.</span></span>
         </h1>
         <p class="hero-copy">Building intelligent software, AI-powered tools and thoughtful digital experiences.<br>
