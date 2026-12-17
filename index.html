@@ -547,19 +547,21 @@ main.viewport>.site-footer{position:relative;z-index:2}
 
 
 <style id="tr-mobile-scroll-navigation-repair">
-/* One natural document scroll surface across phones, tablets and desktop browsers. */
+/* Keep the document as the page scroll surface on Android, iOS and desktop. */
 html{
   width:100%!important;height:auto!important;min-height:100%!important;
-  overflow-x:hidden!important;overflow-y:scroll!important;
-  scroll-behavior:auto!important;overscroll-behavior-y:auto!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior-y:auto!important;scroll-behavior:auto!important;
 }
 body{
-  position:static!important;display:block!important;
+  position:relative!important;display:block!important;
   width:100%!important;height:auto!important;min-height:100%!important;
-  overflow:visible!important;overscroll-behavior-y:auto!important;
+  overflow-x:hidden!important;overflow-y:visible!important;
+  overscroll-behavior-y:auto!important;
+  -webkit-overflow-scrolling:touch;
 }
 main.viewport{
-  position:static!important;display:block!important;inset:auto!important;
+  position:relative!important;display:block!important;
   width:100%!important;height:auto!important;min-height:100svh!important;
   overflow:visible!important;transform:none!important;
 }
@@ -571,24 +573,43 @@ main.viewport>.screen{
 .screen>.hero{
   position:absolute!important;inset:0!important;overflow:hidden!important;
 }
+/* Critical correction: the video overlay stylesheet had changed the hero copy
+   from bottom-anchored absolute positioning to normal-flow relative positioning. */
+.screen>.hero .hero-content{
+  position:absolute!important;
+  left:var(--gutter-start)!important;
+  right:auto!important;
+  bottom:var(--hero-bottom)!important;
+  top:auto!important;
+  z-index:2!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:flex-start!important;
+  width:auto!important;max-width:calc(100% - var(--gutter-start) - var(--gutter-end))!important;
+}
 .header{position:fixed!important;z-index:1000!important}
 .tr-lower-video-bg,.tr-grass-fixed-bg,.tr-hero-flower-video,.tr-hero-second-video{
   pointer-events:none!important;
 }
-/* Full slogan headline, sized to fit narrow phones and wide laptop screens. */
+/* Keep both headline lines legible and inside the viewport at every size. */
 .hero-title{width:auto!important;max-width:100%!important;overflow:visible!important}
 .hero-title .line{overflow:visible!important}
-.hero-title .line-reveal{display:block!important;overflow:visible!important}
+.hero-title .line-reveal{display:block!important;overflow:visible!important;transform:none!important}
 .hero-title .line-one{transform:none!important}
 .hero-title .line-one .line-reveal{
-  font-size:clamp(25px,4.2vw,62px)!important;
-  line-height:1.12!important;letter-spacing:-.035em!important;
+  font-size:clamp(24px,4.2vw,62px)!important;
+  line-height:1.12!important;letter-spacing:-.04em!important;
+  white-space:nowrap!important;
+}
+.hero-title .line-two .line-reveal{
+  font-size:clamp(31px,4.6vw,64px)!important;
+  line-height:1.12!important;letter-spacing:-.04em!important;
   white-space:nowrap!important;
 }
 @media(max-width:619px){
   .screen{--display-size:clamp(32px,9vw,42px)!important;--display-leading:1.12!important}
-  .hero-content{
+  .screen>.hero .hero-content{
     left:var(--gutter-start)!important;right:var(--gutter-end)!important;
+    bottom:clamp(26px,5.2vh,44px)!important;
     width:auto!important;max-width:none!important;
   }
   .hero-title{width:100%!important;white-space:normal!important}
@@ -598,14 +619,18 @@ main.viewport>.screen{
     white-space:normal!important;
   }
   .hero-title .line-one .line-reveal{
-    font-size:clamp(24px,7.1vw,30px)!important;
+    font-size:clamp(23px,6.8vw,34px)!important;
     letter-spacing:-.045em!important;
   }
   .hero-title .line-two .line-reveal{
-    font-size:clamp(31px,8.8vw,40px)!important;
-    letter-spacing:-.04em!important;
+    font-size:clamp(29px,8.3vw,42px)!important;
+    letter-spacing:-.045em!important;
   }
-  .hero-title .line-reveal{white-space:nowrap!important;transform:none!important}
+  .hero-copy{
+    width:min(100%,390px)!important;
+    font-size:clamp(13px,3.7vw,16px)!important;
+    line-height:1.5!important;
+  }
 }
 </style>
 
