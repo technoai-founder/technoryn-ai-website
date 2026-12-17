@@ -486,22 +486,7 @@ main.viewport>.site-footer{position:relative;z-index:2}
   update();
 })();
 </script>
-<script id="tr-lower-video-visibility">
-(function(){
-  var flower=document.getElementById("flower-experience");
-  var ground=document.getElementById("grass-ground");
-  var bg=document.getElementById("tr-lower-video-bg");
-  if(!flower||!ground||!bg)return;
-  function update(){
-    var flowerBottom=flower.getBoundingClientRect().bottom;
-    var groundTop=ground.getBoundingClientRect().top;
-    bg.classList.toggle("is-visible",flowerBottom<=0&&groundTop>0);
-  }
-  window.addEventListener("scroll",update,{passive:true});
-  window.addEventListener("resize",update,{passive:true});
-  update();
-})();
-</script>
+
 
 </head>
 <body>
