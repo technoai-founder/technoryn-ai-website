@@ -443,29 +443,49 @@ to{opacity:1;transform:none}}
 </style>
 
 <style id="tr-flower-video-section">
-.tr-flower-section{position:relative;z-index:4;width:100%;height:100svh;min-height:560px;overflow:hidden;background:#080604;border:0;padding:0}
-.tr-flower-fullscreen>video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:#080604}
-.tr-flower-fullscreen:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 32%,transparent 70%,rgba(0,0,0,.36))}
-.tr-flower-caption{position:absolute;z-index:2;left:clamp(22px,6vw,84px);right:22px;bottom:clamp(28px,6vh,70px);color:#fff;pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.65)}
-.tr-flower-caption span{font-size:11px;font-weight:700;letter-spacing:.24em}
-.tr-flower-caption h2{margin:12px 0 0;color:#fff;font-size:clamp(30px,5vw,58px);font-weight:500;letter-spacing:-.04em}
-@media(max-width:650px){.tr-flower-section{min-height:560px;height:100svh}.tr-flower-fullscreen>video{object-position:center}.tr-flower-caption{bottom:32px}.tr-flower-caption h2{max-width:340px}}
+/* One flower video lives inside the original hero, behind the headline. */
+.screen>.hero{overflow:hidden}
+.tr-hero-flower-video{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#080604}
+.tr-hero-flower-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.tr-hero-flower-video:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,.14) 48%,rgba(0,0,0,.48))}
+.screen>.hero .hero-content{z-index:2}
 </style>
 
 <style id="tr-grass-video-backgrounds">
-/* Lower-page meadow background: appears only after the original flower scene. */
-.tr-lower-video-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .65s ease,visibility 0s linear .65s;background:#17251a}
-.tr-lower-video-bg.is-visible{opacity:1;visibility:visible;transition:opacity .65s ease,visibility 0s}
-.tr-lower-video-bg video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center 48%}
-.tr-lower-video-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,12,8,.42),rgba(7,12,8,.56))}
+/* Meadow stays fixed behind the lower content, then hands over to the grass-ground scene. */
+.tr-lower-video-bg,.tr-grass-fixed-bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.tr-lower-video-bg{z-index:0;background:#17251a}
+.tr-grass-fixed-bg{z-index:1;background:#243a22}
+.tr-lower-video-bg.is-visible,.tr-grass-fixed-bg.is-visible{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}
+.tr-lower-video-bg video,.tr-grass-fixed-bg video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.tr-lower-video-bg video{object-position:center 48%}
+.tr-grass-fixed-bg video{object-position:center 72%}
+.tr-lower-video-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,12,8,.38),rgba(7,12,8,.52))}
+.tr-grass-fixed-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,10,7,.10),rgba(5,10,7,.24) 65%,rgba(5,10,7,.34))}
 main.viewport>.content-section,main.viewport>.vision-section{position:relative;z-index:2;background:linear-gradient(180deg,rgba(5,10,7,.60),rgba(5,10,7,.70))!important}
 main.viewport>.site-footer{position:relative;z-index:2}
-.tr-grass-ground{position:relative;z-index:2;width:100%;height:clamp(230px,34vw,440px);min-height:230px;overflow:hidden;background:#243a22}
-.tr-grass-ground video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 72%;display:block}
-.tr-grass-ground-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,10,7,.08),rgba(5,10,7,.18) 55%,rgba(5,10,7,.42))}
-@media(max-width:650px){.tr-grass-ground{height:270px;min-height:230px}.tr-grass-ground video{object-position:center 72%}}
-@media(prefers-reduced-motion:reduce){.tr-lower-video-bg{transition:none}}
+.tr-grass-ground{position:relative;z-index:2;width:100%;height:55svh;min-height:280px;max-height:520px;overflow:hidden;background:transparent}
+@media(prefers-reduced-motion:reduce){.tr-lower-video-bg,.tr-grass-fixed-bg{transition:none}}
 </style>
+<script id="tr-lower-video-visibility">
+(function(){
+  var screen=document.getElementById("screen");
+  var ground=document.getElementById("grass-ground");
+  var meadow=document.getElementById("tr-lower-video-bg");
+  var grass=document.getElementById("tr-grass-fixed-bg");
+  if(!screen||!ground||!meadow||!grass)return;
+  function update(){
+    var screenBottom=screen.getBoundingClientRect().bottom;
+    var groundRect=ground.getBoundingClientRect();
+    var groundActive=groundRect.bottom>0&&groundRect.top<window.innerHeight;
+    meadow.classList.toggle("is-visible",screenBottom<=0&&!groundActive&&groundRect.top>=window.innerHeight);
+    grass.classList.toggle("is-visible",groundActive);
+  }
+  window.addEventListener("scroll",update,{passive:true});
+  window.addEventListener("resize",update);
+  update();
+})();
+</script>
 <script id="tr-lower-video-visibility">
 (function(){
   var flower=document.getElementById("flower-experience");
@@ -527,6 +547,11 @@ main.viewport>.site-footer{position:relative;z-index:2}
     </header>
 
     <section class="hero">
+      <div class="tr-hero-flower-video" aria-hidden="true">
+        <video autoplay muted loop playsinline preload="auto">
+          <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260808_064556_051587f1-74a1-4336-8c05-4dde3594ed05.mp4" type="video/mp4">
+        </video>
+      </div>
       <div class="hero-content">
         <h1 class="hero-title">
           <span class="line line-one"><span class="line-reveal">Intelligence.</span></span>
@@ -540,14 +565,6 @@ Explore practical creativity and useful technology, designed with purpose.</p>
         </button>
       </div>
     </section>
-  </section>
-
-  <section class="tr-flower-section tr-flower-fullscreen" id="flower-experience" aria-label="TECHNORYN AI full-screen 3D flower film">
-    <video autoplay muted loop playsinline preload="auto" aria-label="Full-screen TECHNORYN AI 3D flower video">
-      <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260808_064556_051587f1-74a1-4336-8c05-4dde3594ed05.mp4" type="video/mp4">
-      Your browser does not support embedded video.
-    </video>
-    <div class="tr-flower-caption"><span>TECHNORYN AI</span><h2>A living expression of imagination.</h2></div>
   </section>
 
   <div class="tr-lower-video-bg" id="tr-lower-video-bg" aria-hidden="true">
@@ -616,12 +633,12 @@ Explore practical creativity and useful technology, designed with purpose.</p>
 
 
 
-  <section class="tr-grass-ground" id="grass-ground" aria-label="Animated grass landscape">
-    <video autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true">
+  <div class="tr-grass-fixed-bg" id="tr-grass-fixed-bg" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="auto" disablepictureinpicture>
       <source src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NSuu6b0mqC5StJ1k808DKKqme9/dcc9d024-131b-497c-8a22-b2a6b3135716.mp4" type="video/mp4">
     </video>
-    <div class="tr-grass-ground-shade" aria-hidden="true"></div>
-  </section>
+  </div>
+  <section class="tr-grass-ground" id="grass-ground" aria-label="Grass-ground video viewing area"></section>
 
   <footer class="site-footer" id="contact">
     <div class="footer-main">
