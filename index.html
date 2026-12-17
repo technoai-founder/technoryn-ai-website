@@ -547,52 +547,54 @@ main.viewport>.site-footer{position:relative;z-index:2}
 
 
 <style id="tr-mobile-scroll-navigation-repair">
-/* Android browser scroll-root repair: allow the document, not the hero, to own vertical scrolling. */
-html{
-  height:auto!important;
-  min-height:100%!important;
-  overflow-x:clip!important;
-  overflow-y:auto!important;
+/* Mobile browser repair: make the document the sole vertical scroll surface. */
+html,body{
+  width:100%!important;height:auto!important;min-height:100%!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior-y:auto!important;touch-action:pan-y pinch-zoom!important;
   scroll-behavior:auto!important;
-  overscroll-behavior-y:auto!important;
 }
-body{
-  position:static!important;
-  display:block!important;
-  width:100%!important;
-  height:auto!important;
-  min-height:100%!important;
-  overflow-x:clip!important;
-  overflow-y:visible!important;
-  touch-action:pan-y pinch-zoom!important;
-  overscroll-behavior-y:auto!important;
-}
+body{position:relative!important;display:block!important}
 main.viewport{
-  position:relative!important;
-  display:block!important;
-  inset:auto!important;
-  width:100%!important;
-  height:auto!important;
-  min-height:100svh!important;
-  overflow:visible!important;
-  transform:none!important;
+  position:relative!important;display:block!important;inset:auto!important;
+  width:100%!important;height:auto!important;min-height:100svh!important;
+  overflow:visible!important;transform:none!important;
 }
 main.viewport>.screen{
-  position:relative!important;
-  height:100svh!important;
-  min-height:100svh!important;
-  flex:none!important;
+  position:relative!important;display:block!important;
+  width:100%!important;height:100svh!important;min-height:100svh!important;
+  overflow:visible!important;touch-action:pan-y pinch-zoom!important;
+}
+.screen>.hero{
+  position:absolute!important;inset:0!important;overflow:hidden!important;
   touch-action:pan-y pinch-zoom!important;
 }
-.header{
-  position:fixed!important;
-  z-index:1000!important;
-}
+.header{position:fixed!important;z-index:1000!important}
 .tr-lower-video-bg,.tr-grass-fixed-bg,.tr-hero-flower-video,.tr-hero-second-video{
   pointer-events:none!important;
 }
-@media(max-width:850px){
-  html{scroll-behavior:auto!important}
+/* Prevent the hero headline from being horizontally compressed or clipped on phones. */
+@media(max-width:619px){
+  .screen{--display-size:clamp(36px,10.2vw,48px)!important;--display-leading:1.12!important}
+  .hero-content{
+    left:var(--gutter-start)!important;right:var(--gutter-end)!important;
+    width:auto!important;max-width:none!important;
+  }
+  .hero-title{
+    width:100%!important;max-width:100%!important;
+    font-size:var(--display-size)!important;line-height:var(--display-leading)!important;
+    letter-spacing:-1.2px!important;white-space:normal!important;
+    overflow:visible!important;
+  }
+  .hero-title .line{
+    display:block!important;width:100%!important;height:auto!important;
+    min-height:var(--display-leading)!important;overflow:visible!important;
+    transform:none!important;white-space:normal!important;
+  }
+  .hero-title .line-reveal{
+    display:block!important;transform:none!important;
+    white-space:normal!important;overflow:visible!important;
+  }
 }
 </style>
 
