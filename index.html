@@ -545,6 +545,32 @@ main.viewport>.site-footer{position:relative;z-index:2}
 </script>
 
 
+
+<style id="tr-mobile-scroll-navigation-repair">
+/* Mobile reverse-scroll repair: keep the document as the only vertical scroll surface. */
+html,body{
+  height:auto!important;
+  min-height:100%!important;
+  overflow-x:hidden!important;
+  overflow-y:scroll!important;
+  overscroll-behavior-y:auto!important;
+  touch-action:pan-y pinch-zoom;
+}
+body{position:relative!important}
+main.viewport{position:relative!important;overflow:visible!important;min-height:100svh}
+#screen{flex:none;touch-action:pan-y pinch-zoom}
+.tr-lower-video-bg,.tr-grass-fixed-bg,.tr-hero-flower-video,.tr-hero-second-video{
+  pointer-events:none!important;
+}
+.header{
+  position:fixed!important;
+  z-index:1000!important;
+}
+@media(max-width:850px){
+  html,body{scroll-behavior:auto!important}
+}
+</style>
+
 </head>
 <body>
 <main class="viewport">
