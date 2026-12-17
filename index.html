@@ -532,6 +532,17 @@ main.viewport>.content-section,main.viewport>.content-section.alt,main.viewport>
 .team-page-link-wrap{text-align:center;margin-top:24px}
 @media(max-width:650px){.team-section{padding:64px 20px}.team-grid{grid-template-columns:1fr;gap:14px}.team-card{padding:21px}.team-card h3{font-size:29px}}
 </style>
+
+<style id="tr-flower-video-section">
+.tr-flower-section{position:relative;z-index:2;padding:clamp(64px,8vw,104px) clamp(20px,6vw,8vw);overflow:hidden;text-align:center;background:linear-gradient(145deg,rgba(43,26,20,.94),rgba(18,11,9,.97));border-top:1px solid rgba(231,190,126,.2)}
+.tr-flower-inner{width:min(1080px,100%);margin:0 auto}
+.tr-flower-section .section-kicker{color:#d9ae72}
+.tr-flower-section .section-title{color:#fff3df}
+.tr-flower-section .section-copy{max-width:680px;margin:0 auto 30px;color:rgba(249,237,218,.78)}
+.tr-flower-frame{position:relative;max-width:980px;margin:0 auto;overflow:hidden;border:1px solid rgba(227,182,111,.38);border-radius:22px;background:#100b09;box-shadow:0 24px 70px rgba(0,0,0,.42)}
+.tr-flower-frame video{display:block;width:100%;height:auto;max-height: min(72vh,720px);aspect-ratio:16/9;object-fit:cover;background:#100b09}
+@media(max-width:650px){.tr-flower-section{padding:58px 16px}.tr-flower-frame{border-radius:14px}.tr-flower-frame video{aspect-ratio:4/5;max-height:68vh}}
+</style>
 </head>
 <body>
 
@@ -543,9 +554,7 @@ main.viewport>.content-section,main.viewport>.content-section.alt,main.viewport>
 </div>
 <main class="viewport">
   <section class="screen" id="screen">
-    <video class="background" autoplay muted loop playsinline preload="metadata" disablepictureinpicture aria-hidden="true">
-      <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260808_064556_051587f1-74a1-4336-8c05-4dde3594ed05.mp4" type="video/mp4">
-    </video>
+    
 
     <header class="header" id="header">
       <a class="brand" href="#screen" aria-label="TECHNORYN AI home">
@@ -655,6 +664,20 @@ Explore practical creativity and useful technology, designed with purpose.</p>
 
   <section class="vision-section" id="vision">
     <div class="vision-content scroll-reveal"><p class="section-kicker">Looking ahead</p><h2 class="section-title">The future is not simply predicted.<br><span>It is created.</span></h2><p class="section-copy">We are at the beginning of a journey. With curiosity, careful experimentation and a commitment to useful innovation, TECHNORYN AI aims to contribute to a more intelligent digital future.</p><a class="connect-link" href="mailto:info@technorynai.us.ci">Connect with us</a></div>
+  </section>
+
+  <section class="tr-flower-section" id="flower-experience" aria-labelledby="flower-title">
+    <div class="tr-flower-inner">
+      <p class="section-kicker">A creative moment</p>
+      <h2 class="section-title" id="flower-title">A 3D flower <span>experience.</span></h2>
+      <p class="section-copy">A visual expression of creativity, motion and imagination — from the TECHNORYN AI experience.</p>
+      <div class="tr-flower-frame">
+        <video autoplay muted loop playsinline controls preload="metadata" aria-label="TECHNORYN AI 3D flower animation">
+          <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260808_064556_051587f1-74a1-4336-8c05-4dde3594ed05.mp4" type="video/mp4">
+          Your browser does not support embedded video.
+        </video>
+      </div>
+    </div>
   </section>
 
   <footer class="site-footer" id="contact">
