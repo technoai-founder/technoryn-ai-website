@@ -580,6 +580,16 @@ html.tn-intro-active #tn-site-video-bg{visibility:visible!important;opacity:1!im
 }
 </style>
 <script>document.documentElement.classList.add('tn-intro-active');</script>
+<style id="tn-centred-hero-fix">
+#screen>.hero .hero-content.tn-centered-hero{
+  position:absolute!important;left:50%!important;right:auto!important;top:50%!important;bottom:auto!important;
+  transform:translate(-50%,-50%)!important;width:min(1420px,94vw)!important;max-width:none!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;
+}
+@media(max-width:619px){
+  #screen>.hero .hero-content.tn-centered-hero{width:96vw!important;left:50%!important;right:auto!important;top:50%!important;bottom:auto!important}
+}
+</style>
 </head>
 <body>
 <div id="tn-doomsday-intro" aria-hidden="true">
