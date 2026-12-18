@@ -1209,30 +1209,5 @@ LzCbDiZOIaYbmBB0/qgcwtwRJXQQMFEEeh0IQIIIYZ2XNj6//9k=
 })();
 </script>
 
-<!-- TECHNORYN AI intro audio: automatic playback is attempted on page load. -->
-<audio id="tn-homepage-intro-audio" autoplay preload="auto" playsinline>
-  <source src="/avengers_ringtone.mp3" type="audio/mpeg">
-</audio>
-<script id="tn-homepage-audio-script">
-(function(){
-  var audio=document.getElementById("tn-homepage-intro-audio");
-  if(!audio)return;
-  audio.volume=0.72;
-  audio.loop=false;
-  function attemptPlayback(){
-    try{
-      var result=audio.play();
-      if(result&&typeof result.catch==="function")result.catch(function(){});
-    }catch(e){}
-  }
-  if(document.readyState==="loading"){
-    document.addEventListener("DOMContentLoaded",attemptPlayback,{once:true});
-  }else{
-    attemptPlayback();
-  }
-  window.addEventListener("pageshow",attemptPlayback,{once:true});
-})();
-</script>
-
 </body>
 </html>
