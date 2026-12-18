@@ -437,7 +437,7 @@ to{opacity:1;transform:none}}
 .team-role{display:inline-block;margin:0 0 7px;padding:6px 10px;border-radius:30px;background:#14182a;color:#e1dedf;font-size:9px;line-height:1.4}
 .team-card h3{margin:8px 0;color:#14182a;font:600 clamp(26px,3vw,32px)/1.1 Georgia,serif;letter-spacing:0;overflow-wrap:anywhere}
 .team-card>p:last-child{margin:0;color:#20263a;font-size:14px;line-height:1.7}
-.founder-only-card{max-width:650px;margin:32px auto 0}
+.founder-only-card{max-width:900px;margin:32px auto 0;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(22px,4vw,36px);align-items:center}.founder-portrait{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 24%;border-radius:14px;box-shadow:0 12px 28px #0e122833}.founder-copy{min-width:0}@media(max-width:650px){.founder-only-card{grid-template-columns:1fr;max-width:480px}.founder-portrait{max-width:300px;margin:0 auto}}
 .team-page-link-wrap{text-align:center;margin-top:24px}
 @media(max-width:650px){.team-section{padding:64px 20px}.team-grid{grid-template-columns:1fr;gap:14px}.team-card{padding:21px}.team-card h3{font-size:29px}}
 </style>
@@ -728,7 +728,7 @@ Explore practical creativity and useful technology, designed with purpose.</p>
             <p class="section-kicker">Founder</p>
             <h2 class="section-title" id="team-title">The vision behind <span>TECHNORYN AI.</span></h2>
           </div>
-          <article class="team-card founder-only-card scroll-reveal">
+          <article class="team-card founder-only-card scroll-reveal"><img class="founder-portrait" src="assets/technoryn-ceo.jpg" alt="Sreetej M., Founder and Chief Executive Officer of TECHNORYN AI" loading="lazy"><div class="founder-copy">
             <p class="team-index">FOUNDER / LEADERSHIP</p>
             <p class="team-role">Founder &amp; Chief Executive Officer</p>
             <h3>Sreetej M.</h3>
@@ -737,7 +737,7 @@ Explore practical creativity and useful technology, designed with purpose.</p>
               <p>His work explores artificial intelligence through practical digital experiences, including TECHNORYN AI Creator Studio and its creative tools. Through hands-on building and continuous experimentation, he aims to make advanced technology more approachable and create products with a clear purpose.</p>
             </div>
             <p class="founder-signature">Building Intelligence. Engineering Tomorrow.</p>
-          </article>
+          </div></article>
           <div class="team-page-link-wrap"><a class="connect-link" href="team.html">Meet the team</a></div>
         </div>
       </section>
