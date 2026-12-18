@@ -1209,44 +1209,28 @@ LzCbDiZOIaYbmBB0/qgcwtwRJXQQMFEEeh0IQIIIYZ2XNj6//9k=
 })();
 </script>
 
-<!-- TECHNORYN AI intro audio: autoplay is attempted; browsers may require a visitor tap. -->
-<audio id="tn-homepage-intro-audio" preload="auto" playsinline>
+<!-- TECHNORYN AI intro audio: automatic playback is attempted on page load. -->
+<audio id="tn-homepage-intro-audio" autoplay preload="auto" playsinline>
   <source src="/avengers_ringtone.mp3" type="audio/mpeg">
 </audio>
-<style>
-#tn-audio-enable{position:fixed;right:18px;bottom:18px;z-index:2147483000;display:none;
-  padding:11px 15px;border:1px solid rgba(255,255,255,.24);border-radius:999px;
-  color:#fff;background:rgba(8,13,16,.82);backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);font:600 13px/1.2 Arial,sans-serif;
-  box-shadow:0 5px 22px rgba(0,0,0,.35)}
-#tn-audio-enable.show{display:block}
-</style>
-<button id="tn-audio-enable" type="button" aria-label="Play TECHNORYN AI intro music">▶ Enable intro sound</button>
 <script id="tn-homepage-audio-script">
 (function(){
   var audio=document.getElementById("tn-homepage-intro-audio");
-  var button=document.getElementById("tn-audio-enable");
-  if(!audio||!button)return;
+  if(!audio)return;
   audio.volume=0.72;
   audio.loop=false;
-  function hideButton(){button.classList.remove("show");}
-  function showButton(){button.classList.add("show");}
-  function startAudio(){
-    var result=audio.play();
-    if(result&&typeof result.then==="function"){
-      result.then(hideButton).catch(showButton);
-    }else{hideButton();}
+  function attemptPlayback(){
+    try{
+      var result=audio.play();
+      if(result&&typeof result.catch==="function")result.catch(function(){});
+    }catch(e){}
   }
-  button.addEventListener("click",function(){
-    startAudio();
-  });
-  audio.addEventListener("playing",hideButton);
-  audio.addEventListener("error",function(){
-    button.textContent="Intro audio unavailable";
-    showButton();
-    button.disabled=true;
-  });
-  startAudio();
+  if(document.readyState==="loading"){
+    document.addEventListener("DOMContentLoaded",attemptPlayback,{once:true});
+  }else{
+    attemptPlayback();
+  }
+  window.addEventListener("pageshow",attemptPlayback,{once:true});
 })();
 </script>
 
