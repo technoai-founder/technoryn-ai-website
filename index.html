@@ -634,8 +634,31 @@ main.viewport>.screen{
 }
 </style>
 
+<style id="tn-doomsday-intro-style">
+#tn-doomsday-intro{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;overflow:hidden;background:#030609;opacity:1;visibility:visible;isolation:isolate;transition:opacity .62s ease,visibility .62s ease}
+#tn-doomsday-intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;background:#030609}
+#tn-doomsday-intro:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.02) 0%,rgba(0,0,0,.03) 48%,rgba(0,0,0,.16) 68%,rgba(0,0,0,.78) 100%)}
+#tn-doomsday-wordmark{position:absolute;z-index:1;left:50%;bottom:clamp(58px,11vh,132px);width:min(94vw,900px);text-align:center;opacity:0;transform:translate(-50%,14px);transition:opacity .72s ease,transform .72s cubic-bezier(.2,.75,.2,1);pointer-events:none}
+#tn-doomsday-intro.tn-show-title #tn-doomsday-wordmark{opacity:1;transform:translate(-50%,0)}
+#tn-doomsday-wordmark .tn-sigil{position:relative;width:42px;height:42px;margin:0 auto 12px;border:1px solid rgba(245,211,147,.9);border-radius:50%;display:grid;place-items:center;color:#ffe2a8;font-size:34px;line-height:1;text-shadow:0 0 16px rgba(255,203,111,.85);box-shadow:0 0 24px rgba(225,169,81,.24),inset 0 0 12px rgba(225,169,81,.15)}
+#tn-doomsday-wordmark .tn-title{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,8.2vw,76px);font-weight:900;letter-spacing:-.045em;line-height:.98;white-space:nowrap;color:#f7e8c1;background:linear-gradient(180deg,#fff8df 0%,#d7d5cc 29%,#a7793d 66%,#ffe6ac 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:.65px rgba(255,237,193,.55);filter:drop-shadow(0 3px 1px rgba(0,0,0,.95)) drop-shadow(0 0 16px rgba(230,174,92,.36))}
+#tn-doomsday-wordmark .tn-strap{width:min(84vw,500px);margin:15px auto 0;padding-top:13px;border-top:1px solid rgba(233,190,120,.84);font-family:Arial,sans-serif;font-size:clamp(8px,2.05vw,15px);font-weight:600;letter-spacing:.17em;line-height:1.5;color:#fff0d1;text-shadow:0 2px 5px rgba(0,0,0,.9)}
+#tn-doomsday-intro.tn-exit{opacity:0;visibility:hidden;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#tn-doomsday-intro,#tn-doomsday-wordmark{transition:none}}
+</style>
 </head>
 <body>
+<div id="tn-doomsday-intro" aria-hidden="true">
+  <video id="tn-doomsday-video" autoplay muted playsinline webkit-playsinline preload="auto" disablepictureinpicture tabindex="-1">
+    <source src="https://technoryn-overlay-media.technoryn-ai.workers.dev/doomsday-intro.mp4" type="video/mp4">
+  </video>
+  <div id="tn-doomsday-wordmark">
+    <div class="tn-sigil">✦</div>
+    <div class="tn-title">TECHNORYN AI</div>
+    <div class="tn-strap">BUILDING INTELLIGENCE. ENGINEERING TOMORROW.</div>
+  </div>
+</div>
+
 <main class="viewport">
   <section class="screen" id="screen">
     
@@ -885,5 +908,48 @@ Explore practical creativity and useful technology, designed with purpose.</p>
 
 
 
+<script id="tn-doomsday-intro-script">
+(function(){
+  var layer=document.getElementById("tn-doomsday-intro");
+  var video=document.getElementById("tn-doomsday-video");
+  if(!layer||!video)return;
+  try{
+    if(sessionStorage.getItem("tnDoomsdayIntroSeenV1")==="1"){layer.remove();return;}
+    sessionStorage.setItem("tnDoomsdayIntroSeenV1","1");
+  }catch(e){}
+  var oldHtmlOverflow=document.documentElement.style.overflow;
+  var oldBodyOverflow=document.body.style.overflow;
+  document.documentElement.style.overflow="hidden";
+  document.body.style.overflow="hidden";
+  var closed=false,holding=false;
+  function closeIntro(){
+    if(closed)return;
+    closed=true;
+    layer.classList.add("tn-exit");
+    window.setTimeout(function(){
+      if(layer.parentNode)layer.remove();
+      document.documentElement.style.overflow=oldHtmlOverflow;
+      document.body.style.overflow=oldBodyOverflow;
+    },680);
+  }
+  function revealBrand(){
+    if(holding||closed)return;
+    holding=true;
+    try{video.pause();video.currentTime=6;}catch(e){}
+    layer.classList.add("tn-show-title");
+    window.setTimeout(closeIntro,2500);
+  }
+  video.addEventListener("timeupdate",function(){
+    if(video.currentTime>=6)revealBrand();
+  });
+  video.addEventListener("error",closeIntro,{once:true});
+  var safety=window.setTimeout(closeIntro,14000);
+  video.addEventListener("playing",function(){window.clearTimeout(safety);safety=window.setTimeout(closeIntro,14000);},{once:true});
+  try{
+    var playPromise=video.play();
+    if(playPromise&&typeof playPromise.catch==="function")playPromise.catch(closeIntro);
+  }catch(e){closeIntro();}
+})();
+</script>
 </body>
 </html>
