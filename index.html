@@ -442,107 +442,12 @@ to{opacity:1;transform:none}}
 @media(max-width:650px){.team-section{padding:64px 20px}.team-grid{grid-template-columns:1fr;gap:14px}.team-card{padding:21px}.team-card h3{font-size:29px}}
 </style>
 
-<style id="tr-flower-video-section">
-/* One flower video lives inside the original hero, behind the headline. */
-.screen>.hero{overflow:hidden}
-.tr-hero-flower-video{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#080604}
-.tr-hero-flower-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-.tr-hero-flower-video:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,.14) 48%,rgba(0,0,0,.48))}
-.screen>.hero .hero-content{z-index:2}
-</style>
 
-<style id="tr-second-video-overlay">
-/* Second homepage video overlay: visible through 70%, fading smoothly to transparent over the bottom 30%. */
-.tr-hero-second-video{
-  position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;
-}
-.tr-hero-second-video video{
-  position:absolute;inset:0;width:100%;height:100%;display:block;
-  object-fit:cover;object-position:center;
-  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 70%,rgba(0,0,0,.78) 80%,rgba(0,0,0,.38) 90%,transparent 100%);
-  mask-image:linear-gradient(to bottom,#000 0%,#000 70%,rgba(0,0,0,.78) 80%,rgba(0,0,0,.38) 90%,transparent 100%);
-}
-.screen>.hero .hero-content{position:relative;z-index:2}
-</style>
 
-<style id="tr-grass-video-backgrounds">
-/* Fixed video layers: meadow fills the content background; grass remains pinned to the phone's lower edge. */
-.tr-lower-video-bg,.tr-grass-fixed-bg{
-  position:fixed;overflow:hidden;pointer-events:none;
-  opacity:0;visibility:hidden;
-  transition:opacity .4s ease,visibility 0s linear .4s;
-}
-.tr-lower-video-bg{inset:0;z-index:0;background:#17251a}
-.tr-grass-fixed-bg{
-  left:0;right:0;bottom:0;z-index:1;
-  height:clamp(104px,16svh,176px);
-  background:#243a22;
-  border-top:1px solid rgba(255,255,255,.18);
-}
-.tr-lower-video-bg.is-visible,.tr-grass-fixed-bg.is-visible{
-  opacity:1;visibility:visible;transition:opacity .4s ease,visibility 0s;
-}
-.tr-lower-video-bg video,.tr-grass-fixed-bg video{
-  position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;
-}
-.tr-lower-video-bg video{object-position:center 48%}
-.tr-grass-fixed-bg video{object-position:center 76%}
-.tr-lower-video-bg:after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(7,12,8,.32),rgba(7,12,8,.48));
-}
-.tr-grass-fixed-bg:after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(5,10,7,.04),rgba(5,10,7,.20));
-}
-main.viewport>.content-section{
-  position:relative;z-index:2;
-  background:linear-gradient(145deg,rgba(43,26,20,.48) 0%,rgba(28,16,13,.58) 56%,rgba(18,11,9,.66) 100%)!important;
-}
-main.viewport>.content-section.alt{
-  background:radial-gradient(ellipse at 78% 0%,rgba(192,132,75,.12),transparent 52%),linear-gradient(145deg,rgba(56,34,25,.46) 0%,rgba(36,21,15,.56) 58%,rgba(23,14,11,.64) 100%)!important;
-}
-main.viewport>.vision-section{
-  position:relative;z-index:2;
-  background:linear-gradient(145deg,rgba(43,26,20,.50),rgba(23,14,11,.66))!important;
-}
-main.viewport>.site-footer{position:relative;z-index:2}
-@media(prefers-reduced-motion:reduce){
-  .tr-lower-video-bg,.tr-grass-fixed-bg{transition:none}
-}
-/* Deployment asset refresh: December 17, 2026. */
-</style>
-<script id="tr-lower-video-visibility">
-(function(){
-  function initialiseVideoLayers(){
-    var screen=document.getElementById("screen");
-    var footer=document.getElementById("contact");
-    var meadow=document.getElementById("tr-lower-video-bg");
-    var grass=document.getElementById("tr-grass-fixed-bg");
-    if(!screen||!footer||!meadow||!grass)return;
 
-    function updateVideoVisibility(){
-      var heroBottom=screen.getBoundingClientRect().bottom;
-      var footerTop=footer.getBoundingClientRect().top;
-      /* Both fixed videos appear through the scrollable content, then switch off as the footer arrives. */
-      var contentVisible=heroBottom<=0&&footerTop>=window.innerHeight;
-      meadow.classList.toggle("is-visible",contentVisible);
-      grass.classList.toggle("is-visible",contentVisible);
-    }
 
-    window.addEventListener("scroll",updateVideoVisibility,{passive:true});
-    window.addEventListener("resize",updateVideoVisibility);
-    updateVideoVisibility();
-  }
 
-  /* This script is in <head>; wait until the page elements exist before binding scroll behaviour. */
-  if(document.readyState==="loading"){
-    document.addEventListener("DOMContentLoaded",initialiseVideoLayers,{once:true});
-  }else{
-    initialiseVideoLayers();
-  }
-})();
-</script>
+
 
 
 
@@ -634,32 +539,114 @@ main.viewport>.screen{
 }
 </style>
 
-<style id="tn-doomsday-intro-style">
-#tn-doomsday-intro{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;overflow:hidden;background:#030609;opacity:1;visibility:visible;isolation:isolate;transition:opacity .62s ease,visibility .62s ease}
-#tn-doomsday-intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;background:#030609}
-#tn-doomsday-intro:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.02) 0%,rgba(0,0,0,.03) 48%,rgba(0,0,0,.16) 68%,rgba(0,0,0,.78) 100%)}
-#tn-doomsday-wordmark{position:absolute;z-index:1;left:50%;bottom:clamp(58px,11vh,132px);width:min(94vw,900px);text-align:center;opacity:0;transform:translate(-50%,14px);transition:opacity .72s ease,transform .72s cubic-bezier(.2,.75,.2,1);pointer-events:none}
-#tn-doomsday-intro.tn-show-title #tn-doomsday-wordmark{opacity:1;transform:translate(-50%,0)}
-#tn-doomsday-wordmark .tn-sigil{position:relative;width:42px;height:42px;margin:0 auto 12px;border:1px solid rgba(245,211,147,.9);border-radius:50%;display:grid;place-items:center;color:#ffe2a8;font-size:34px;line-height:1;text-shadow:0 0 16px rgba(255,203,111,.85);box-shadow:0 0 24px rgba(225,169,81,.24),inset 0 0 12px rgba(225,169,81,.15)}
-#tn-doomsday-wordmark .tn-title{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,8.2vw,76px);font-weight:900;letter-spacing:-.045em;line-height:.98;white-space:nowrap;color:#f7e8c1;background:linear-gradient(180deg,#fff8df 0%,#d7d5cc 29%,#a7793d 66%,#ffe6ac 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:.65px rgba(255,237,193,.55);filter:drop-shadow(0 3px 1px rgba(0,0,0,.95)) drop-shadow(0 0 16px rgba(230,174,92,.36))}
-#tn-doomsday-wordmark .tn-strap{width:min(84vw,500px);margin:15px auto 0;padding-top:13px;border-top:1px solid rgba(233,190,120,.84);font-family:Arial,sans-serif;font-size:clamp(8px,2.05vw,15px);font-weight:600;letter-spacing:.17em;line-height:1.5;color:#fff0d1;text-shadow:0 2px 5px rgba(0,0,0,.9)}
-#tn-doomsday-intro.tn-exit{opacity:0;visibility:hidden;pointer-events:none}
-@media(prefers-reduced-motion:reduce){#tn-doomsday-intro,#tn-doomsday-wordmark{transition:none}}
+
+<style id="tn-full-doomsday-background">
+html,body{background:#02050a!important}
+main.viewport{isolation:isolate!important;background:transparent!important}
+main.viewport>*:not(#tn-site-video-bg){position:relative;z-index:2}
+#screen,.screen{background:transparent!important}
+#screen::before{background:linear-gradient(180deg,rgba(0,0,0,.20),transparent 24%,rgba(0,0,0,.06) 70%,rgba(0,0,0,.32))!important}
+#tn-site-video-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#02050a}
+#tn-site-video-bg video{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;background:#02050a}
+#tn-site-video-bg .tn-bg-fill{object-fit:cover;object-position:center center;filter:blur(24px) brightness(.38) saturate(.88);transform:scale(1.10);opacity:.88}
+#tn-site-video-bg .tn-bg-main{object-fit:contain;object-position:center center;filter:brightness(.76) contrast(1.04);opacity:.98}
+#tn-site-video-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,4,8,.18),rgba(1,4,8,.18) 48%,rgba(1,4,8,.40));pointer-events:none}
+main.viewport>.content-section{background:linear-gradient(145deg,rgba(7,12,18,.28),rgba(4,8,13,.44))!important}
+main.viewport>.content-section.alt{background:linear-gradient(145deg,rgba(7,12,18,.34),rgba(4,8,13,.50))!important}
+main.viewport>.vision-section{background:linear-gradient(145deg,rgba(5,10,16,.32),rgba(3,7,12,.48))!important}
+main.viewport>.site-footer{background:rgba(2,6,11,.58)!important}
+.tr-centered-hero{left:50%!important;right:auto!important;top:50%!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:min(1420px,94vw)!important;align-items:center!important;text-align:center!important}
+.tn-hero-brand-lockup{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.4vw,18px)}
+.tn-avenger-wordmark{display:block;width:min(94vw,1320px);height:auto;overflow:visible;filter:drop-shadow(0 10px 14px rgba(0,0,0,.78)) drop-shadow(0 0 16px rgba(0,168,255,.18))}
+.tn-hero-tagline{margin:0;color:rgba(244,249,255,.92);font-size:clamp(9px,1.25vw,16px);font-weight:650;letter-spacing:clamp(.13em,.35vw,.25em);line-height:1.5;text-align:center;text-shadow:0 2px 7px #000}
+.tr-centered-hero .primary-cta{margin-top:clamp(18px,3vh,34px);align-self:center}
+#tn-doomsday-intro{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;overflow:hidden;background:transparent;opacity:1;visibility:visible;pointer-events:none;transition:opacity .62s ease,visibility .62s ease}
+#tn-doomsday-mark{width:100%;display:grid;place-items:center;opacity:0;transform:scale(.96);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.75,.2,1)}
+#tn-doomsday-mark.show{opacity:1;transform:scale(1)}
+#tn-doomsday-mark svg{width:min(94vw,1320px);height:auto;filter:drop-shadow(0 10px 16px rgba(0,0,0,.9)) drop-shadow(0 0 24px rgba(0,172,255,.30))}
+#tn-doomsday-intro.tn-exit{opacity:0;visibility:hidden}
+html.tn-intro-active,html.tn-intro-active body{overflow:hidden!important}
+html.tn-intro-active .viewport>*:not(#tn-site-video-bg){visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+html.tn-intro-active #tn-site-video-bg{visibility:visible!important;opacity:1!important}
+@media(max-width:720px){
+ #tn-site-video-bg .tn-bg-main{object-fit:cover;object-position:center center}
+ #tn-site-video-bg .tn-bg-fill{filter:blur(17px) brightness(.34);transform:scale(1.08)}
+ .tn-centered-hero{width:96vw!important}
+ .tn-avenger-wordmark{width:96vw}
+ .tn-hero-tagline{font-size:10px;letter-spacing:.12em}
+}
+@media(prefers-reduced-motion:reduce){
+ #tn-doomsday-intro,#tn-doomsday-mark{transition:none}
+}
 </style>
+<script>document.documentElement.classList.add('tn-intro-active');</script>
 </head>
 <body>
 <div id="tn-doomsday-intro" aria-hidden="true">
-  <video id="tn-doomsday-video" autoplay muted playsinline webkit-playsinline preload="auto" disablepictureinpicture tabindex="-1">
-    <source src="https://technoryn-overlay-media.technoryn-ai.workers.dev/doomsday-intro.mp4" type="video/mp4">
-  </video>
-  <div id="tn-doomsday-wordmark">
-    <div class="tn-sigil">✦</div>
-    <div class="tn-title">TECHNORYN AI</div>
-    <div class="tn-strap">BUILDING INTELLIGENCE. ENGINEERING TOMORROW.</div>
+  <div id="tn-doomsday-mark">
+    <svg class="tn-avenger-wordmark" viewBox="0 0 1900 520" role="img" aria-label="TECHNORYN AI">
+      <defs>
+        <linearGradient id="tn-steel" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f8fbff"/>
+          <stop offset=".18" stop-color="#cbd4dc"/>
+          <stop offset=".38" stop-color="#87939e"/>
+          <stop offset=".53" stop-color="#f1f4f6"/>
+          <stop offset=".70" stop-color="#687580"/>
+          <stop offset=".86" stop-color="#dce3e9"/>
+          <stop offset="1" stop-color="#9ba8b2"/>
+        </linearGradient>
+        <linearGradient id="tn-blue" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#e8faff"/>
+          <stop offset=".48" stop-color="#00bfff"/>
+          <stop offset="1" stop-color="#173e69"/>
+        </linearGradient>
+        <filter id="tn-logo-shadow" x="-15%" y="-25%" width="135%" height="165%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="blur"/>
+          <feOffset dy="10" result="offset"/>
+          <feComponentTransfer><feFuncA type="linear" slope=".9"/></feComponentTransfer>
+          <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="tn-logo-glow" x="-20%" y="-25%" width="140%" height="150%">
+          <feGaussianBlur stdDeviation="8" result="glow"/>
+          <feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <g filter="url(#tn-logo-shadow)">
+        <circle cx="232" cy="257" r="184" fill="#050a10" fill-opacity=".88" stroke="#111c29" stroke-width="30"/>
+        <circle cx="232" cy="257" r="166" fill="none" stroke="url(#tn-steel)" stroke-width="22"/>
+        <circle cx="232" cy="257" r="143" fill="none" stroke="url(#tn-blue)" stroke-width="7" opacity=".92" filter="url(#tn-logo-glow)"/>
+        <path d="M232 28 280 199 448 257 280 315 232 490 184 315 16 257 184 199Z"
+              fill="url(#tn-steel)" stroke="#080d13" stroke-width="23" stroke-linejoin="miter"/>
+        <path d="M232 70 258 214 400 257 258 288 232 448 206 288 64 257 206 214Z"
+              fill="#111c26" stroke="url(#tn-blue)" stroke-width="8" stroke-linejoin="miter"/>
+        <path d="M188 220H276L302 254H188V360H143V220Z" fill="url(#tn-steel)" stroke="#0a1017" stroke-width="13"/>
+        <path d="M195 234H267" stroke="#fff" stroke-opacity=".8" stroke-width="7"/>
+        <path d="M230 24V92M230 422V490M0 257H67M398 257H468" stroke="url(#tn-blue)" stroke-width="7" filter="url(#tn-logo-glow)"/>
+        <text x="450" y="354" textLength="1405" lengthAdjust="spacingAndGlyphs"
+              font-family="Impact, 'Arial Black', Arial, sans-serif" font-size="206" font-weight="900" font-style="italic"
+              letter-spacing="-5" fill="#07101a" stroke="#02060a" stroke-width="34" stroke-linejoin="round">TECHNORYN AI</text>
+        <text x="450" y="354" textLength="1405" lengthAdjust="spacingAndGlyphs"
+              font-family="Impact, 'Arial Black', Arial, sans-serif" font-size="206" font-weight="900" font-style="italic"
+              letter-spacing="-5" fill="url(#tn-steel)" stroke="#394653" stroke-width="11" stroke-linejoin="round" paint-order="stroke fill">TECHNORYN AI</text>
+        <text x="450" y="354" textLength="1405" lengthAdjust="spacingAndGlyphs"
+              font-family="Impact, 'Arial Black', Arial, sans-serif" font-size="206" font-weight="900" font-style="italic"
+              letter-spacing="-5" fill="none" stroke="#f5fbff" stroke-opacity=".48" stroke-width="2">TECHNORYN AI</text>
+        <path d="M476 377H1837" stroke="url(#tn-blue)" stroke-width="5" opacity=".8" filter="url(#tn-logo-glow)"/>
+      </g>
+    </svg>
   </div>
 </div>
 
 <main class="viewport">
+<div id="tn-site-video-bg" aria-hidden="true">
+  <video class="tn-bg-fill" autoplay muted loop playsinline preload="auto" disablepictureinpicture tabindex="-1">
+    <source src="https://technoryn-overlay-media.technoryn-ai.workers.dev/doomsday-intro.mp4?v=full-67s-20261218" type="video/mp4">
+  </video>
+  <video class="tn-bg-main" autoplay muted loop playsinline preload="auto" disablepictureinpicture tabindex="-1">
+    <source src="https://technoryn-overlay-media.technoryn-ai.workers.dev/doomsday-intro.mp4?v=full-67s-20261218" type="video/mp4">
+  </video>
+</div>
+
   <section class="screen" id="screen">
     
 
@@ -701,23 +688,35 @@ main.viewport>.screen{
     </header>
 
     <section class="hero">
-      <div class="tr-hero-flower-video" aria-hidden="true">
-        <video autoplay muted loop playsinline preload="auto">
-          <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260808_064556_051587f1-74a1-4336-8c05-4dde3594ed05.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="tr-hero-second-video" aria-hidden="true">
-        <video autoplay muted loop playsinline preload="auto" disablepictureinpicture>
-          <source src="https://technoryn-overlay-media.technoryn-ai.workers.dev/overlay.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="hero-content">
-        <h1 class="hero-title">
-          <span class="line line-one"><span class="line-reveal">Building Intelligence.</span></span>
-          <span class="line line-two"><span class="line-reveal">Built for tomorrow.</span></span>
-        </h1>
-        <p class="hero-copy">Building intelligent software, AI-powered tools and thoughtful digital experiences.<br>
-Explore practical creativity and useful technology, designed with purpose.</p>
+      <div class="hero-content tn-centered-hero">
+        <div class="tn-hero-brand-lockup">
+          <svg class="tn-avenger-wordmark" viewBox="0 0 1900 520" role="img" aria-label="TECHNORYN AI">
+            <defs>
+              <linearGradient id="tn-hero-steel" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f8fbff"/><stop offset=".18" stop-color="#cbd4dc"/>
+                <stop offset=".38" stop-color="#87939e"/><stop offset=".53" stop-color="#f1f4f6"/>
+                <stop offset=".70" stop-color="#687580"/><stop offset=".86" stop-color="#dce3e9"/><stop offset="1" stop-color="#9ba8b2"/>
+              </linearGradient>
+              <linearGradient id="tn-hero-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8faff"/><stop offset=".48" stop-color="#00bfff"/><stop offset="1" stop-color="#173e69"/></linearGradient>
+              <filter id="tn-hero-shadow" x="-15%" y="-25%" width="135%" height="165%"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="blur"/><feOffset dy="10" result="offset"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <g filter="url(#tn-hero-shadow)">
+              <circle cx="232" cy="257" r="184" fill="#050a10" fill-opacity=".88" stroke="#111c29" stroke-width="30"/>
+              <circle cx="232" cy="257" r="166" fill="none" stroke="url(#tn-hero-steel)" stroke-width="22"/>
+              <circle cx="232" cy="257" r="143" fill="none" stroke="url(#tn-hero-blue)" stroke-width="7"/>
+              <path d="M232 28 280 199 448 257 280 315 232 490 184 315 16 257 184 199Z" fill="url(#tn-hero-steel)" stroke="#080d13" stroke-width="23" stroke-linejoin="miter"/>
+              <path d="M232 70 258 214 400 257 258 288 232 448 206 288 64 257 206 214Z" fill="#111c26" stroke="url(#tn-hero-blue)" stroke-width="8" stroke-linejoin="miter"/>
+              <path d="M188 220H276L302 254H188V360H143V220Z" fill="url(#tn-hero-steel)" stroke="#0a1017" stroke-width="13"/>
+              <path d="M195 234H267" stroke="#fff" stroke-opacity=".8" stroke-width="7"/>
+              <path d="M230 24V92M230 422V490M0 257H67M398 257H468" stroke="url(#tn-hero-blue)" stroke-width="7"/>
+              <text x="450" y="354" textLength="1405" lengthAdjust="spacingAndGlyphs" font-family="Impact, 'Arial Black', Arial, sans-serif" font-size="206" font-weight="900" font-style="italic" letter-spacing="-5" fill="#07101a" stroke="#02060a" stroke-width="34" stroke-linejoin="round">TECHNORYN AI</text>
+              <text x="450" y="354" textLength="1405" lengthAdjust="spacingAndGlyphs" font-family="Impact, 'Arial Black', Arial, sans-serif" font-size="206" font-weight="900" font-style="italic" letter-spacing="-5" fill="url(#tn-hero-steel)" stroke="#394653" stroke-width="11" stroke-linejoin="round" paint-order="stroke fill">TECHNORYN AI</text>
+              <text x="450" y="354" textLength="1405" lengthAdjust="spacingAndGlyphs" font-family="Impact, 'Arial Black', Arial, sans-serif" font-size="206" font-weight="900" font-style="italic" letter-spacing="-5" fill="none" stroke="#f5fbff" stroke-opacity=".48" stroke-width="2">TECHNORYN AI</text>
+              <path d="M476 377H1837" stroke="url(#tn-hero-blue)" stroke-width="5" opacity=".8"/>
+            </g>
+          </svg>
+          <p class="tn-hero-tagline">BUILDING INTELLIGENCE. ENGINEERING TOMORROW.</p>
+        </div>
         <button class="primary-cta" id="hero-explore" type="button" aria-label="Explore TECHNORYN AI">
           <span class="label">Explore</span>
           <span class="arrow-box"><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 7h9M7.5 3l4 4-4 4"/></svg></span>
@@ -725,18 +724,6 @@ Explore practical creativity and useful technology, designed with purpose.</p>
       </div>
     </section>
   </section>
-
-  <div class="tr-lower-video-bg" id="tr-lower-video-bg" aria-hidden="true">
-    <video autoplay muted loop playsinline preload="auto" disablepictureinpicture>
-      <source src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NSuu6b0mqC5StJ1k808DKKqme9/f86e2d9f-3736-4de6-a5a1-51d7a25415a9.mp4" type="video/mp4">
-    </video>
-  </div>
-
-  <div class="tr-grass-fixed-bg" id="tr-grass-fixed-bg" aria-hidden="true">
-    <video autoplay muted loop playsinline preload="auto" disablepictureinpicture>
-      <source src="https://d2ol7oe51mr4n9.cloudfront.net/user_3NSuu6b0mqC5StJ1k808DKKqme9/c157c18b-f036-4616-8f6a-fdabe06455f2.mp4" type="video/mp4">
-    </video>
-  </div>
 
   <section class="content-section alt" id="about">
     <div class="content-inner">
@@ -910,45 +897,44 @@ Explore practical creativity and useful technology, designed with purpose.</p>
 
 <script id="tn-doomsday-intro-script">
 (function(){
-  var layer=document.getElementById("tn-doomsday-intro");
-  var video=document.getElementById("tn-doomsday-video");
-  if(!layer||!video)return;
-  try{
-    if(sessionStorage.getItem("tnDoomsdayIntroSeenV1")==="1"){layer.remove();return;}
-    sessionStorage.setItem("tnDoomsdayIntroSeenV1","1");
-  }catch(e){}
-  var oldHtmlOverflow=document.documentElement.style.overflow;
-  var oldBodyOverflow=document.body.style.overflow;
-  document.documentElement.style.overflow="hidden";
-  document.body.style.overflow="hidden";
-  var closed=false,holding=false;
-  function closeIntro(){
-    if(closed)return;
-    closed=true;
-    layer.classList.add("tn-exit");
-    window.setTimeout(function(){
-      if(layer.parentNode)layer.remove();
-      document.documentElement.style.overflow=oldHtmlOverflow;
-      document.body.style.overflow=oldBodyOverflow;
-    },680);
+  var root=document.documentElement;
+  var intro=document.getElementById("tn-doomsday-intro");
+  var mark=document.getElementById("tn-doomsday-mark");
+  var bg=document.getElementById("tn-site-video-bg");
+  if(!intro||!mark||!bg){root.classList.remove("tn-intro-active");return;}
+  var mainVideo=bg.querySelector(".tn-bg-main");
+  var fillVideo=bg.querySelector(".tn-bg-fill");
+  var logoShown=false,revealed=false;
+  function showLogo(){
+    if(logoShown||revealed)return;
+    logoShown=true;
+    mark.classList.add("show");
   }
-  function revealBrand(){
-    if(holding||closed)return;
-    holding=true;
-    try{video.pause();video.currentTime=6;}catch(e){}
-    layer.classList.add("tn-show-title");
-    window.setTimeout(closeIntro,2500);
+  function revealSite(){
+    if(revealed)return;
+    revealed=true;
+    root.classList.remove("tn-intro-active");
+    intro.classList.add("tn-exit");
+    window.setTimeout(function(){if(intro.parentNode)intro.remove();},700);
   }
-  video.addEventListener("timeupdate",function(){
-    if(video.currentTime>=6)revealBrand();
+  if(!mainVideo){revealSite();return;}
+  mainVideo.addEventListener("timeupdate",function(){
+    if(fillVideo&&Math.abs(fillVideo.currentTime-mainVideo.currentTime)>.35){
+      try{fillVideo.currentTime=mainVideo.currentTime;}catch(e){}
+    }
+    if(mainVideo.currentTime>=6)showLogo();
+    if(mainVideo.currentTime>=8.5)revealSite();
   });
-  video.addEventListener("error",closeIntro,{once:true});
-  var safety=window.setTimeout(closeIntro,14000);
-  video.addEventListener("playing",function(){window.clearTimeout(safety);safety=window.setTimeout(closeIntro,14000);},{once:true});
+  mainVideo.addEventListener("error",revealSite,{once:true});
   try{
-    var playPromise=video.play();
-    if(playPromise&&typeof playPromise.catch==="function")playPromise.catch(closeIntro);
-  }catch(e){closeIntro();}
+    var p=mainVideo.play();
+    if(p&&typeof p.catch==="function")p.catch(revealSite);
+  }catch(e){revealSite();}
+  if(fillVideo){
+    try{var p2=fillVideo.play();if(p2&&typeof p2.catch==="function")p2.catch(function(){fillVideo.style.display="none";});}
+    catch(e){fillVideo.style.display="none";}
+  }
+  window.setTimeout(revealSite,18000);
 })();
 </script>
 </body>
