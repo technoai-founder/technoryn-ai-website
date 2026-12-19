@@ -106,6 +106,11 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
  .hero .pill{padding:11px 12px!important;font-size:10px!important}
 }
 @media(prefers-reduced-motion:reduce){.cloud-front,.cloud-mid{animation:none!important}}
+
+.scene-wires{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
+.hero-inner{z-index:5!important}
+@media(max-width:760px){.scene-wires{opacity:.82}.scene-wires g{stroke-width:5}}
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap" rel="stylesheet"></head>
 <body><svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="technorynLiquid"><feTurbulence type="fractalNoise" baseFrequency=".012 .035" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -141,7 +146,20 @@ html,body{width:100%;max-width:100%;overflow-x:clip}
 <path fill="url(#cloudLight)" d="M-30 430 C40 360 90 370 135 300 C180 220 250 220 300 280 C350 170 440 145 500 230 C565 115 660 130 700 220 C770 170 850 215 860 300 C940 275 1000 350 1030 425 L1030 580 L-30 580Z"/>
 <path fill="#f9a38a" opacity=".72" d="M-30 420 C80 350 130 410 210 350 C300 300 350 330 410 370 C490 275 560 280 610 350 C700 290 770 335 810 385 C890 350 970 395 1030 455 L1030 560 C920 490 850 520 770 480 C690 525 610 475 520 515 C420 470 350 520 260 480 C160 525 70 475 -30 520Z"/>
 </g></svg></div>
-</div><div class="hero-inner"><div class="hero-kicker">INDEPENDENT TECHNOLOGY STUDIO · EST. 2026</div><h1 class="hero-title">TECHNORYN</h1><div class="hero-ai-mark">ARTIFICIAL INTELLIGENCE</div><div class="hero-bottom"><p class="hero-copy">Building intelligence. Engineering tomorrow. We turn ambitious ideas into intelligent tools, creative technology and meaningful digital experiences.</p><div class="hero-actions"><a class="pill dark" href="#work">Explore our world ↘</a><a class="pill" href="#contact">Get in touch ↗</a></div></div></div></section>
+</div>
+<svg class="scene-wires" viewBox="0 0 900 600" preserveAspectRatio="none" aria-hidden="true">
+ <g fill="none" stroke="#20252b" stroke-width="4" stroke-linecap="round" opacity=".82">
+  <path d="M350 610 C520 560 655 500 900 305"/>
+  <path d="M395 620 C560 565 690 525 900 365"/>
+  <path d="M560 615 C690 570 790 545 900 470"/>
+ </g>
+ <g transform="translate(805 210) rotate(-8)">
+  <path d="M72 0 L72 390" stroke="#27323c" stroke-width="10" stroke-linecap="round"/>
+  <path d="M-5 26 Q28 10 78 16" stroke="#27323c" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M-12 9 Q-2 -8 22 -6 L78 -1 Q95 2 91 16 L-8 24Z" fill="#303b45"/>
+  <path d="M-7 18 L82 11" stroke="#f0b49b" stroke-width="5" opacity=".9"/>
+ </g>
+</svg><div class="hero-inner"><div class="hero-kicker">INDEPENDENT TECHNOLOGY STUDIO · EST. 2026</div><h1 class="hero-title">TECHNORYN</h1><div class="hero-ai-mark">ARTIFICIAL INTELLIGENCE</div><div class="hero-bottom"><p class="hero-copy">Building intelligence. Engineering tomorrow. We turn ambitious ideas into intelligent tools, creative technology and meaningful digital experiences.</p><div class="hero-actions"><a class="pill dark" href="#work">Explore our world ↘</a><a class="pill" href="#contact">Get in touch ↗</a></div></div></div></section>
 <div class="ticker"><div class="ticker-track"><span>BUILDING INTELLIGENCE</span><b>✳</b><span>ENGINEERING TOMORROW</span><b>✳</b><span>CREATIVE TECHNOLOGY</span><b>✳</b><span>BUILDING INTELLIGENCE</span><b>✳</b><span>ENGINEERING TOMORROW</span><b>✳</b><span>CREATIVE TECHNOLOGY</span><b>✳</b></div></div>
 <section class="section" id="about"><div class="shell"><div class="section-head reveal"><div><div class="eyebrow">01 / A little about us</div><h2 class="section-title">Curiosity<br>into <em>capability.</em></h2></div><p class="section-intro">A founder-led technology venture exploring how intelligent systems can make creativity and digital work more accessible.</p></div><div class="intro-grid"><div class="intro-art reveal"><div class="art-orbit"></div><div class="art-core">TN<br>AI</div><div class="art-tag">THOUGHTFUL TECHNOLOGY / 001</div></div><div class="intro-copy reveal delay"><p><strong>TECHNORYN AI</strong> is an independent technology company focused on building useful AI-powered creative tools and digital experiences.</p><p>We believe powerful technology should feel clear, welcoming and practical. We experiment, build and improve with a long-term view.</p><a class="pill dark" href="about.html">Discover our story ↗</a></div></div></div></section>
 <section class="section work" id="work"><div class="shell"><div class="section-head reveal"><div><div class="eyebrow">02 / What we’re building</div><h2 class="section-title">Ideas made<br><em>real.</em></h2></div><p class="section-intro">A growing collection of products and experiments designed to turn creative ambition into something you can use.</p></div><div class="work-grid"><a class="work-card reveal" href="https://creator.technorynai.us.ci/" target="_blank" rel="noopener"><span class="work-number">PROJECT / 001</span><div class="work-visual"><div class="visual-window"><span class="mini">TECHNORYN AI / CREATOR</span><strong>MAKE<br>MORE.</strong><small>Creative tools, one studio.</small></div></div><h3>Creator Studio</h3><span class="work-link">↗</span></a><a class="work-card reveal delay" href="https://creator.technorynai.us.ci/writer.html" target="_blank" rel="noopener"><span class="work-number">PROJECT / 002</span><div class="work-visual"><div class="visual-symbol">Aa</div></div><h3>AI Writer</h3><span class="work-link">↗</span></a><a class="work-card reveal" href="https://creator.technorynai.us.ci/" target="_blank" rel="noopener"><span class="work-number">PROJECT / 003</span><div class="work-visual"><div class="visual-symbol">✳</div></div><h3>AI Creative Tools</h3><span class="work-link">↗</span></a><a class="work-card reveal delay" href="projects.html"><span class="work-number">PROJECT / 004</span><div class="work-visual"><div class="visual-symbol" style="font-size:clamp(55px,9vw,110px)">NEXT<br>UP</div></div><h3>Experiments &amp; what’s next</h3><span class="work-link">↗</span></a></div></div></section>
