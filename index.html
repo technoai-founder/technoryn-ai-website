@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#8ebcde">
 <title>TECHNORYN AI — Building Intelligence. Engineering Tomorrow.</title>
 <meta name="description" content="TECHNORYN AI builds intelligent creative tools and thoughtful digital experiences.">
@@ -37,7 +37,7 @@ footer{background:#10191f;color:#fff;padding:60px 0 20px}.foot-grid{display:grid
 @media(max-width:390px){.wordmark{font-size:11.5vw}.kicker{font-size:8px;letter-spacing:1.4px}.services{grid-template-columns:1fr}.service{min-height:145px}.scene{min-height:550px}.machine{width:150px;height:300px}.person.one{right:calc(50% + 80px)}.person.two{width:58px;height:165px}}
 
 /* Reference-led live hero composition: all artwork is native HTML/CSS, never a flattened image. */
-html{width:100%;overflow-x:clip}
+html{width:100%;overflow-x:clip;touch-action:pan-y}
 body{min-width:320px}
 .hero{min-height:100svh;height:100svh;max-height:100svh;align-items:flex-start;padding:clamp(82px,12vh,112px) 18px 0;overflow:hidden}
 .hero-content{width:100%;max-width:1000px;z-index:5}
@@ -126,15 +126,15 @@ body{background:linear-gradient(145deg,#f9fcff 0%,#eaf4fc 48%,#dcecf8 100%);colo
 .reference-hero{min-height:0!important;height:auto!important;padding:clamp(12px,2.5vw,28px) 12px 34px!important;display:flex!important;justify-content:center!important;align-items:flex-start!important;background:transparent!important;overflow:visible!important}
 .reference-frame{position:relative;width:min(100%,520px);margin:0 auto;border-radius:4px;overflow:hidden;line-height:0;isolation:isolate;box-shadow:0 24px 70px rgba(48,91,123,.14)}
 .reference-art{display:block;width:100%;height:auto;object-fit:contain;user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
-.living-clouds{position:absolute;inset:0 0 57%;overflow:hidden;pointer-events:none;z-index:2}
-.live-cloud{position:absolute;display:block;width:24%;height:7%;border-radius:999px;background:rgba(255,248,242,.24);filter:blur(9px);mix-blend-mode:screen;animation:cloud-drift 34s linear infinite}
-.live-cloud:before,.live-cloud:after{content:"";position:absolute;border-radius:50%;background:inherit}
-.live-cloud:before{width:48%;height:145%;left:17%;top:-48%}
-.live-cloud:after{width:38%;height:120%;left:48%;top:-28%}
-.cloud-one{top:27%;left:-30%;animation-duration:42s}
-.cloud-two{top:59%;left:-40%;width:17%;height:5%;animation-duration:55s;animation-delay:-18s;opacity:.65}
-.cloud-three{top:8%;left:-35%;width:13%;height:4%;animation-duration:64s;animation-delay:-31s;opacity:.55}
-@keyframes cloud-drift{from{transform:translateX(0)}to{transform:translateX(620%)}}
+.living-clouds{position:absolute;inset:0 0 48%;overflow:hidden;pointer-events:none;z-index:2}
+.live-cloud{position:absolute;display:block;width:38%;height:12%;border-radius:999px;background:radial-gradient(ellipse at 50% 55%,rgba(255,250,246,.78) 0%,rgba(255,244,237,.55) 42%,rgba(255,240,232,0) 76%);filter:blur(7px);mix-blend-mode:screen;opacity:.7;will-change:transform;animation:cloud-drift 38s linear infinite}
+.live-cloud:before,.live-cloud:after{content:"";position:absolute;display:block;border-radius:50%;background:radial-gradient(ellipse at 40% 30%,rgba(255,255,255,.78),rgba(255,238,229,.3) 72%,transparent 100%);filter:blur(4px)}
+.live-cloud:before{width:48%;height:175%;left:17%;top:-55%}
+.live-cloud:after{width:38%;height:145%;left:48%;top:-36%}
+.cloud-one{top:22%;left:-42%;animation-duration:39s}
+.cloud-two{top:56%;left:-48%;width:31%;height:9%;animation-duration:52s;animation-delay:-17s;opacity:.58}
+.cloud-three{top:7%;left:-35%;width:24%;height:8%;animation-duration:61s;animation-delay:-29s;opacity:.52}
+@keyframes cloud-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(390%,0,0)}}
 .art-hit{position:absolute;z-index:3;display:block;background:transparent;outline-offset:-3px}
 .art-hit:focus-visible{outline:2px solid #fff;border-radius:8px}
 .art-menu{top:1.5%;right:2%;width:12%;height:5%}
@@ -178,6 +178,16 @@ if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce
 document.querySelectorAll('.reference-art').forEach(img=>{
   img.addEventListener('contextmenu',event=>event.preventDefault());
   img.addEventListener('dragstart',event=>event.preventDefault());
+  img.addEventListener('dblclick',event=>event.preventDefault());
 });
+// Keep the artwork at its designed mobile scale and block browser pinch/gesture zoom.
+document.addEventListener('gesturestart',event=>event.preventDefault(),{passive:false});
+document.addEventListener('gesturechange',event=>event.preventDefault(),{passive:false});
+document.addEventListener('touchmove',event=>{
+  if(event.touches && event.touches.length>1) event.preventDefault();
+},{passive:false});
+document.addEventListener('wheel',event=>{
+  if(event.ctrlKey) event.preventDefault();
+},{passive:false});
 </script>
 </body></html>
