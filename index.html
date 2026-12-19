@@ -76,6 +76,22 @@ footer{background:#08090a;color:#fff;padding:65px 0 22px;overflow:hidden}.footer
 .hero-actions{justify-content:center!important}
 @media(max-width:760px){.hero{min-height:100svh!important;height:100svh!important}.hero:before{background-size:auto 100%;background-position:29% center;animation-duration:64s}.hero-inner{min-height:72vh;padding:clamp(140px,21vh,205px) 5% 28px}.hero-title{font-size:clamp(43px,12.5vw,82px)!important;letter-spacing:-.04em!important;white-space:nowrap}.hero-kicker{font-size:8px!important;letter-spacing:2px!important;margin-bottom:35px!important}.hero-ai-mark{font-size:9px!important;letter-spacing:.25em!important}.hero-bottom{margin-top:27px!important}.hero-copy{max-width:320px!important;font-size:13px!important}}
 @media(prefers-reduced-motion:reduce){.hero:before{animation:none!important}}
+
+/* Painterly moving peach-cloud scene: replaces flat vector cloud silhouettes */
+.hero{background:#78add7!important;overflow:hidden}
+.hero:before{background:linear-gradient(180deg,#6ea5d100 0%,#83b3d900 68%,#315a7620 100%)!important}
+.cloudscape{z-index:2!important;overflow:hidden}
+.cloud-filters{position:absolute;width:0;height:0;overflow:hidden}
+.cloud-layer{position:absolute!important;inset:auto!important;width:min(94vw,1120px)!important;height:auto!important;min-width:0!important;filter:drop-shadow(0 12px 22px #a76e6330);mix-blend-mode:normal!important;will-change:transform;opacity:1!important}
+.cloud-layer svg{display:block;width:100%;height:auto}
+.cloud-front{left:-74%!important;top:48%!important;animation:referenceCloudFront 72s linear infinite!important}
+.cloud-mid{left:105%!important;top:65%!important;width:min(82vw,980px)!important;opacity:.86!important;animation:referenceCloudMid 96s linear infinite!important}
+@keyframes referenceCloudFront{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(245vw,-2vh,0) scale(1.08)}}
+@keyframes referenceCloudMid{from{transform:translate3d(0,0,0) scale(1.04)}to{transform:translate3d(-250vw,1vh,0) scale(1.1)}}
+.hero-inner{z-index:4!important}
+.hero-title{font-family:"Berkshire Swash",Georgia,serif!important;font-weight:400!important;letter-spacing:-.045em!important;line-height:.95!important;filter:url(#technorynLiquid) drop-shadow(0 4px 12px #315d7c45)!important;text-shadow:none!important}
+@media(max-width:760px){.cloud-front{width:132vw!important;left:-100%!important;top:54%!important}.cloud-mid{width:118vw!important;left:100%!important;top:69%!important}.hero-title{font-size:clamp(50px,14.4vw,102px)!important;letter-spacing:-.055em!important}}
+@media(prefers-reduced-motion:reduce){.cloud-layer{animation:none!important}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap" rel="stylesheet"></head>
 <body><svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="technorynLiquid"><feTurbulence type="fractalNoise" baseFrequency=".012 .035" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
@@ -83,10 +99,35 @@ footer{background:#08090a;color:#fff;padding:65px 0 22px;overflow:hidden}.footer
 <main>
 <section class="hero" id="home">
 <div class="cloudscape" aria-hidden="true">
-<div class="cloud-layer a"><svg viewBox="0 0 900 420"><defs><linearGradient id="peachA" x2="0" y2="1"><stop stop-color="#ffe0cc"/><stop offset=".48" stop-color="#ffb99e"/><stop offset="1" stop-color="#f28f79"/></linearGradient></defs><path fill="url(#peachA)" d="M0 310 Q25 250 95 270 Q110 175 210 190 Q255 80 365 155 Q430 40 520 150 Q610 70 680 190 Q790 150 830 245 Q900 250 900 340 L900 420 L0 420Z"/><path fill="#ffe1d0" opacity=".8" d="M0 300 Q80 220 155 270 Q205 145 315 205 Q390 105 475 185 Q560 120 635 205 Q740 155 820 260 Q870 255 900 300 L900 350 Q790 300 700 330 Q590 280 500 340 Q380 280 280 345 Q130 290 0 365Z"/></svg></div>
-<div class="cloud-layer b"><svg viewBox="0 0 900 420"><defs><linearGradient id="peachB" x2="0" y2="1"><stop stop-color="#ffe8d8"/><stop offset=".55" stop-color="#ffb89a"/><stop offset="1" stop-color="#f08f79"/></linearGradient></defs><path fill="url(#peachB)" d="M0 310 Q40 240 130 270 Q165 150 270 200 Q335 70 440 170 Q515 80 600 180 Q700 100 770 225 Q850 180 900 285 L900 420 L0 420Z"/><path fill="#ffe2d2" opacity=".75" d="M0 300 Q100 230 190 285 Q260 165 350 225 Q440 140 530 220 Q630 150 710 235 Q810 185 900 300 L900 350 Q770 310 680 350 Q540 290 430 350 Q280 300 170 355 Q80 320 0 370Z"/></svg></div>
-<div class="cloud-layer c"><svg viewBox="0 0 900 420"><path fill="#ffd1ba" d="M0 310 Q65 235 150 275 Q220 140 330 210 Q420 80 520 180 Q620 90 700 210 Q820 150 900 290 L900 420 L0 420Z"/></svg></div></div>
-<div class="hero-inner"><div class="hero-kicker">INDEPENDENT TECHNOLOGY STUDIO · EST. 2026</div><h1 class="hero-title">TECHNORYN</h1><div class="hero-ai-mark">ARTIFICIAL INTELLIGENCE</div><div class="hero-bottom"><p class="hero-copy">Building intelligence. Engineering tomorrow. We turn ambitious ideas into intelligent tools, creative technology and meaningful digital experiences.</p><div class="hero-actions"><a class="pill dark" href="#work">Explore our world ↘</a><a class="pill" href="#contact">Get in touch ↗</a></div></div></div></section>
+<svg class="cloud-filters" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
+<defs>
+<linearGradient id="cloudWarm" x1="0" y1="0" x2=".18" y2="1"><stop stop-color="#ffe8d9"/><stop offset=".34" stop-color="#ffc5ad"/><stop offset=".72" stop-color="#ff9e83"/><stop offset="1" stop-color="#ed806d"/></linearGradient>
+<linearGradient id="cloudLight" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#fff0e5"/><stop offset=".48" stop-color="#ffd0bb"/><stop offset="1" stop-color="#f5a18b"/></linearGradient>
+<filter id="painterlyCloud" x="-25%" y="-35%" width="150%" height="180%">
+<feTurbulence type="fractalNoise" baseFrequency=".012 .028" numOctaves="4" seed="17" result="grain"/>
+<feDisplacementMap in="SourceGraphic" in2="grain" scale="34" xChannelSelector="R" yChannelSelector="G" result="organic"/>
+<feGaussianBlur in="organic" stdDeviation="2.2" result="soft"/>
+<feBlend in="organic" in2="soft" mode="screen"/>
+</filter>
+<filter id="cloudMist" x="-30%" y="-40%" width="160%" height="190%">
+<feTurbulence type="fractalNoise" baseFrequency=".018 .045" numOctaves="3" seed="6" result="noise"/>
+<feDisplacementMap in="SourceGraphic" in2="noise" scale="22" result="rough"/>
+<feGaussianBlur in="rough" stdDeviation="7"/>
+</filter>
+</defs></svg>
+<div class="cloud-layer cloud-front"><svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet">
+<g filter="url(#painterlyCloud)">
+<path fill="url(#cloudWarm)" d="M-35 420 C20 350 68 365 100 310 C120 235 190 210 246 260 C265 155 350 105 416 180 C455 75 548 62 608 155 C674 90 760 128 775 220 C850 178 930 238 924 320 C1005 323 1030 388 1040 455 L1040 590 L-35 590Z"/>
+<path fill="#ffb69b" opacity=".9" d="M-20 405 C65 350 103 390 155 335 C207 285 258 302 302 338 C346 235 424 210 475 275 C520 190 607 190 654 263 C717 215 790 265 812 330 C892 290 970 345 1015 402 L1015 520 C925 462 867 495 800 450 C723 500 658 440 583 488 C506 440 436 505 350 455 C260 510 184 440 112 476 C55 454 15 480 -20 500Z"/>
+<path fill="url(#cloudLight)" opacity=".92" d="M-20 390 C42 326 95 350 140 300 C175 252 231 257 265 302 C310 218 378 206 427 255 C480 174 550 176 593 245 C645 195 715 225 738 290 C808 252 868 290 890 345 C944 328 990 370 1020 410 C936 390 893 430 829 405 C752 452 693 397 623 435 C551 395 486 453 411 414 C333 460 257 410 190 442 C112 408 48 448 -20 450Z"/>
+</g>
+<g filter="url(#cloudMist)" opacity=".65"><path fill="#ffe2d1" d="M35 390 C90 285 165 290 215 330 C265 210 350 220 400 290 C470 190 570 210 610 285 C700 215 785 285 820 355 C900 315 970 380 1000 425 C860 390 800 450 700 410 C600 465 510 405 410 455 C300 400 220 475 120 430Z"/></g>
+</svg></div>
+<div class="cloud-layer cloud-mid"><svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet"><g filter="url(#painterlyCloud)">
+<path fill="url(#cloudLight)" d="M-30 430 C40 360 90 370 135 300 C180 220 250 220 300 280 C350 170 440 145 500 230 C565 115 660 130 700 220 C770 170 850 215 860 300 C940 275 1000 350 1030 425 L1030 580 L-30 580Z"/>
+<path fill="#f9a38a" opacity=".72" d="M-30 420 C80 350 130 410 210 350 C300 300 350 330 410 370 C490 275 560 280 610 350 C700 290 770 335 810 385 C890 350 970 395 1030 455 L1030 560 C920 490 850 520 770 480 C690 525 610 475 520 515 C420 470 350 520 260 480 C160 525 70 475 -30 520Z"/>
+</g></svg></div>
+</div><div class="hero-inner"><div class="hero-kicker">INDEPENDENT TECHNOLOGY STUDIO · EST. 2026</div><h1 class="hero-title">TECHNORYN</h1><div class="hero-ai-mark">ARTIFICIAL INTELLIGENCE</div><div class="hero-bottom"><p class="hero-copy">Building intelligence. Engineering tomorrow. We turn ambitious ideas into intelligent tools, creative technology and meaningful digital experiences.</p><div class="hero-actions"><a class="pill dark" href="#work">Explore our world ↘</a><a class="pill" href="#contact">Get in touch ↗</a></div></div></div></section>
 <section class="reference-scene" aria-label="TECHNORYN creative technology showcase"><div class="reference-scene-art"></div><div class="reference-scene-caption">Creative technology · Ideas in motion</div></section>
 <div class="ticker"><div class="ticker-track"><span>BUILDING INTELLIGENCE</span><b>✳</b><span>ENGINEERING TOMORROW</span><b>✳</b><span>CREATIVE TECHNOLOGY</span><b>✳</b><span>BUILDING INTELLIGENCE</span><b>✳</b><span>ENGINEERING TOMORROW</span><b>✳</b><span>CREATIVE TECHNOLOGY</span><b>✳</b></div></div>
 <section class="section" id="about"><div class="shell"><div class="section-head reveal"><div><div class="eyebrow">01 / A little about us</div><h2 class="section-title">Curiosity<br>into <em>capability.</em></h2></div><p class="section-intro">A founder-led technology venture exploring how intelligent systems can make creativity and digital work more accessible.</p></div><div class="intro-grid"><div class="intro-art reveal"><div class="art-orbit"></div><div class="art-core">TN<br>AI</div><div class="art-tag">THOUGHTFUL TECHNOLOGY / 001</div></div><div class="intro-copy reveal delay"><p><strong>TECHNORYN AI</strong> is an independent technology company focused on building useful AI-powered creative tools and digital experiences.</p><p>We believe powerful technology should feel clear, welcoming and practical. We experiment, build and improve with a long-term view.</p><a class="pill dark" href="about.html">Discover our story ↗</a></div></div></div></section>
