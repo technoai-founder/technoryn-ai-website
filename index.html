@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#8ebcde">
 <title>TECHNORYN AI — Building Intelligence. Engineering Tomorrow.</title>
 <meta name="description" content="TECHNORYN AI builds intelligent creative tools and thoughtful digital experiences.">
@@ -35,6 +35,68 @@ footer{background:#10191f;color:#fff;padding:60px 0 20px}.foot-grid{display:grid
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
 @media(max-width:760px){.wrap{width:calc(100% - 34px)}.topbar{height:56px;padding:0 14px;top:8px}.brand{font-size:17px}.menu{display:block}.nav{display:none;position:absolute;top:64px;left:0;right:0;background:#fffaf4f5;border:1px solid #fff;border-radius:16px;padding:12px;box-shadow:0 15px 30px #0002;flex-direction:column;align-items:stretch;gap:4px}.nav.open{display:flex}.nav a{padding:12px}.nav .nav-cta{text-align:center}.hero{min-height:100svh;padding:115px 14px 100px}.wordmark{font-size:clamp(44px,12vw,88px)}.slogan{font-size:8px;letter-spacing:.17em;margin:15px 0 32px}.hero h1{font-size:clamp(42px,11vw,64px)}.hero p{font-size:14px;max-width:340px}.cloud.a{top:13%;width:110vw}.cloud.b{top:48%;width:120vw}.cloud.c{top:76%;width:120vw}.scene{min-height:600px;padding-top:50px}.machine{width:clamp(160px,43vw,220px);height:clamp(315px,83vw,390px);margin-left:6%}.person{width:68px;height:190px}.person.one{right:calc(50% + 95px)}.person.two{right:1%}.wires{top:12%;width:70%}.section{padding:72px 0}.section-head{display:block}.intro{grid-template-columns:1fr;gap:26px}.orbit{min-height:290px}.cards{grid-template-columns:1fr}.card{min-height:260px}.services{grid-template-columns:1fr 1fr}.service{padding:17px;min-height:175px}.service h3{font-size:18px;margin-top:25px}.vision{padding:80px 0}.contact-inner{display:block}.contact p{margin-top:25px}.foot-grid{grid-template-columns:1fr 1fr;gap:25px}.foot-grid>div:first-child{grid-column:1/-1}.foot-bottom{flex-direction:column;gap:8px}}
 @media(max-width:390px){.wordmark{font-size:11.5vw}.kicker{font-size:8px;letter-spacing:1.4px}.services{grid-template-columns:1fr}.service{min-height:145px}.scene{min-height:550px}.machine{width:150px;height:300px}.person.one{right:calc(50% + 80px)}.person.two{width:58px;height:165px}}
+
+/* Reference-led live hero composition: all artwork is native HTML/CSS, never a flattened image. */
+html{width:100%;overflow-x:clip;touch-action:pan-y}
+body{min-width:320px}
+.hero{min-height:100svh;height:100svh;max-height:100svh;align-items:flex-start;padding:clamp(82px,12vh,112px) 18px 0;overflow:hidden}
+.hero-content{width:100%;max-width:1000px;z-index:5}
+.hero .kicker{margin-bottom:13px;font-size:9px;letter-spacing:2px}
+.hero .wordmark{font-family:Georgia,"Times New Roman",serif;font-weight:900;font-style:italic;letter-spacing:-.075em;font-size:clamp(45px,12vw,118px);line-height:.9;white-space:nowrap;text-shadow:0 5px 22px #294d6855}
+.hero .wordmark small{font-family:Arial,sans-serif;font-style:normal;letter-spacing:.08em;margin-top:5px}
+.hero .slogan{margin:13px 0 22px;font-size:clamp(7px,1.65vw,11px);letter-spacing:.19em;color:#fff;text-shadow:0 2px 8px #31536a}
+.hero h1{font-size:clamp(34px,8vw,64px);line-height:.92;margin:0 0 9px;color:#fff;text-shadow:0 3px 16px #31536a88}
+.hero h1 em{color:#c9f0ff}
+.hero p{max-width:360px;margin:0 auto 14px;color:#fff;font-size:clamp(11px,2.9vw,14px);line-height:1.45;text-shadow:0 2px 10px #24465f}
+.hero .actions{gap:8px}
+.hero .btn{min-height:36px;padding:0 15px;font-size:10px;gap:7px}
+.hero-scene{position:absolute;z-index:2;left:0;right:0;bottom:0;width:100%;height:48%;min-height:0;max-height:510px;padding:0 10px 0;overflow:hidden;background:linear-gradient(180deg,#a9cfe7a0,#f4b79e88 90%);display:flex;align-items:flex-end;justify-content:center}
+.hero-scene .scene-cloud{top:5%;left:-35%;width:340px;height:110px}
+.hero-scene .wires{top:0;right:-5%;width:72%;height:42%;z-index:2}
+.hero-scene .machine{width:clamp(145px,39vw,255px);height:clamp(285px,39vh,405px);margin:0 0 0 3%;padding:9px;border-width:5px;border-radius:15px 15px 8px 8px}
+.hero-scene .machine-head{font-size:10px;padding:0 7px}
+.hero-scene .machine-head b{font-size:18px}
+.hero-scene .glass{margin:6px 0;padding:8px 5px;border-width:4px}
+.hero-scene .shelf{gap:3px;border-bottom-width:4px}
+.hero-scene .machine-controls{padding:3px}
+.hero-scene .screen{font-size:8px}
+.hero-scene .screen small{font-size:6px}
+.hero-scene .person{width:clamp(58px,15vw,105px);height:clamp(150px,24vh,250px)}
+.hero-scene .person.one{right:calc(50% + clamp(78px,22vw,145px))}
+.hero-scene .person.two{right:1%;transform:scale(.94);transform-origin:bottom}
+.hero-scene .ground{height:10%}
+.hero-scene .person,.hero-scene .machine{flex-shrink:0}
+@media(max-width:760px){
+ .hero{padding:78px 12px 0;min-height:100svh;height:100svh}
+ .hero-content{padding:0 2px}
+ .hero .kicker{font-size:7px;letter-spacing:1.5px;margin-bottom:12px}
+ .hero .wordmark{font-size:clamp(39px,11.4vw,64px);letter-spacing:-.08em}
+ .hero .wordmark small{font-size:.2em;margin-left:4px}
+ .hero .slogan{font-size:7px;letter-spacing:.12em;margin:10px 0 17px}
+ .hero h1{font-size:clamp(35px,9vw,48px);margin-bottom:7px}
+ .hero p{font-size:11px;max-width:290px;line-height:1.4;margin-bottom:10px}
+ .hero .btn{min-height:34px;font-size:9px;padding:0 13px}
+ .hero-scene{height:47%;padding-left:3px;padding-right:3px}
+ .hero-scene .machine{width:clamp(145px,39vw,190px);height:clamp(270px,36vh,330px);margin-left:2%}
+ .hero-scene .person{height:clamp(145px,21vh,185px);width:clamp(53px,14vw,68px)}
+ .hero-scene .person.one{right:calc(50% + 83px)}
+ .hero-scene .person.two{right:0}
+ .hero-scene .wires{top:1%;width:75%;height:39%}
+ .hero:after{display:none}
+}
+@media(max-width:380px){
+ .hero{padding-top:74px}
+ .hero .wordmark{font-size:11vw}
+ .hero .slogan{font-size:6px;letter-spacing:.1em}
+ .hero-scene{height:45%}
+ .hero-scene .machine{width:137px;height:260px}
+ .hero-scene .person.one{right:calc(50% + 75px)}
+ .hero-scene .person{height:140px;width:50px}
+}
+@media(min-width:761px){
+ .hero{padding-top:115px}
+ .hero-scene{height:52%;max-height:560px}
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -42,8 +104,8 @@ footer{background:#10191f;color:#fff;padding:60px 0 20px}.foot-grid{display:grid
 <div class="sky-world" aria-hidden="true"><div class="cloud a"><i></i><b></b><em></em><strong></strong></div><div class="cloud b"><i></i><b></b><em></em><strong></strong></div><div class="cloud c"><i></i><b></b><em></em><strong></strong></div><div class="cloud d"><i></i><b></b><em></em><strong></strong></div></div>
 <header class="topbar"><a class="brand" href="#home">TECHNORYN <span>AI</span></a><button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="nav" id="nav"><a href="#about">About</a><a href="#work">Projects</a><a href="#services">Services</a><a href="#vision">Vision</a><a class="nav-cta" href="https://creator.technorynai.us.ci/" target="_blank" rel="noopener">Explore Creator Studio ↗</a></nav></header>
 <main>
-<section class="hero" id="home"><div class="hero-content"><div class="kicker">INDEPENDENT TECHNOLOGY STUDIO</div><div class="wordmark">TECHNORYN<small>AI</small></div><div class="slogan">BUILDING INTELLIGENCE. ENGINEERING TOMORROW.</div><h1>Ideas made <em>real.</em></h1><p>We turn ambitious ideas into intelligent tools, creative technology and meaningful digital experiences.</p><div class="actions"><a class="btn primary" href="#work">Explore our world ↘</a><a class="btn secondary" href="#contact">Get in touch ↗</a></div></div></section>
-<section class="scene" aria-label="TECHNORYN creative vending machine scene"><div class="scene-cloud"><i></i><b></b></div><div class="wires" aria-hidden="true"><i></i><i></i><i></i></div><div class="person one" aria-hidden="true"><div class="hair"></div><div class="head"></div><div class="neck"></div><div class="body"></div><div class="arm"></div></div><div class="machine"><div class="machine-head"><span>TECHNORYN</span><b>✳</b></div><div class="glass"><div class="shelf"><i></i><i></i><i></i><i></i><i></i></div><div class="shelf"><i></i><i></i><i></i><i></i><i></i></div><div class="shelf"><i></i><i></i><i></i><i></i><i></i></div></div><div class="machine-controls"><div class="slot"></div><div class="screen">IDEAS<br><b>MADE REAL</b><small>SELECT YOUR NEXT IDEA</small></div></div><div class="machine-foot"></div></div><div class="person two" aria-hidden="true"><div class="hair"></div><div class="head"></div><div class="neck"></div><div class="body"></div><div class="arm"></div></div><div class="ground"></div></section>
+<section class="hero" id="home"><div class="hero-content"><div class="kicker">INDEPENDENT TECHNOLOGY STUDIO</div><div class="wordmark">TECHNORYN<small>AI</small></div><div class="slogan">BUILDING INTELLIGENCE. ENGINEERING TOMORROW.</div><h1>Ideas made <em>real.</em></h1><p>We turn ambitious ideas into intelligent tools, creative technology and meaningful digital experiences.</p><div class="actions"><a class="btn primary" href="#work">Explore our world ↘</a><a class="btn secondary" href="#contact">Get in touch ↗</a></div></div><div class="scene hero-scene" aria-label="TECHNORYN creative vending machine scene"><div class="scene-cloud"><i></i><b></b></div><div class="wires" aria-hidden="true"><i></i><i></i><i></i></div><div class="person one" aria-hidden="true"><div class="hair"></div><div class="head"></div><div class="neck"></div><div class="body"></div><div class="arm"></div></div><div class="machine"><div class="machine-head"><span>TECHNORYN</span><b>✳</b></div><div class="glass"><div class="shelf"><i></i><i></i><i></i><i></i><i></i></div><div class="shelf"><i></i><i></i><i></i><i></i><i></i></div><div class="shelf"><i></i><i></i><i></i><i></i><i></i></div></div><div class="machine-controls"><div class="slot"></div><div class="screen">IDEAS<br><b>MADE REAL</b><small>SELECT YOUR NEXT IDEA</small></div></div><div class="machine-foot"></div></div><div class="person two" aria-hidden="true"><div class="hair"></div><div class="head"></div><div class="neck"></div><div class="body"></div><div class="arm"></div></div><div class="ground"></div></div></section>
+
 <div class="ticker"><span>BUILDING INTELLIGENCE <b>✳</b> ENGINEERING TOMORROW <b>✳</b> CREATIVE TECHNOLOGY <b>✳</b></span></div>
 <section class="section" id="about"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">01 / A little about us</div><h2>Curiosity<br>into <em>capability.</em></h2></div></div><div class="intro"><div class="orbit reveal"><strong>TN<br>AI</strong></div><div class="intro-copy reveal"><p><b>TECHNORYN AI</b> is an independent, founder-led technology venture focused on building useful AI-powered creative tools and digital experiences.</p><p>We believe powerful technology should feel clear, welcoming and practical. We experiment, build and improve with a long-term view.</p><a class="btn primary" href="about.html">Discover our story ↗</a></div></div></div></section>
 <section class="section alt" id="work"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">02 / What we’re building</div><h2>Ideas made<br><em>real.</em></h2></div></div><div class="cards"><article class="card reveal"><small>PROJECT / 001</small><div class="symbol">✳</div><h3>Creator Studio</h3><a href="https://creator.technorynai.us.ci/" target="_blank" rel="noopener" aria-label="Open Creator Studio">↗</a></article><article class="card reveal"><small>PROJECT / 002</small><div class="symbol">Aa</div><h3>AI Writer</h3><a href="https://creator.technorynai.us.ci/writer.html" target="_blank" rel="noopener" aria-label="Open AI Writer">↗</a></article><article class="card reveal"><small>PROJECT / 003</small><div class="symbol">◈</div><h3>AI Creative Tools</h3><a href="https://creator.technorynai.us.ci/" target="_blank" rel="noopener" aria-label="Explore creative tools">↗</a></article><article class="card reveal"><small>PROJECT / 004</small><div class="symbol">NEXT</div><h3>Experiments &amp; what’s next</h3><a href="projects.html" aria-label="Explore projects">↗</a></article></div></div></section>
