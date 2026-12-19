@@ -271,23 +271,120 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 .art-navigation a:hover,.art-navigation a:focus-visible{background:#e4f0f7;color:#087eb5}
 @media(max-width:600px){.art-stage{max-width:100%}.art-cloud{height:12%;filter:blur(6px);opacity:.4}.art-navigation{width:min(260px,72%);padding:10px}.art-navigation a{font-size:13px;padding:10px}}
 @media(prefers-reduced-motion:reduce){.art-cloud{animation:none;display:none}}
+
+/* TECHNORYN responsive, fully-built CSS hero scene */
+.topbar{display:flex!important;top:14px;left:50%;width:min(1240px,calc(100% - 40px));height:70px;padding:0 26px;border-radius:19px;background:rgba(255,252,247,.9);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 34px rgba(44,52,58,.12);backdrop-filter:blur(18px);z-index:50}
+.brand{font-size:clamp(17px,1.7vw,22px);letter-spacing:-.8px}
+.nav{gap:clamp(16px,2.2vw,30px);font-size:14px}
+.nav a{white-space:nowrap}
+.nav-cta{padding:13px 19px;font-size:13px}
+.menu{display:none}
+.hero-built{position:relative;isolation:isolate;min-height:790px;height:min(940px,100svh);overflow:hidden;background:linear-gradient(180deg,#78b4dc 0%,#a8cfe6 52%,#f0c5b0 100%);color:#182b3a;padding:150px max(5vw,28px) 105px}
+.hero-built:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 18% 72%,rgba(255,219,199,.78),transparent 37%),radial-gradient(ellipse at 86% 75%,rgba(255,208,188,.75),transparent 34%),linear-gradient(180deg,transparent 70%,rgba(255,239,225,.38))}
+.sky-grain{position:absolute;inset:0;z-index:-1;opacity:.16;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+.hero-copy-built{position:relative;z-index:6;width:min(680px,62%);margin:42px 0 0 2.5%;text-align:left}
+.hero-kicker-built{font-size:clamp(10px,1vw,13px);font-weight:800;letter-spacing:2.4px;color:#fff;text-shadow:0 2px 12px #355a72;display:flex;align-items:center;gap:12px}
+.hero-kicker-built span{width:30px;height:2px;background:#fff}
+.hero-wordmark{font-family:var(--display);font-size:clamp(58px,9.1vw,132px);line-height:.88;letter-spacing:-.045em;color:#fff;text-shadow:0 5px 24px rgba(41,76,103,.2);white-space:nowrap}
+.hero-wordmark span{font-family:var(--body);font-size:.25em;letter-spacing:.13em;vertical-align:top;display:inline-block;margin:10px 0 0 8px}
+.hero-submark{font-size:clamp(9px,1.1vw,13px);font-weight:850;letter-spacing:clamp(1px,.22vw,2.8px);color:#31556c;margin:14px 0 54px}
+.hero-copy-built h1{font-size:clamp(45px,6vw,82px);line-height:.98;letter-spacing:-.055em;margin:0 0 18px;font-weight:850;color:#243442}
+.hero-copy-built h1 em{font-family:Georgia,serif;font-weight:500;color:#fff;text-shadow:0 2px 12px #537d98;font-style:italic}
+.hero-copy-built p{max-width:450px;font-size:clamp(15px,1.35vw,18px);line-height:1.65;color:#29485b;margin:0 0 27px}
+.hero-actions-built{display:flex;gap:12px;flex-wrap:wrap}
+.hero-button{min-height:52px;padding:0 23px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:18px;font-size:14px;font-weight:800;transition:transform .2s,box-shadow .2s}
+.hero-button:hover{transform:translateY(-3px);box-shadow:0 12px 25px #27465a25}
+.hero-button.primary{background:#172a37;color:#fff}.hero-button.secondary{background:rgba(255,255,255,.48);border:1px solid rgba(255,255,255,.85);color:#233c4d}
+.scene-wires-built{position:absolute;z-index:1;right:-2%;top:20%;width:53%;height:34%;pointer-events:none}
+.scene-wires-built span{position:absolute;left:0;right:0;height:2px;background:rgba(40,51,58,.75);transform-origin:right;transform:rotate(12deg);box-shadow:0 1px rgba(255,255,255,.3)}
+.scene-wires-built span:nth-child(2){top:27%;transform:rotate(7deg)}.scene-wires-built span:nth-child(3){top:54%;transform:rotate(2deg)}
+.vending-built{position:absolute;z-index:3;right:10%;bottom:8%;width:clamp(180px,22vw,300px);height:clamp(350px,47vw,570px);padding:12px;border:5px solid #283640;border-radius:18px 18px 9px 9px;background:linear-gradient(100deg,#e9e5d8,#b7c5c8 42%,#e8e4d7 78%,#87999d);box-shadow:22px 26px 42px #354a5538,inset 5px 0 8px #fff9}
+.machine-top{height:13%;display:flex;align-items:center;justify-content:space-between;padding:0 12px;color:#24343b;font-size:clamp(10px,1vw,14px);font-weight:950;letter-spacing:1px;border-bottom:4px solid #293942}
+.machine-top b{font-size:26px;color:#d57f63}
+.machine-glass{height:58%;margin:9px 0;background:linear-gradient(135deg,#203844,#314f5b 55%,#172d39);border:5px solid #50636a;border-radius:5px;position:relative;overflow:hidden;padding:15px 10px;display:flex;flex-direction:column;justify-content:space-around}
+.machine-reflection{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.28),transparent 28%,transparent 65%,rgba(255,255,255,.1));pointer-events:none}
+.product-shelf{height:27%;display:flex;align-items:end;justify-content:space-around;border-bottom:4px solid #b8c3c1;padding:0 3px 5px;gap:5px}
+.product-shelf i{display:block;width:15%;height:75%;border-radius:7px 7px 4px 4px;background:linear-gradient(90deg,#df8b70,#f6c1a5 45%,#b75e50);box-shadow:inset 2px 0 2px #fff8,0 2px 4px #0005}
+.product-shelf i:nth-child(2n){height:85%;background:linear-gradient(90deg,#78a9b2,#d5d6bd 48%,#52828d)}
+.product-shelf i:nth-child(3n){height:65%;background:linear-gradient(90deg,#d8b477,#f5e0a7 48%,#ae8050)}
+.machine-controls{height:23%;display:flex;align-items:center;justify-content:space-between;padding:5px 8px}
+.machine-slot{width:42%;height:19%;background:#24333a;border-radius:4px;box-shadow:inset 0 2px 5px #0008}
+.machine-screen{font-size:clamp(9px,1vw,12px);line-height:1.35;font-weight:900;color:#24343b;text-align:center;letter-spacing:.7px}
+.machine-screen b{color:#b55e4e}.machine-screen small{display:block;font-size:7px;letter-spacing:1px;margin-top:5px}
+.machine-foot{position:absolute;bottom:-13px;left:12%;right:12%;height:13px;background:#25343b;border-radius:0 0 6px 6px}
+.scene-character{position:absolute;z-index:4;bottom:8%;width:clamp(72px,9vw,125px);height:clamp(190px,25vw,300px);filter:drop-shadow(8px 14px 12px #3a515b30)}
+.character-one{right:36%;transform:rotate(-2deg)}.character-two{right:3%;transform:scale(.9) rotate(3deg);bottom:7%}
+.char-head{position:absolute;top:10%;left:25%;width:50%;height:24%;border-radius:46% 48% 44% 44%;background:linear-gradient(110deg,#a85f4b,#e4a080 55%,#9b5145)}
+.char-hair{position:absolute;z-index:2;top:6%;left:20%;width:60%;height:20%;border-radius:60% 45% 20% 20%;background:#27343a;transform:rotate(-8deg)}
+.char-neck{position:absolute;top:31%;left:40%;width:20%;height:10%;background:#b8755e}
+.char-body{position:absolute;top:39%;left:10%;width:80%;height:57%;border-radius:30px 30px 8px 8px;background:linear-gradient(100deg,#283c4b,#526f7c 55%,#1f303b)}
+.char-arm{position:absolute;top:42%;right:-5%;width:25%;height:43%;border-radius:20px;background:#bd7b63;transform:rotate(-15deg)}
+.character-two .char-body{background:linear-gradient(100deg,#b66e59,#e3a080 55%,#8e4e45)}.character-two .char-hair{background:#44302c}
+.hero-ground{position:absolute;z-index:2;bottom:-3%;left:-5%;width:110%;height:12%;border-radius:50% 50% 0 0;background:linear-gradient(180deg,#dcae98,#f0d0bd 60%,#e9c5b2);box-shadow:0 -8px 24px #fff3}
+.hero-scroll-note{position:absolute;z-index:7;left:5%;bottom:28px;font-size:10px;letter-spacing:2px;font-weight:850;color:#36556a}.hero-scroll-note span{font-size:18px;margin-left:12px}
+.living-cloud{position:absolute;z-index:1;width:clamp(190px,27vw,390px);height:clamp(70px,10vw,135px);pointer-events:none;filter:drop-shadow(0 13px 15px rgba(65,95,116,.12));opacity:.9;will-change:transform;animation:realCloudMove 46s linear infinite}
+.living-cloud:before,.living-cloud:after,.living-cloud i,.living-cloud b,.living-cloud em{content:"";position:absolute;display:block;background:radial-gradient(ellipse at 35% 30%,#fff9f1 0%,#f7d8ca 53%,#e9bba9 100%);border-radius:50%}
+.living-cloud:before{width:48%;height:68%;left:9%;bottom:8%}.living-cloud:after{width:47%;height:92%;left:30%;bottom:8%}.living-cloud i{width:42%;height:72%;left:52%;bottom:8%}.living-cloud b{width:35%;height:55%;left:69%;bottom:8%}.living-cloud em{width:86%;height:42%;left:8%;bottom:0;box-shadow:inset 0 -8px 14px #dba99735}
+.cloud-left{left:-32%;top:19%;animation-duration:42s}.cloud-right{right:-35%;top:48%;animation-name:realCloudMoveReverse;animation-duration:55s;opacity:.74}.cloud-high{left:-30%;top:7%;transform:scale(.68);animation-duration:64s;animation-delay:-31s;opacity:.55}
+@keyframes realCloudMove{from{transform:translate3d(0,0,0)}to{transform:translate3d(185vw,0,0)}}
+@keyframes realCloudMoveReverse{from{transform:translate3d(0,0,0)}to{transform:translate3d(-185vw,0,0)}}
+@media(max-width:760px){
+ .topbar{top:8px;width:calc(100% - 20px);height:62px;padding:0 16px;border-radius:16px}
+ .brand{font-size:18px}.menu{display:block;color:#172a37;font-size:29px;line-height:1;padding:7px 8px;min-width:44px;min-height:44px}
+ .nav{display:none;position:absolute;top:70px;right:0;left:0;padding:12px;background:rgba(255,252,247,.97);border:1px solid #fff;border-radius:16px;box-shadow:0 16px 35px #233e5028;flex-direction:column;align-items:stretch;gap:4px;font-size:15px}
+ .nav.open{display:flex}.nav a{padding:13px 12px}.nav .nav-cta{text-align:center;margin-top:4px}
+ .hero-built{height:auto;min-height:880px;padding:115px 22px 390px}
+ .hero-copy-built{width:100%;margin:30px 0 0;text-align:left}
+ .hero-kicker-built{font-size:10px;letter-spacing:1.5px}
+ .hero-wordmark{font-size:clamp(48px,12.4vw,82px);white-space:normal;letter-spacing:-.04em}
+ .hero-submark{font-size:9px;letter-spacing:1.15px;margin:11px 0 35px}
+ .hero-copy-built h1{font-size:clamp(43px,11vw,62px)}
+ .hero-copy-built p{font-size:15px;max-width:340px}
+ .hero-button{min-height:48px;padding:0 17px;font-size:13px}
+ .vending-built{width:clamp(160px,42vw,220px);height:clamp(315px,82vw,390px);right:17%;bottom:5%}
+ .character-one{width:76px;height:195px;right:61%;bottom:5%}
+ .character-two{width:70px;height:185px;right:3%;bottom:5%}
+ .scene-wires-built{top:auto;bottom:25%;right:-5%;width:80%;height:25%}
+ .hero-ground{height:9%}.hero-scroll-note{bottom:17px;font-size:9px}
+ .living-cloud{width:230px;height:80px;opacity:.8}
+}
+@media(max-width:390px){
+ .hero-built{min-height:850px;padding-left:18px;padding-right:18px;padding-bottom:350px}
+ .hero-wordmark{font-size:46px}.hero-submark{font-size:8px;letter-spacing:.8px}
+ .vending-built{right:15%;width:155px;height:305px}
+ .character-one{right:60%;width:65px}.character-two{width:62px;right:1%}
+ .hero-button{padding:0 14px;gap:10px}
+}
+@media(prefers-reduced-motion:reduce){.living-cloud{animation:none}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap" rel="stylesheet"></head>
 <body><svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="technorynLiquid"><feTurbulence type="fractalNoise" baseFrequency=".012 .035" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <header class="topbar"><a class="brand" href="#home">TECHNORYN <span>AI</span></a><button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="nav" id="nav"><a href="#about">About</a><a href="#work">Projects</a><a href="#services">Services</a><a href="#vision">Vision</a><a class="nav-cta" href="https://creator.technorynai.us.ci/" target="_blank" rel="noopener">Explore Creator Studio ↗</a></nav></header>
 <main>
-<section class="artwork-hero" id="home" aria-label="TECHNORYN AI — Ideas made real">
-  <div class="art-stage">
-    <img id="reference-artwork" alt="TECHNORYN AI original sky artwork with the TECHNORYN wordmark, Ideas made real headline, vending machine and two characters" decoding="async" fetchpriority="high">
-    <div class="art-clouds" aria-hidden="true"><span class="art-cloud cloud-a"></span><span class="art-cloud cloud-b"></span><span class="art-cloud cloud-c"></span></div>
-    <a class="art-hotspot art-explore" href="#work" aria-label="Explore our work"></a>
-    <a class="art-hotspot art-contact" href="#contact" aria-label="Get in touch"></a>
-    <button class="art-menu-button" id="art-menu" type="button" aria-label="Open navigation" aria-expanded="false"></button>
-    <nav class="art-navigation" id="art-navigation" aria-label="Main navigation">
-      <a href="#about">About</a><a href="#work">Projects</a><a href="#services">Services</a><a href="#vision">Vision</a>
-      <a href="https://creator.technorynai.us.ci/" target="_blank" rel="noopener">Creator Studio ↗</a>
-    </nav>
+<section class="hero-built" id="home" aria-label="TECHNORYN AI — Ideas made real">
+  <div class="sky-grain" aria-hidden="true"></div>
+  <div class="living-cloud cloud-left" aria-hidden="true"><i></i><b></b><em></em></div>
+  <div class="living-cloud cloud-right" aria-hidden="true"><i></i><b></b><em></em></div>
+  <div class="living-cloud cloud-high" aria-hidden="true"><i></i><b></b><em></em></div>
+  <div class="hero-copy-built">
+    <div class="hero-kicker-built"><span></span> INDEPENDENT TECHNOLOGY STUDIO</div>
+    <div class="hero-wordmark">TECHNORYN<span> AI</span></div>
+    <div class="hero-submark">BUILDING INTELLIGENCE. ENGINEERING TOMORROW.</div>
+    <h1>Ideas made <em>real.</em></h1>
+    <p>We turn ambitious ideas into intelligent tools, creative technology and meaningful digital experiences.</p>
+    <div class="hero-actions-built"><a class="hero-button primary" href="#work">Explore our world <span>↘</span></a><a class="hero-button secondary" href="#contact">Get in touch <span>↗</span></a></div>
   </div>
+  <div class="scene-wires-built" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="vending-built" aria-label="Illustrated TECHNORYN creative vending machine">
+    <div class="machine-top"><span>TECHNORYN</span><b>✳</b></div>
+    <div class="machine-glass"><div class="machine-reflection"></div><div class="product-shelf"><i></i><i></i><i></i><i></i><i></i></div><div class="product-shelf"><i></i><i></i><i></i><i></i><i></i></div><div class="product-shelf"><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="machine-controls"><div class="machine-slot"></div><div class="machine-screen">IDEAS<br><b>MADE REAL</b><small>SELECT YOUR NEXT IDEA</small></div></div>
+    <div class="machine-foot"></div>
+  </div>
+  <div class="scene-character character-one" aria-hidden="true"><div class="char-hair"></div><div class="char-head"></div><div class="char-neck"></div><div class="char-body"></div><div class="char-arm"></div></div>
+  <div class="scene-character character-two" aria-hidden="true"><div class="char-hair"></div><div class="char-head"></div><div class="char-neck"></div><div class="char-body"></div><div class="char-arm"></div></div>
+  <div class="hero-ground" aria-hidden="true"></div>
+  <div class="hero-scroll-note">SCROLL TO EXPLORE <span>↓</span></div>
 </section>
 
 <div class="ticker"><div class="ticker-track"><span>BUILDING INTELLIGENCE</span><b>✳</b><span>ENGINEERING TOMORROW</span><b>✳</b><span>CREATIVE TECHNOLOGY</span><b>✳</b><span>BUILDING INTELLIGENCE</span><b>✳</b><span>ENGINEERING TOMORROW</span><b>✳</b><span>CREATIVE TECHNOLOGY</span><b>✳</b></div></div>
@@ -299,35 +396,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 </main>
 <footer><div class="shell"><div class="footer-top"><div><a class="footer-brand" href="#home">TECHNORYN <span>AI</span></a><p class="footer-note">Building Intelligence. Engineering Tomorrow. An independent technology venture creating thoughtful digital tools.</p></div><div class="footer-col"><h4>Explore</h4><a href="#about">About</a><a href="#work">Projects</a><a href="#services">Services</a><a href="#vision">Our vision</a></div><div class="footer-col"><h4>Products</h4><a href="https://creator.technorynai.us.ci/" target="_blank" rel="noopener">Creator Studio</a><a href="https://creator.technorynai.us.ci/writer.html" target="_blank" rel="noopener">AI Writer</a></div><div class="footer-col"><h4>Connect</h4><a href="mailto:technorynai@gmail.com">Email us ↗</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a></div></div><div class="footer-big">TECHNORYN</div><div class="footer-bottom"><span>© <span id="year"></span> TECHNORYN AI. All rights reserved.</span><span>Building Intelligence. Engineering Tomorrow.</span></div></div></footer>
 
-<script>
-(async()=>{
-  const image=document.getElementById('reference-artwork');
-  const parts=['00.txt','01.txt','02.txt','03.txt','04.txt','05.txt'];
-  try{
-    const encoded=(await Promise.all(parts.map(async part=>{
-      const response=await fetch('assets/reference-parts/'+part,{cache:'force-cache'});
-      if(!response.ok) throw new Error('Artwork segment unavailable: '+part);
-      return (await response.text()).trim();
-    }))).join('');
-    image.src='data:image/webp;base64,'+encoded;
-  }catch(error){
-    console.error('TECHNORYN artwork could not be assembled.',error);
-    image.alt='TECHNORYN AI artwork is temporarily unavailable.';
-  }
-  const button=document.getElementById('art-menu');
-  const navigation=document.getElementById('art-navigation');
-  button.addEventListener('click',()=>{
-    const open=navigation.classList.toggle('open');
-    button.setAttribute('aria-expanded',String(open));
-    button.setAttribute('aria-label',open?'Close navigation':'Open navigation');
-  });
-  navigation.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
-    navigation.classList.remove('open');
-    button.setAttribute('aria-expanded','false');
-    button.setAttribute('aria-label','Open navigation');
-  }));
-})();
-</script>
+
 <script>
 const menu=document.getElementById('menu'),nav=document.getElementById('nav');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));document.getElementById('year').textContent=new Date().getFullYear();if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
 </script>
