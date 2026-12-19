@@ -248,70 +248,46 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
   .cloud-mid{animation:technorynCloudMid 120s linear infinite!important;animation-play-state:running!important}
 }
 
+
+/* Original TECHNORYN artwork homepage — responsive image foundation with live HTML controls */
+.topbar{display:none!important}
+.artwork-hero{position:relative;width:100%;margin:0;padding:0;background:#78acd2;overflow:hidden}
+.art-stage{position:relative;width:100%;max-width:1440px;margin:0 auto;line-height:0;isolation:isolate}
+#reference-artwork{display:block;width:100%;height:auto;min-height:1px;object-fit:contain}
+.art-clouds{position:absolute;inset:0 0 28%;overflow:hidden;pointer-events:none;z-index:2}
+.art-cloud{position:absolute;left:-65%;width:58%;height:11%;border-radius:50%;opacity:.18;filter:blur(12px);mix-blend-mode:screen;background:radial-gradient(ellipse at 18% 58%,rgba(255,229,216,.95) 0 17%,transparent 36%),radial-gradient(ellipse at 38% 38%,rgba(255,214,194,.88) 0 23%,transparent 42%),radial-gradient(ellipse at 61% 56%,rgba(255,231,215,.9) 0 20%,transparent 39%),radial-gradient(ellipse at 80% 48%,rgba(255,208,189,.8) 0 16%,transparent 35%);will-change:transform;animation:artCloudDrift 54s linear infinite}
+.cloud-a{top:5%;animation-duration:52s}
+.cloud-b{top:31%;left:-80%;opacity:.14;animation-duration:73s;animation-delay:-27s;transform:scale(.82)}
+.cloud-c{top:57%;left:-70%;opacity:.12;animation-duration:64s;animation-delay:-41s;transform:scale(1.12)}
+@keyframes artCloudDrift{from{translate:0 0}to{translate:290% 0}}
+.art-hotspot{position:absolute;z-index:5;display:block;border-radius:999px;outline-offset:4px}
+.art-explore{left:6.1%;top:49.2%;width:19.8%;height:3.25%}
+.art-contact{left:27.1%;top:49.2%;width:16.5%;height:3.25%}
+.art-hotspot:focus-visible,.art-menu-button:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 5px rgba(20,50,80,.55)}
+.art-menu-button{position:absolute;z-index:7;top:1.1%;right:2.1%;width:8.4%;height:2.65%;padding:0;border:0;background:transparent;border-radius:999px;cursor:pointer}
+.art-navigation{position:absolute;z-index:8;top:4.6%;right:2.2%;width:min(290px,58%);padding:14px;display:none;flex-direction:column;gap:4px;background:rgba(248,250,251,.94);border:1px solid rgba(255,255,255,.85);border-radius:16px;box-shadow:0 18px 55px rgba(17,37,57,.22);line-height:1.3;backdrop-filter:blur(16px)}
+.art-navigation.open{display:flex}
+.art-navigation a{padding:11px 12px;color:#172b3b;text-decoration:none;font:600 14px/1.2 system-ui,sans-serif;border-radius:9px}
+.art-navigation a:hover,.art-navigation a:focus-visible{background:#e4f0f7;color:#087eb5}
+@media(max-width:600px){.art-cloud{height:9%;filter:blur(9px);opacity:.14}.art-navigation{width:min(260px,72%);padding:10px}.art-navigation a{font-size:13px;padding:10px}}
+@media(prefers-reduced-motion:reduce){.art-cloud{animation:none;display:none}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap" rel="stylesheet"></head>
 <body><svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="technorynLiquid"><feTurbulence type="fractalNoise" baseFrequency=".012 .035" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <header class="topbar"><a class="brand" href="#home">TECHNORYN <span>AI</span></a><button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="nav" id="nav"><a href="#about">About</a><a href="#work">Projects</a><a href="#services">Services</a><a href="#vision">Vision</a><a class="nav-cta" href="https://creator.technorynai.us.ci/" target="_blank" rel="noopener">Explore Creator Studio ↗</a></nav></header>
 <main>
-<section class="hero" id="home">
-<div class="cloudscape" aria-hidden="true">
-<svg class="cloud-filters" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
-<defs>
-<radialGradient id="cloudWarm" cx="34%" cy="18%" r="88%"><stop stop-color="#fff7ef"/><stop offset=".3" stop-color="#ffd9c8"/><stop offset=".68" stop-color="#ffb39b"/><stop offset="1" stop-color="#df806f"/></radialGradient>
-<radialGradient id="cloudLight" cx="42%" cy="12%" r="90%"><stop stop-color="#fffaf4"/><stop offset=".42" stop-color="#ffe0d1"/><stop offset=".78" stop-color="#ffc1ac"/><stop offset="1" stop-color="#ee9a88"/></radialGradient>
-<filter id="painterlyCloud" x="-25%" y="-35%" width="150%" height="180%">
-<feTurbulence type="fractalNoise" baseFrequency=".008 .022" numOctaves="3" seed="17" result="grain"/>
-<feDisplacementMap in="SourceGraphic" in2="grain" scale="18" xChannelSelector="R" yChannelSelector="G" result="organic"/>
-<feGaussianBlur in="organic" stdDeviation="1.8" result="soft"/>
-<feBlend in="organic" in2="soft" mode="screen"/>
-</filter>
-<filter id="cloudMist" x="-30%" y="-40%" width="160%" height="190%">
-<feTurbulence type="fractalNoise" baseFrequency=".01 .025" numOctaves="3" seed="6" result="noise"/>
-<feDisplacementMap in="SourceGraphic" in2="noise" scale="13" result="rough"/>
-<feGaussianBlur in="rough" stdDeviation="5.5"/>
-</filter>
-</defs></svg>
-<div class="cloud-layer cloud-front"><svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet">
-<g filter="url(#painterlyCloud)">
-<path fill="url(#cloudWarm)" d="M-35 420 C20 350 68 365 100 310 C120 235 190 210 246 260 C265 155 350 105 416 180 C455 75 548 62 608 155 C674 90 760 128 775 220 C850 178 930 238 924 320 C1005 323 1030 388 1040 455 L1040 590 L-35 590Z"/>
-<path fill="#ffb69b" opacity=".9" d="M-20 405 C65 350 103 390 155 335 C207 285 258 302 302 338 C346 235 424 210 475 275 C520 190 607 190 654 263 C717 215 790 265 812 330 C892 290 970 345 1015 402 L1015 520 C925 462 867 495 800 450 C723 500 658 440 583 488 C506 440 436 505 350 455 C260 510 184 440 112 476 C55 454 15 480 -20 500Z"/>
-<path fill="url(#cloudLight)" opacity=".92" d="M-20 390 C42 326 95 350 140 300 C175 252 231 257 265 302 C310 218 378 206 427 255 C480 174 550 176 593 245 C645 195 715 225 738 290 C808 252 868 290 890 345 C944 328 990 370 1020 410 C936 390 893 430 829 405 C752 452 693 397 623 435 C551 395 486 453 411 414 C333 460 257 410 190 442 C112 408 48 448 -20 450Z"/>
-</g>
-<g filter="url(#cloudMist)" opacity=".65"><path fill="#ffe2d1" d="M35 390 C90 285 165 290 215 330 C265 210 350 220 400 290 C470 190 570 210 610 285 C700 215 785 285 820 355 C900 315 970 380 1000 425 C860 390 800 450 700 410 C600 465 510 405 410 455 C300 400 220 475 120 430Z"/></g>
-</svg></div>
-<div class="cloud-layer cloud-mid"><svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet"><g filter="url(#painterlyCloud)">
-<path fill="url(#cloudLight)" d="M-30 430 C40 360 90 370 135 300 C180 220 250 220 300 280 C350 170 440 145 500 230 C565 115 660 130 700 220 C770 170 850 215 860 300 C940 275 1000 350 1030 425 L1030 580 L-30 580Z"/>
-<path fill="#f9a38a" opacity=".72" d="M-30 420 C80 350 130 410 210 350 C300 300 350 330 410 370 C490 275 560 280 610 350 C700 290 770 335 810 385 C890 350 970 395 1030 455 L1030 560 C920 490 850 520 770 480 C690 525 610 475 520 515 C420 470 350 520 260 480 C160 525 70 475 -30 520Z"/>
-</g></svg></div>
-</div>
-<svg class="scene-wires" viewBox="0 0 900 600" preserveAspectRatio="none" aria-hidden="true">
- <g fill="none" stroke="#20252b" stroke-width="4" stroke-linecap="round" opacity=".82">
-  <path d="M350 610 C520 560 655 500 900 305"/>
-  <path d="M395 620 C560 565 690 525 900 365"/>
-  <path d="M560 615 C690 570 790 545 900 470"/>
- </g>
- <g transform="translate(805 210) rotate(-8)">
-  <path d="M72 0 L72 390" stroke="#27323c" stroke-width="10" stroke-linecap="round"/>
-  <path d="M-5 26 Q28 10 78 16" stroke="#27323c" stroke-width="10" fill="none" stroke-linecap="round"/>
-  <path d="M-12 9 Q-2 -8 22 -6 L78 -1 Q95 2 91 16 L-8 24Z" fill="#303b45"/>
-  <path d="M-7 18 L82 11" stroke="#f0b49b" stroke-width="5" opacity=".9"/>
- </g>
-</svg><div class="hero-inner"><div class="hero-kicker">INDEPENDENT TECHNOLOGY STUDIO · EST. 2026</div><h1 class="hero-title">TECHNORYN</h1><div class="hero-ai-mark">ARTIFICIAL INTELLIGENCE</div><div class="hero-bottom"><p class="hero-copy">Building intelligence. Engineering tomorrow. We turn ambitious ideas into intelligent tools, creative technology and meaningful digital experiences.</p><div class="hero-actions"><a class="pill dark" href="#work">Explore our world ↘</a><a class="pill" href="#contact">Get in touch ↗</a></div></div></div></section>
-
-<section class="vending-scene" aria-label="TECHNORYN AI vending machine scene">
-  <div class="vending-cloud a"></div><div class="vending-cloud b"></div>
-  <svg class="vending-cables" viewBox="0 0 1200 760" preserveAspectRatio="none" aria-hidden="true">
-    <g fill="none" stroke="#29323a" stroke-width="5" opacity=".85"><path d="M-30 110 C300 180 650 210 1240 65"/><path d="M-20 155 C360 235 760 255 1240 115"/><path d="M-10 200 C350 290 780 320 1240 175"/></g>
-  </svg>
-  <div class="vending-character left" aria-hidden="true"><div class="character-hair"></div><div class="character-head"></div><div class="character-mask"></div><div class="character-body"></div></div>
-  <div class="vending-cabinet">
-    <div class="vending-brand">TECHNORYN AI</div><div class="vending-sticker">ALL YOU<br>NEED!</div><div class="vending-limited">LIMITED<br>EDITION</div>
-    <div class="vending-display">
-      <div class="vending-row"><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span></div><div class="vending-row"><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span></div><div class="vending-row"><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span></div><div class="vending-row"><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span></div><div class="vending-row"><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span></div><div class="vending-row"><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span><span class="vending-can"></span></div>
-    </div>
-    <div class="vending-lower"><div class="vending-slot"></div><div class="vending-panel">SELECT<br>YOUR<br>FAVOURITE<br>✦ ✦ ✦</div></div>
+<section class="artwork-hero" id="home" aria-label="TECHNORYN AI — Ideas made real">
+  <div class="art-stage">
+    <img id="reference-artwork" alt="TECHNORYN AI original sky artwork with the TECHNORYN wordmark, Ideas made real headline, vending machine and two characters" decoding="async" fetchpriority="high">
+    <div class="art-clouds" aria-hidden="true"><span class="art-cloud cloud-a"></span><span class="art-cloud cloud-b"></span><span class="art-cloud cloud-c"></span></div>
+    <a class="art-hotspot art-explore" href="#work" aria-label="Explore our work"></a>
+    <a class="art-hotspot art-contact" href="#contact" aria-label="Get in touch"></a>
+    <button class="art-menu-button" id="art-menu" type="button" aria-label="Open navigation" aria-expanded="false"></button>
+    <nav class="art-navigation" id="art-navigation" aria-label="Main navigation">
+      <a href="#about">About</a><a href="#work">Projects</a><a href="#services">Services</a><a href="#vision">Vision</a>
+      <a href="https://creator.technorynai.us.ci/" target="_blank" rel="noopener">Creator Studio ↗</a>
+    </nav>
   </div>
-  <div class="vending-character right" aria-hidden="true"><div class="character-hair"></div><div class="character-head"></div><div class="character-mask"></div><div class="character-body"></div></div>
 </section>
 
 <div class="ticker"><div class="ticker-track"><span>BUILDING INTELLIGENCE</span><b>✳</b><span>ENGINEERING TOMORROW</span><b>✳</b><span>CREATIVE TECHNOLOGY</span><b>✳</b><span>BUILDING INTELLIGENCE</span><b>✳</b><span>ENGINEERING TOMORROW</span><b>✳</b><span>CREATIVE TECHNOLOGY</span><b>✳</b></div></div>
@@ -322,6 +298,36 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 <section class="contact" id="contact"><div class="shell contact-inner reveal"><div><div class="eyebrow">05 / Start a conversation</div><h2>Have an<br>idea?</h2></div><div><p>We’d love to hear what you’re imagining, building or exploring. Let’s start with a conversation.</p><a class="pill dark" href="mailto:technorynai@gmail.com?subject=TECHNORYN%20AI%20Enquiry">Contact TECHNORYN AI ↗</a></div></div></section>
 </main>
 <footer><div class="shell"><div class="footer-top"><div><a class="footer-brand" href="#home">TECHNORYN <span>AI</span></a><p class="footer-note">Building Intelligence. Engineering Tomorrow. An independent technology venture creating thoughtful digital tools.</p></div><div class="footer-col"><h4>Explore</h4><a href="#about">About</a><a href="#work">Projects</a><a href="#services">Services</a><a href="#vision">Our vision</a></div><div class="footer-col"><h4>Products</h4><a href="https://creator.technorynai.us.ci/" target="_blank" rel="noopener">Creator Studio</a><a href="https://creator.technorynai.us.ci/writer.html" target="_blank" rel="noopener">AI Writer</a></div><div class="footer-col"><h4>Connect</h4><a href="mailto:technorynai@gmail.com">Email us ↗</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a></div></div><div class="footer-big">TECHNORYN</div><div class="footer-bottom"><span>© <span id="year"></span> TECHNORYN AI. All rights reserved.</span><span>Building Intelligence. Engineering Tomorrow.</span></div></div></footer>
+
+<script>
+(async()=>{
+  const image=document.getElementById('reference-artwork');
+  const parts=['00.txt','01.txt','02.txt','03.txt','04.txt','05.txt'];
+  try{
+    const encoded=(await Promise.all(parts.map(async part=>{
+      const response=await fetch('assets/reference-parts/'+part,{cache:'force-cache'});
+      if(!response.ok) throw new Error('Artwork segment unavailable: '+part);
+      return (await response.text()).trim();
+    }))).join('');
+    image.src='data:image/webp;base64,'+encoded;
+  }catch(error){
+    console.error('TECHNORYN artwork could not be assembled.',error);
+    image.alt='TECHNORYN AI artwork is temporarily unavailable.';
+  }
+  const button=document.getElementById('art-menu');
+  const navigation=document.getElementById('art-navigation');
+  button.addEventListener('click',()=>{
+    const open=navigation.classList.toggle('open');
+    button.setAttribute('aria-expanded',String(open));
+    button.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+  });
+  navigation.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+    navigation.classList.remove('open');
+    button.setAttribute('aria-expanded','false');
+    button.setAttribute('aria-label','Open navigation');
+  }));
+})();
+</script>
 <script>
 const menu=document.getElementById('menu'),nav=document.getElementById('nav');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));document.getElementById('year').textContent=new Date().getFullYear();if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
 </script>
