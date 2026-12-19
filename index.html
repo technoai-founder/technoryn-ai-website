@@ -160,18 +160,18 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 <div class="cloudscape" aria-hidden="true">
 <svg class="cloud-filters" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
 <defs>
-<linearGradient id="cloudWarm" x1="0" y1="0" x2=".18" y2="1"><stop stop-color="#ffe8d9"/><stop offset=".34" stop-color="#ffc5ad"/><stop offset=".72" stop-color="#ff9e83"/><stop offset="1" stop-color="#ed806d"/></linearGradient>
-<linearGradient id="cloudLight" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#fff0e5"/><stop offset=".48" stop-color="#ffd0bb"/><stop offset="1" stop-color="#f5a18b"/></linearGradient>
+<radialGradient id="cloudWarm" cx="34%" cy="18%" r="88%"><stop stop-color="#fff7ef"/><stop offset=".3" stop-color="#ffd9c8"/><stop offset=".68" stop-color="#ffb39b"/><stop offset="1" stop-color="#df806f"/></radialGradient>
+<radialGradient id="cloudLight" cx="42%" cy="12%" r="90%"><stop stop-color="#fffaf4"/><stop offset=".42" stop-color="#ffe0d1"/><stop offset=".78" stop-color="#ffc1ac"/><stop offset="1" stop-color="#ee9a88"/></radialGradient>
 <filter id="painterlyCloud" x="-25%" y="-35%" width="150%" height="180%">
-<feTurbulence type="fractalNoise" baseFrequency=".012 .028" numOctaves="4" seed="17" result="grain"/>
-<feDisplacementMap in="SourceGraphic" in2="grain" scale="34" xChannelSelector="R" yChannelSelector="G" result="organic"/>
-<feGaussianBlur in="organic" stdDeviation="2.2" result="soft"/>
+<feTurbulence type="fractalNoise" baseFrequency=".008 .022" numOctaves="3" seed="17" result="grain"/>
+<feDisplacementMap in="SourceGraphic" in2="grain" scale="18" xChannelSelector="R" yChannelSelector="G" result="organic"/>
+<feGaussianBlur in="organic" stdDeviation="1.8" result="soft"/>
 <feBlend in="organic" in2="soft" mode="screen"/>
 </filter>
 <filter id="cloudMist" x="-30%" y="-40%" width="160%" height="190%">
-<feTurbulence type="fractalNoise" baseFrequency=".018 .045" numOctaves="3" seed="6" result="noise"/>
-<feDisplacementMap in="SourceGraphic" in2="noise" scale="22" result="rough"/>
-<feGaussianBlur in="rough" stdDeviation="7"/>
+<feTurbulence type="fractalNoise" baseFrequency=".01 .025" numOctaves="3" seed="6" result="noise"/>
+<feDisplacementMap in="SourceGraphic" in2="noise" scale="13" result="rough"/>
+<feGaussianBlur in="rough" stdDeviation="5.5"/>
 </filter>
 </defs></svg>
 <div class="cloud-layer cloud-front"><svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet">
