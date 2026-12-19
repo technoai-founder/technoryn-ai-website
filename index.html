@@ -187,6 +187,45 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 .character-caption{position:absolute;bottom:15px;left:0;right:0;text-align:center;color:#fff;font-size:9px;font-weight:800;letter-spacing:2px;text-shadow:0 2px 5px #333}
 @media(max-width:700px){.vending-scene{min-height:620px;padding:80px 8px 0}.vending-cabinet{width:68vw;min-width:250px;height:470px;padding:9px 8px 0;border-width:7px;border-bottom-width:14px}.vending-display{height:310px;padding:8px 5px;gap:5px}.vending-can{height:31px}.vending-row{gap:3px;border-bottom-width:3px;padding-bottom:3px}.vending-brand{font-size:14px}.vending-sticker{top:48px;left:8px;font-size:10px}.vending-limited{top:27px;right:4px;font-size:8px}.vending-character{width:110px;height:235px;transform:scale(.78);transform-origin:bottom center}.vending-character.left{left:-22px}.vending-character.right{right:-26px;height:260px}.character-head{left:27px;width:70px;height:85px}.character-hair{left:21px;width:82px;height:55px}.character-body{top:100px;left:7px;width:110px;height:145px}.character-mask{top:60px;left:39px;width:50px}.character.right .character-head{left:24px}.character.right .character-hair{left:18px;width:88px}.character.right .character-body{top:100px;left:0;width:115px;height:160px}.character.right .character-mask{top:59px;left:37px}}
 
+
+/* TECHNORYN AI — more visible, continuous cloud drift */
+.cloud-front{
+  animation:technorynCloudFrontLively 52s linear infinite!important;
+  animation-play-state:running!important;
+}
+.cloud-mid{
+  animation:technorynCloudMidLively 68s linear infinite!important;
+  animation-play-state:running!important;
+}
+@keyframes technorynCloudFrontLively{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  25%{transform:translate3d(48vw,-1.5vh,0) scale(1.025)}
+  50%{transform:translate3d(100vw,.8vh,0) scale(1.045)}
+  75%{transform:translate3d(154vw,-1vh,0) scale(1.025)}
+  100%{transform:translate3d(205vw,0,0) scale(1.04)}
+}
+@keyframes technorynCloudMidLively{
+  0%{transform:translate3d(0,0,0) scale(1.02)}
+  25%{transform:translate3d(-52vw,1.2vh,0) scale(1.035)}
+  50%{transform:translate3d(-108vw,-.8vh,0) scale(1.05)}
+  75%{transform:translate3d(-165vw,1vh,0) scale(1.03)}
+  100%{transform:translate3d(-220vw,0,0) scale(1.06)}
+}
+@media(max-width:760px){
+  .cloud-front{animation:technorynCloudFrontMobileLively 56s linear infinite!important;animation-play-state:running!important}
+  .cloud-mid{animation:technorynCloudMidMobileLively 72s linear infinite!important;animation-play-state:running!important}
+}
+@keyframes technorynCloudFrontMobileLively{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(125vw,-1.4vh,0) scale(1.045)}
+  100%{transform:translate3d(250vw,.8vh,0) scale(1.07)}
+}
+@keyframes technorynCloudMidMobileLively{
+  0%{transform:translate3d(0,0,0) scale(1.02)}
+  50%{transform:translate3d(-130vw,1.1vh,0) scale(1.05)}
+  100%{transform:translate3d(-260vw,-.8vh,0) scale(1.07)}
+}
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap" rel="stylesheet"></head>
 <body><svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="technorynLiquid"><feTurbulence type="fractalNoise" baseFrequency=".012 .035" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
