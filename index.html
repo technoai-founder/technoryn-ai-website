@@ -252,14 +252,14 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 /* Original TECHNORYN artwork homepage — responsive image foundation with live HTML controls */
 .topbar{display:none!important}
 .artwork-hero{position:relative;width:100%;margin:0;padding:0;background:#78acd2;overflow:hidden}
-.art-stage{position:relative;width:100%;max-width:1440px;margin:0 auto;line-height:0;isolation:isolate}
-#reference-artwork{display:block;width:100%;height:auto;min-height:1px;object-fit:contain}
+.art-stage{position:relative;width:100%;max-width:941px;margin:0 auto;line-height:0;isolation:isolate}
+#reference-artwork{display:block;width:100%;max-width:941px;height:auto;min-height:1px;object-fit:contain;image-rendering:auto}
 .art-clouds{position:absolute;inset:0 0 28%;overflow:hidden;pointer-events:none;z-index:2}
-.art-cloud{position:absolute;left:-65%;width:58%;height:11%;border-radius:50%;opacity:.18;filter:blur(12px);mix-blend-mode:screen;background:radial-gradient(ellipse at 18% 58%,rgba(255,229,216,.95) 0 17%,transparent 36%),radial-gradient(ellipse at 38% 38%,rgba(255,214,194,.88) 0 23%,transparent 42%),radial-gradient(ellipse at 61% 56%,rgba(255,231,215,.9) 0 20%,transparent 39%),radial-gradient(ellipse at 80% 48%,rgba(255,208,189,.8) 0 16%,transparent 35%);will-change:transform;animation:artCloudDrift 54s linear infinite}
-.cloud-a{top:5%;animation-duration:52s}
-.cloud-b{top:31%;left:-80%;opacity:.14;animation-duration:73s;animation-delay:-27s;transform:scale(.82)}
-.cloud-c{top:57%;left:-70%;opacity:.12;animation-duration:64s;animation-delay:-41s;transform:scale(1.12)}
-@keyframes artCloudDrift{from{translate:0 0}to{translate:290% 0}}
+.art-cloud{position:absolute;left:-75%;width:64%;height:15%;border-radius:50%;opacity:.48;filter:blur(7px);mix-blend-mode:screen;background:radial-gradient(ellipse at 15% 60%,rgba(255,239,229,.98) 0 15%,transparent 34%),radial-gradient(ellipse at 32% 42%,rgba(255,213,194,.96) 0 24%,transparent 43%),radial-gradient(ellipse at 55% 55%,rgba(255,237,224,.98) 0 22%,transparent 41%),radial-gradient(ellipse at 77% 43%,rgba(255,207,187,.94) 0 20%,transparent 39%),radial-gradient(ellipse at 91% 61%,rgba(255,239,228,.9) 0 13%,transparent 31%);will-change:transform;animation:artCloudDrift 38s linear infinite}
+.cloud-a{top:7%;animation-duration:38s}
+.cloud-b{top:35%;left:-88%;opacity:.4;animation-duration:49s;animation-delay:-17s;transform:scale(.9)}
+.cloud-c{top:61%;left:-72%;opacity:.34;animation-duration:44s;animation-delay:-29s;transform:scale(1.08)}
+@keyframes artCloudDrift{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(290%,0,0)}}
 .art-hotspot{position:absolute;z-index:5;display:block;border-radius:999px;outline-offset:4px}
 .art-explore{left:6.1%;top:49.2%;width:19.8%;height:3.25%}
 .art-contact{left:27.1%;top:49.2%;width:16.5%;height:3.25%}
@@ -269,7 +269,7 @@ html,body{width:100%;max-width:100%;overflow-x:hidden}
 .art-navigation.open{display:flex}
 .art-navigation a{padding:11px 12px;color:#172b3b;text-decoration:none;font:600 14px/1.2 system-ui,sans-serif;border-radius:9px}
 .art-navigation a:hover,.art-navigation a:focus-visible{background:#e4f0f7;color:#087eb5}
-@media(max-width:600px){.art-cloud{height:9%;filter:blur(9px);opacity:.14}.art-navigation{width:min(260px,72%);padding:10px}.art-navigation a{font-size:13px;padding:10px}}
+@media(max-width:600px){.art-stage{max-width:100%}.art-cloud{height:12%;filter:blur(6px);opacity:.4}.art-navigation{width:min(260px,72%);padding:10px}.art-navigation a{font-size:13px;padding:10px}}
 @media(prefers-reduced-motion:reduce){.art-cloud{animation:none;display:none}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap" rel="stylesheet"></head>
