@@ -107,9 +107,78 @@ footer{background:#08090a;color:#fff;padding:65px 0 22px;overflow:hidden}.footer
 .hero-title::selection{background:#fff4}
 @media(max-width:760px){.hero{min-height:100svh!important;height:100svh!important}.cloud-front{width:178vw!important;left:-56vw!important;top:51%!important}.cloud-mid{width:148vw!important;left:18vw!important;top:66%!important}.hero-title{font-size:clamp(44px,12.5vw,88px)!important;letter-spacing:-.045em!important}}
 @media(prefers-reduced-motion:reduce){.cloud-layer{animation:none!important}}
+
+/* Final visible cloud + custom TECHNORYN wordmark correction */
+.cloudscape{
+  display:block!important;
+  visibility:visible!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:2!important;
+  overflow:hidden!important;
+  pointer-events:none!important;
+}
+.cloud-filters{display:block!important;visibility:hidden!important}
+.cloud-layer{
+  display:block!important;
+  visibility:visible!important;
+  position:absolute!important;
+  height:auto!important;
+  min-width:0!important;
+  opacity:1!important;
+  mix-blend-mode:normal!important;
+}
+.cloud-front{
+  display:block!important;
+  width:132vw!important;
+  left:-34vw!important;
+  top:49%!important;
+  animation:referenceCloudFront 92s linear infinite!important;
+}
+.cloud-mid{
+  display:block!important;
+  width:112vw!important;
+  left:28vw!important;
+  top:65%!important;
+  opacity:.9!important;
+  animation:referenceCloudMid 118s linear infinite!important;
+}
+.hero-inner{position:relative!important;z-index:5!important}
+.hero-title{
+  display:block!important;
+  font-family:'Berkshire Swash',cursive!important;
+  font-size:clamp(58px,14.2vw,194px)!important;
+  font-weight:400!important;
+  font-style:normal!important;
+  line-height:1.02!important;
+  letter-spacing:-.065em!important;
+  text-transform:uppercase!important;
+  white-space:nowrap!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  -webkit-text-stroke:.6px #fff!important;
+  paint-order:stroke fill!important;
+  transform:scaleX(.94) skewX(-1deg)!important;
+  transform-origin:center!important;
+  filter:url(#technorynLiquid) drop-shadow(0 5px 15px #234a6870)!important;
+  text-shadow:0 2px 1px #ffffff55!important;
+}
+@media(max-width:760px){
+  .cloud-front{width:178vw!important;left:-56vw!important;top:51%!important}
+  .cloud-mid{width:148vw!important;left:18vw!important;top:66%!important}
+  .hero-title{
+    font-size:clamp(43px,12.6vw,90px)!important;
+    letter-spacing:-.06em!important;
+    transform:scaleX(.96) skewX(-1deg)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .cloud-front,.cloud-mid{animation:none!important}
+}
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap" rel="stylesheet"></head>
-<body><svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="technorynLiquid"><feTurbulence type="fractalNoise" baseFrequency=".012 .035" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<body><svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="technorynLiquid"><feTurbulence type="fractalNoise" baseFrequency=".012 .035" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <header class="topbar"><a class="brand" href="#home">TECHNORYN <span>AI</span></a><button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="nav" id="nav"><a href="#about">About</a><a href="#work">Projects</a><a href="#services">Services</a><a href="#vision">Vision</a><a class="nav-cta" href="https://creator.technorynai.us.ci/" target="_blank" rel="noopener">Explore Creator Studio ↗</a></nav></header>
 <main>
 <section class="hero" id="home">
