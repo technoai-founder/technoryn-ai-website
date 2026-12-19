@@ -176,43 +176,175 @@ footer{background:#08090a;color:#fff;padding:65px 0 22px;overflow:hidden}.footer
   .cloud-front,.cloud-mid{animation:none!important}
 }
 
+
+/* TECHNORYN responsive code-built artwork hero */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+body{position:relative}
+*,*::before,*::after{box-sizing:border-box}
+svg{max-width:100%}
+.topbar{top:12px!important;left:50%!important;transform:translateX(-50%)!important;width:min(1320px,calc(100% - 24px))!important;max-width:calc(100% - 24px)!important;height:58px!important;padding:0 20px!important;border-radius:18px!important;background:rgba(248,250,247,.88)!important;z-index:50!important}
+.art-hero{position:relative;isolation:isolate;width:100%;max-width:100%;height:max(820px,100svh);min-height:820px;overflow:hidden;overflow:clip;background:linear-gradient(145deg,#80b8df 0%,#6da5d2 48%,#8bb9d8 100%);color:#fff}
+.art-hero:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 6% 10%,#ffb08f 0 7%,transparent 27%),radial-gradient(ellipse at 84% 78%,#ffc3a2 0 5%,transparent 29%),linear-gradient(180deg,#244d7020 0%,transparent 45%,#193d5820 100%)}
+.art-hero:after{content:"";position:absolute;z-index:0;left:-8%;right:-8%;bottom:-150px;height:250px;background:linear-gradient(180deg,#f7a98c,#f7c3a7);border-radius:50% 50% 0 0/28% 28% 0 0;opacity:.65;pointer-events:none}
+.art-copy{position:absolute;z-index:7;left:clamp(28px,6vw,96px);top:clamp(145px,18vh,205px);width:min(570px,48%);text-align:left}
+.art-kicker{margin:0 0 22px;font:800 10px/1.4 Arial,sans-serif;letter-spacing:.24em;color:#f8fbff;text-shadow:0 2px 12px #24476470}
+.art-wordmark{margin:0;font-family:'Berkshire Swash',Georgia,serif;font-size:clamp(70px,8.4vw,142px);line-height:.94;letter-spacing:-.075em;font-weight:400;white-space:nowrap;color:#fff;text-shadow:0 4px 1px #ffffff28,0 12px 28px #24445d38}
+.art-submark{margin:12px 0 28px;font:800 9px/1.3 Arial,sans-serif;letter-spacing:.38em;color:#eaf5ff}
+.art-copy h2{margin:0 0 15px;font:850 clamp(43px,5.2vw,76px)/.91 Arial,sans-serif;letter-spacing:-.065em;color:#fff;text-shadow:0 3px 20px #214e7040}
+.art-copy h2 span{color:#a9e5f0}
+.art-description{max-width:360px;margin:0;color:#edf7ff;font:500 15px/1.55 Arial,sans-serif;text-shadow:0 2px 10px #24506d55}
+.art-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.art-button{display:inline-flex;align-items:center;justify-content:center;gap:17px;min-height:43px;padding:0 17px;border:1px solid #f6fbffb8;border-radius:30px;font:750 11px/1 Arial,sans-serif;letter-spacing:.01em;transition:transform .2s,background .2s,box-shadow .2s;touch-action:manipulation}
+.art-button:hover{transform:translateY(-3px);box-shadow:0 9px 24px #183c5838}
+.art-button-dark{background:#131a22;color:white;border-color:#131a22}
+.art-button-light{background:#ffffff16;color:white;backdrop-filter:blur(8px)}
+.art-button span{font-size:16px}
+.art-cloud{position:absolute;z-index:1;width:490px;height:190px;pointer-events:none;filter:blur(1px) drop-shadow(0 12px 17px #da947c30);opacity:.94;will-change:transform}
+.art-cloud:before,.art-cloud:after,.art-cloud i,.art-cloud b,.art-cloud em{content:"";position:absolute;display:block;border-radius:50%;background:linear-gradient(180deg,#ffd4b8 0%,#ffad90 62%,#f28e7c 100%);box-shadow:inset -9px -12px 20px #e9847230}
+.art-cloud:before{width:42%;height:76%;left:20%;top:22%}
+.art-cloud:after{width:37%;height:88%;left:39%;top:5%}
+.art-cloud i{width:38%;height:75%;left:57%;top:26%}
+.art-cloud b{width:30%;height:54%;left:3%;top:47%}
+.art-cloud em{width:25%;height:48%;left:75%;top:48%}
+.cloud-top{left:-145px;top:24%;animation:cloudFloatA 48s ease-in-out infinite alternate}
+.cloud-left{left:-240px;top:3%;transform:scale(.72);opacity:.82;animation:cloudFloatB 62s ease-in-out infinite alternate}
+.cloud-low{right:-225px;bottom:7%;transform:scale(1.1);animation:cloudFloatC 56s ease-in-out infinite alternate}
+@keyframes cloudFloatA{0%{translate:-2% 0}100%{translate:20% -12px}}
+@keyframes cloudFloatB{0%{translate:0 0}100%{translate:16% 18px}}
+@keyframes cloudFloatC{0%{translate:0 0}100%{translate:-18% -15px}}
+.art-cables{position:absolute;z-index:3;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.art-cables path{fill:none;stroke:#20242a;stroke-width:5;stroke-linecap:round;opacity:.82;filter:drop-shadow(0 2px 1px #fff3)}
+.art-lamp{position:absolute;z-index:4;right:0;top:17%;width:310px;height:420px;pointer-events:none;transform:rotate(-3deg);transform-origin:bottom right}
+.lamp-stem{position:absolute;right:46px;top:60px;width:13px;height:470px;border-radius:9px;background:linear-gradient(90deg,#1c2730,#59616a 40%,#18232d 80%);transform:rotate(-7deg);transform-origin:top center}
+.lamp-arm{position:absolute;right:48px;top:45px;width:190px;height:15px;border-radius:12px;background:linear-gradient(#5a626b,#131d26);transform:rotate(-8deg);transform-origin:right center}
+.lamp-head{position:absolute;right:160px;top:21px;width:165px;height:37px;border-radius:55% 45% 35% 35%;background:linear-gradient(180deg,#303943 0%,#111923 47%,#e8a88e 52%,#492e2a 100%);box-shadow:0 8px 14px #1115}
+.lamp-joint{position:absolute;right:43px;top:45px;width:26px;height:28px;border-radius:50%;background:#27323b;border:4px solid #69717a}
+.art-world{position:absolute;z-index:5;left:0;right:0;bottom:0;height:55%;pointer-events:none}
+.art-vending{position:absolute;left:50%;bottom:-75px;transform:translateX(-50%);width:min(33vw,430px);height:455px;border:8px solid #ee9f84;border-bottom-width:13px;border-radius:13px 13px 3px 3px;background:linear-gradient(90deg,#d77d71,#ffc0a3 13%,#f4b297 84%,#c96e6a);box-shadow:0 22px 50px #24445b50,inset 0 0 0 2px #ffe0cb;z-index:3}
+.vend-sign{height:31px;display:grid;place-items:center;background:#f9c4a6;color:#24516b;font:900 12px Arial,sans-serif;letter-spacing:.04em}
+.vend-glass{position:absolute;top:36px;left:10px;right:60px;bottom:60px;padding:12px 9px;background:linear-gradient(135deg,#182a3b,#111b28 65%,#293e4d);border:3px solid #fbd0b2;border-radius:5px;box-shadow:inset 0 0 20px #0008}
+.vend-products{height:100%;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(4,1fr);gap:7px 5px;align-items:center}
+.vend-products i{display:block;height:90%;min-height:20px;border-radius:5px 5px 7px 7px;border:1px solid #ffffff6c;background:linear-gradient(90deg,#d85b4e 0 22%,#f7a08a 23% 80%,#b73f3e 81%);box-shadow:0 2px 4px #0008;position:relative}
+.vend-products i:before{content:"";position:absolute;left:0;right:0;top:17%;height:19%;background:#f9e8d3;opacity:.9}
+.vend-products i:nth-child(3n){background:linear-gradient(90deg,#e6ba56,#ffe6a0 45%,#b77a33)}
+.vend-products i:nth-child(4n){background:linear-gradient(90deg,#469eaa,#a6e4d5 48%,#276778)}
+.vend-products i:nth-child(5n){background:linear-gradient(90deg,#6b75a9,#c4c8f2 48%,#515d86)}
+.vend-products i:nth-child(7n){background:linear-gradient(90deg,#8ca65a,#d6e69a 48%,#607b43)}
+.vend-controls{position:absolute;top:42px;right:9px;width:43px;height:calc(100% - 112px);border-radius:4px;background:linear-gradient(180deg,#e7f2e9,#92c3c3);display:flex;flex-direction:column;align-items:center;padding:12px 5px;gap:17px}
+.vend-screen{width:100%;height:46px;background:#18364c;border:2px solid #d5e7df;border-radius:3px}
+.vend-key{width:13px;height:13px;border-radius:50%;background:#e45e4e;box-shadow:0 0 0 3px #fff8}
+.vend-slot{width:100%;height:18px;background:#23313c;border-radius:3px;margin-top:auto}
+.vend-base{position:absolute;bottom:0;left:0;right:0;height:45px;background:linear-gradient(#e68d79,#b85f5b);border-top:2px solid #ffd5bc}
+.vend-sticker{position:absolute;z-index:2;top:45px;padding:5px 7px;background:#f7d84d;color:#27313a;border-radius:7px;font:900 8px/1.05 Arial,sans-serif;text-align:center;transform:rotate(-8deg)}
+.sticker-left{left:13px}.sticker-right{right:5px;top:9px;transform:rotate(9deg)}
+.art-person{position:absolute;z-index:2;bottom:-30px;width:125px;height:330px}
+.person-left{left:clamp(0px,7vw,115px);transform:rotate(3deg)}
+.person-right{right:clamp(0px,8vw,125px);transform:scaleX(-1) rotate(3deg)}
+.person-head{position:absolute;top:30px;left:39px;width:49px;height:63px;border-radius:44% 48% 42% 44%;background:linear-gradient(90deg,#a95e43,#e2a078 58%,#633b34);box-shadow:inset -8px -2px #6a3b35}
+.person-hair{position:absolute;z-index:2;top:17px;left:32px;width:64px;height:38px;border-radius:70% 25% 40% 20%;background:linear-gradient(130deg,#111b25,#3d302b);transform:rotate(-12deg)}
+.person-neck{position:absolute;top:84px;left:54px;width:22px;height:31px;background:#a56851}
+.person-body{position:absolute;top:105px;left:12px;width:105px;height:158px;border-radius:28px 28px 8px 8px;background:linear-gradient(100deg,#243d36,#567050 45%,#1e2928);clip-path:polygon(22% 0,80% 0,100% 100%,0 100%);box-shadow:inset -15px 0 #101c25}
+.person-arm{position:absolute;top:122px;left:0;width:24px;height:126px;border-radius:18px;background:linear-gradient(90deg,#202d2a,#a66b55);transform:rotate(12deg)}
+.person-leg{position:absolute;top:246px;left:43px;width:35px;height:115px;border-radius:8px;background:linear-gradient(90deg,#18222b,#48505a)}
+.person-right .person-body{background:linear-gradient(90deg,#171d24,#343d49 60%,#11171d)}
+.person-right .person-arm{background:linear-gradient(90deg,#202630,#bd8064)}
+.person-right .person-leg{background:linear-gradient(90deg,#202832,#505965)}
+.art-ground{position:absolute;z-index:4;bottom:0;left:0;right:0;height:18px;background:linear-gradient(180deg,#edb093,#ce806f);opacity:.55}
+@media(min-width:761px){
+ .art-copy{top:21%;left:6%;width:45%}
+ .art-world{height:62%}
+ .art-vending{left:67%;width:min(30vw,420px);height:470px;bottom:-90px}
+ .person-left{left:48%}.person-right{right:1%}
+ .art-lamp{right:0;top:13%;transform:scale(1.16) rotate(-3deg);transform-origin:top right}
+ .cloud-top{top:29%;left:-100px}
+ .cloud-low{bottom:3%}
+}
+@media(max-width:760px){
+ .topbar{top:10px!important;width:calc(100% - 20px)!important;height:54px!important;padding:0 15px!important;border-radius:16px!important}
+ .art-hero{height:900px;min-height:900px}
+ .art-copy{top:145px;left:23px;right:23px;width:auto;text-align:left}
+ .art-kicker{font-size:8px;letter-spacing:.15em;margin-bottom:19px}
+ .art-wordmark{font-size:clamp(43px,11.7vw,58px);letter-spacing:-.075em}
+ .art-submark{font-size:7px;letter-spacing:.28em;margin:9px 0 24px}
+ .art-copy h2{font-size:clamp(38px,10vw,48px);margin-bottom:11px}
+ .art-description{font-size:13px;max-width:290px}
+ .art-actions{margin-top:16px;gap:8px}
+ .art-button{min-height:39px;padding:0 13px;font-size:10px;gap:12px}
+ .art-cloud{width:380px;height:150px}
+ .cloud-top{left:-205px;top:4%}.cloud-left{left:-220px;top:35%;transform:scale(.58)}.cloud-low{right:-230px;bottom:16%;transform:scale(.68)}
+ .art-lamp{right:-186px;top:34%;transform:scale(.74) rotate(-3deg);transform-origin:top right}
+ .art-cables{height:72%;top:18%;bottom:auto}
+ .art-cables path{stroke-width:6}
+ .art-world{height:43%;bottom:0}
+ .art-vending{width:min(68vw,310px);height:340px;bottom:-68px;border-width:6px}
+ .vend-sign{height:25px;font-size:10px}
+ .vend-glass{top:30px;left:7px;right:49px;bottom:48px;padding:8px 6px}
+ .vend-products{gap:5px 3px}
+ .vend-products i{min-height:16px}
+ .vend-controls{top:35px;right:7px;width:36px;height:calc(100% - 91px);padding:8px 4px;gap:12px}
+ .vend-screen{height:39px}
+ .vend-base{height:36px}
+ .vend-sticker{top:35px;font-size:7px;padding:4px 5px}
+ .sticker-right{top:5px}
+ .art-person{height:255px;width:90px;bottom:-21px;transform:scale(.82)}
+ .person-left{left:-5px}.person-right{right:-4px;transform:scaleX(-1) scale(.82)}
+ .person-head{left:27px;width:40px;height:52px}
+ .person-hair{left:22px;width:55px;height:32px}
+ .person-neck{top:72px;left:39px}
+ .person-body{top:91px;left:5px;width:85px;height:130px}
+ .person-arm{top:106px;height:100px}
+ .person-leg{top:208px;height:90px}
+ .art-ground{height:10px}
+}
+@media(max-width:380px){
+ .art-copy{left:18px;right:18px}
+ .art-wordmark{font-size:11.3vw}
+ .art-vending{width:70vw}
+ .person-left{left:-12px}.person-right{right:-12px}
+}
+@media(prefers-reduced-motion:reduce){.art-cloud{animation:none!important}}
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap" rel="stylesheet"></head>
 <body><svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="technorynLiquid"><feTurbulence type="fractalNoise" baseFrequency=".012 .035" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <header class="topbar"><a class="brand" href="#home">TECHNORYN <span>AI</span></a><button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="nav" id="nav"><a href="#about">About</a><a href="#work">Projects</a><a href="#services">Services</a><a href="#vision">Vision</a><a class="nav-cta" href="https://creator.technorynai.us.ci/" target="_blank" rel="noopener">Explore Creator Studio ↗</a></nav></header>
 <main>
-<section class="hero" id="home">
-<div class="cloudscape" aria-hidden="true">
-<svg class="cloud-filters" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">
-<defs>
-<linearGradient id="cloudWarm" x1="0" y1="0" x2=".18" y2="1"><stop stop-color="#ffe8d9"/><stop offset=".34" stop-color="#ffc5ad"/><stop offset=".72" stop-color="#ff9e83"/><stop offset="1" stop-color="#ed806d"/></linearGradient>
-<linearGradient id="cloudLight" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#fff0e5"/><stop offset=".48" stop-color="#ffd0bb"/><stop offset="1" stop-color="#f5a18b"/></linearGradient>
-<filter id="painterlyCloud" x="-25%" y="-35%" width="150%" height="180%">
-<feTurbulence type="fractalNoise" baseFrequency=".012 .028" numOctaves="4" seed="17" result="grain"/>
-<feDisplacementMap in="SourceGraphic" in2="grain" scale="34" xChannelSelector="R" yChannelSelector="G" result="organic"/>
-<feGaussianBlur in="organic" stdDeviation="2.2" result="soft"/>
-<feBlend in="organic" in2="soft" mode="screen"/>
-</filter>
-<filter id="cloudMist" x="-30%" y="-40%" width="160%" height="190%">
-<feTurbulence type="fractalNoise" baseFrequency=".018 .045" numOctaves="3" seed="6" result="noise"/>
-<feDisplacementMap in="SourceGraphic" in2="noise" scale="22" result="rough"/>
-<feGaussianBlur in="rough" stdDeviation="7"/>
-</filter>
-</defs></svg>
-<div class="cloud-layer cloud-front"><svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet">
-<g filter="url(#painterlyCloud)">
-<path fill="url(#cloudWarm)" d="M-35 420 C20 350 68 365 100 310 C120 235 190 210 246 260 C265 155 350 105 416 180 C455 75 548 62 608 155 C674 90 760 128 775 220 C850 178 930 238 924 320 C1005 323 1030 388 1040 455 L1040 590 L-35 590Z"/>
-<path fill="#ffb69b" opacity=".9" d="M-20 405 C65 350 103 390 155 335 C207 285 258 302 302 338 C346 235 424 210 475 275 C520 190 607 190 654 263 C717 215 790 265 812 330 C892 290 970 345 1015 402 L1015 520 C925 462 867 495 800 450 C723 500 658 440 583 488 C506 440 436 505 350 455 C260 510 184 440 112 476 C55 454 15 480 -20 500Z"/>
-<path fill="url(#cloudLight)" opacity=".92" d="M-20 390 C42 326 95 350 140 300 C175 252 231 257 265 302 C310 218 378 206 427 255 C480 174 550 176 593 245 C645 195 715 225 738 290 C808 252 868 290 890 345 C944 328 990 370 1020 410 C936 390 893 430 829 405 C752 452 693 397 623 435 C551 395 486 453 411 414 C333 460 257 410 190 442 C112 408 48 448 -20 450Z"/>
-</g>
-<g filter="url(#cloudMist)" opacity=".65"><path fill="#ffe2d1" d="M35 390 C90 285 165 290 215 330 C265 210 350 220 400 290 C470 190 570 210 610 285 C700 215 785 285 820 355 C900 315 970 380 1000 425 C860 390 800 450 700 410 C600 465 510 405 410 455 C300 400 220 475 120 430Z"/></g>
-</svg></div>
-<div class="cloud-layer cloud-mid"><svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet"><g filter="url(#painterlyCloud)">
-<path fill="url(#cloudLight)" d="M-30 430 C40 360 90 370 135 300 C180 220 250 220 300 280 C350 170 440 145 500 230 C565 115 660 130 700 220 C770 170 850 215 860 300 C940 275 1000 350 1030 425 L1030 580 L-30 580Z"/>
-<path fill="#f9a38a" opacity=".72" d="M-30 420 C80 350 130 410 210 350 C300 300 350 330 410 370 C490 275 560 280 610 350 C700 290 770 335 810 385 C890 350 970 395 1030 455 L1030 560 C920 490 850 520 770 480 C690 525 610 475 520 515 C420 470 350 520 260 480 C160 525 70 475 -30 520Z"/>
-</g></svg></div>
-</div><div class="hero-inner"><div class="hero-kicker">INDEPENDENT TECHNOLOGY STUDIO · EST. 2026</div><h1 class="hero-title">TECHNORYN</h1><div class="hero-ai-mark">ARTIFICIAL INTELLIGENCE</div><div class="hero-bottom"><p class="hero-copy">Building intelligence. Engineering tomorrow. We turn ambitious ideas into intelligent tools, creative technology and meaningful digital experiences.</p><div class="hero-actions"><a class="pill dark" href="#work">Explore our world ↘</a><a class="pill" href="#contact">Get in touch ↗</a></div></div></div></section>
-<section class="reference-scene" aria-label="TECHNORYN creative technology showcase"><div class="reference-scene-art"></div><div class="reference-scene-caption">Creative technology · Ideas in motion</div></section>
+<section class="art-hero" id="home" aria-label="TECHNORYN AI — Ideas made real">
+ <div class="art-cloud cloud-top" aria-hidden="true"><i></i><b></b><em></em></div>
+ <div class="art-cloud cloud-left" aria-hidden="true"><i></i><b></b><em></em></div>
+ <div class="art-cloud cloud-low" aria-hidden="true"><i></i><b></b><em></em></div>
+ <svg class="art-cables" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M-40 530 C260 520 530 545 790 500 S1190 390 1490 380"/>
+  <path d="M-40 585 C250 565 530 590 820 548 S1190 445 1490 430"/>
+  <path d="M180 650 C490 610 810 600 1120 545 S1340 500 1490 510"/>
+ </svg>
+ <div class="art-lamp" aria-hidden="true"><span class="lamp-arm"></span><span class="lamp-head"></span><span class="lamp-stem"></span><span class="lamp-joint"></span></div>
+ <div class="art-copy">
+  <p class="art-kicker">BUILDING INTELLIGENCE · ENGINEERING TOMORROW</p>
+  <h1 class="art-wordmark">TECHNORYN</h1>
+  <p class="art-submark">ARTIFICIAL INTELLIGENCE</p>
+  <h2>Ideas made<br><span>real.</span></h2>
+  <p class="art-description">A next-generation AI company crafting tools, experiences and solutions for a smarter tomorrow.</p>
+  <div class="art-actions"><a class="art-button art-button-dark" href="#work">Explore our work <span>↗</span></a><a class="art-button art-button-light" href="#contact">Get in touch <span>→</span></a></div>
+ </div>
+ <div class="art-world" aria-hidden="true">
+  <div class="art-person person-left"><span class="person-hair"></span><span class="person-head"></span><span class="person-neck"></span><span class="person-body"></span><span class="person-arm"></span><span class="person-leg"></span></div>
+  <div class="art-vending">
+   <div class="vend-sign">TECHNORYN AI</div>
+   <div class="vend-sticker sticker-left">ALL YOU<br>NEED</div><div class="vend-sticker sticker-right">LIMITED<br>EDITION</div>
+   <div class="vend-glass"><div class="vend-products">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+   </div></div>
+   <div class="vend-controls"><span class="vend-screen"></span><span class="vend-key"></span><span class="vend-slot"></span></div>
+   <div class="vend-base"></div>
+  </div>
+  <div class="art-person person-right"><span class="person-hair"></span><span class="person-head"></span><span class="person-neck"></span><span class="person-body"></span><span class="person-arm"></span><span class="person-leg"></span></div>
+ </div>
+ <div class="art-ground" aria-hidden="true"></div>
+</section>
 <div class="ticker"><div class="ticker-track"><span>BUILDING INTELLIGENCE</span><b>✳</b><span>ENGINEERING TOMORROW</span><b>✳</b><span>CREATIVE TECHNOLOGY</span><b>✳</b><span>BUILDING INTELLIGENCE</span><b>✳</b><span>ENGINEERING TOMORROW</span><b>✳</b><span>CREATIVE TECHNOLOGY</span><b>✳</b></div></div>
 <section class="section" id="about"><div class="shell"><div class="section-head reveal"><div><div class="eyebrow">01 / A little about us</div><h2 class="section-title">Curiosity<br>into <em>capability.</em></h2></div><p class="section-intro">A founder-led technology venture exploring how intelligent systems can make creativity and digital work more accessible.</p></div><div class="intro-grid"><div class="intro-art reveal"><div class="art-orbit"></div><div class="art-core">TN<br>AI</div><div class="art-tag">THOUGHTFUL TECHNOLOGY / 001</div></div><div class="intro-copy reveal delay"><p><strong>TECHNORYN AI</strong> is an independent technology company focused on building useful AI-powered creative tools and digital experiences.</p><p>We believe powerful technology should feel clear, welcoming and practical. We experiment, build and improve with a long-term view.</p><a class="pill dark" href="about.html">Discover our story ↗</a></div></div></div></section>
 <section class="section work" id="work"><div class="shell"><div class="section-head reveal"><div><div class="eyebrow">02 / What we’re building</div><h2 class="section-title">Ideas made<br><em>real.</em></h2></div><p class="section-intro">A growing collection of products and experiments designed to turn creative ambition into something you can use.</p></div><div class="work-grid"><a class="work-card reveal" href="https://creator.technorynai.us.ci/" target="_blank" rel="noopener"><span class="work-number">PROJECT / 001</span><div class="work-visual"><div class="visual-window"><span class="mini">TECHNORYN AI / CREATOR</span><strong>MAKE<br>MORE.</strong><small>Creative tools, one studio.</small></div></div><h3>Creator Studio</h3><span class="work-link">↗</span></a><a class="work-card reveal delay" href="https://creator.technorynai.us.ci/writer.html" target="_blank" rel="noopener"><span class="work-number">PROJECT / 002</span><div class="work-visual"><div class="visual-symbol">Aa</div></div><h3>AI Writer</h3><span class="work-link">↗</span></a><a class="work-card reveal" href="https://creator.technorynai.us.ci/" target="_blank" rel="noopener"><span class="work-number">PROJECT / 003</span><div class="work-visual"><div class="visual-symbol">✳</div></div><h3>AI Creative Tools</h3><span class="work-link">↗</span></a><a class="work-card reveal delay" href="projects.html"><span class="work-number">PROJECT / 004</span><div class="work-visual"><div class="visual-symbol" style="font-size:clamp(55px,9vw,110px)">NEXT<br>UP</div></div><h3>Experiments &amp; what’s next</h3><span class="work-link">↗</span></a></div></div></section>
@@ -224,5 +356,4 @@ footer{background:#08090a;color:#fff;padding:65px 0 22px;overflow:hidden}.footer
 <script>
 const menu=document.getElementById('menu'),nav=document.getElementById('nav');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));document.getElementById('year').textContent=new Date().getFullYear();if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
 </script>
-<script src="/reference.js?v=20261219-mobile-fix-3" defer></script>
 </body></html>
