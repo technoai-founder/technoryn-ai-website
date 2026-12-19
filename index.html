@@ -93,20 +93,19 @@ footer{background:#08090a;color:#fff;padding:65px 0 22px;overflow:hidden}.footer
 @media(max-width:760px){.cloud-front{width:132vw!important;left:-100%!important;top:54%!important}.cloud-mid{width:118vw!important;left:100%!important;top:69%!important}.hero-title{font-size:clamp(50px,14.4vw,102px)!important;letter-spacing:-.055em!important}}
 @media(prefers-reduced-motion:reduce){.cloud-layer{animation:none!important}}
 
-/* Final wordmark and cloud visibility tuning */
-@import url('https://fonts.googleapis.com/css2?family=Ribeye+Marrow&display=swap');
-.hero{background:linear-gradient(180deg,#6fa7d5 0%,#83b5dc 62%,#a9c9df 100%)!important}
+/* Corrected reference wordmark and always-visible moving cloud scene */
+.hero{background:linear-gradient(180deg,#70a8d5 0%,#83b5dc 62%,#a9c9df 100%)!important}
 .cloudscape{position:absolute!important;inset:0!important;z-index:2!important;overflow:hidden!important;pointer-events:none!important}
-.cloud-layer{position:absolute!important;display:block!important;height:auto!important;min-width:0!important;max-width:none!important;opacity:1!important;will-change:transform!important;filter:drop-shadow(0 10px 24px #6f829040)!important}
-.cloud-layer svg{display:block!important;width:100%!important;height:auto!important;overflow:visible}
-.cloud-front{width:min(118vw,1320px)!important;left:-112%!important;top:51%!important;animation:referenceCloudFront 78s linear infinite!important}
-.cloud-mid{width:min(100vw,1100px)!important;left:104%!important;top:65%!important;opacity:.9!important;animation:referenceCloudMid 105s linear infinite!important}
-@keyframes referenceCloudFront{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(260vw,-3vh,0) scale(1.12)}}
-@keyframes referenceCloudMid{0%{transform:translate3d(0,0,0) scale(1.02)}100%{transform:translate3d(-265vw,2vh,0) scale(1.12)}}
+.cloud-layer{position:absolute!important;display:block!important;height:auto!important;min-width:0!important;max-width:none!important;opacity:1!important;will-change:transform!important;mix-blend-mode:normal!important;filter:drop-shadow(0 12px 24px #6f829033)!important}
+.cloud-layer svg{display:block!important;width:100%!important;height:auto!important;overflow:visible!important}
+.cloud-front{width:132vw!important;left:-34vw!important;top:49%!important;animation:referenceCloudFront 92s linear infinite!important}
+.cloud-mid{width:112vw!important;left:28vw!important;top:65%!important;opacity:.88!important;animation:referenceCloudMid 118s linear infinite!important}
+@keyframes referenceCloudFront{0%{transform:translate3d(-12vw,0,0) scale(1)}100%{transform:translate3d(150vw,-2vh,0) scale(1.08)}}
+@keyframes referenceCloudMid{0%{transform:translate3d(18vw,0,0) scale(1.04)}100%{transform:translate3d(-145vw,2vh,0) scale(1.1)}}
 .hero-inner{position:relative!important;z-index:5!important}
-.hero-title{font-family:'Ribeye Marrow','Berkshire Swash',serif!important;font-size:clamp(66px,14vw,190px)!important;font-weight:400!important;line-height:.98!important;letter-spacing:-.035em!important;text-transform:uppercase!important;color:#fff!important;white-space:nowrap!important;transform:scaleX(.96)!important;text-shadow:0 4px 14px #345f7b36!important;filter:url(#technorynLiquid)!important}
+.hero-title{font-family:'Berkshire Swash',Georgia,serif!important;font-size:clamp(58px,13.8vw,184px)!important;font-weight:400!important;line-height:1!important;letter-spacing:-.035em!important;text-transform:uppercase!important;color:#fff!important;white-space:nowrap!important;transform:scaleX(.96)!important;text-shadow:0 4px 14px #345f7b36!important;filter:url(#technorynLiquid)!important}
 .hero-title::selection{background:#fff4}
-@media(max-width:760px){.hero{min-height:100svh!important;height:100svh!important}.cloud-front{width:150vw!important;left:-126%!important;top:53%!important}.cloud-mid{width:132vw!important;left:105%!important;top:67%!important}.hero-title{font-size:clamp(43px,12.8vw,88px)!important;letter-spacing:-.045em!important}}
+@media(max-width:760px){.hero{min-height:100svh!important;height:100svh!important}.cloud-front{width:178vw!important;left:-56vw!important;top:51%!important}.cloud-mid{width:148vw!important;left:18vw!important;top:66%!important}.hero-title{font-size:clamp(44px,12.5vw,88px)!important;letter-spacing:-.045em!important}}
 @media(prefers-reduced-motion:reduce){.cloud-layer{animation:none!important}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap" rel="stylesheet"></head>
