@@ -35,6 +35,21 @@
 #reference-menu-panel a:hover{background:#dbeaf5}
 @media(min-width:761px){.reference-frame{height:100svh;max-height:100svh}}
 @media(max-width:760px){.reference-cover{height:auto;min-height:0;display:block;overflow:hidden}.reference-cover:before{inset:-20px;background-position:center top}.reference-cover:after{background:linear-gradient(180deg,#17344a10,transparent 60%,#17344a18)}.reference-frame{width:100%;height:auto;max-height:none;aspect-ratio:450/799;box-shadow:none}.reference-art{width:100%;height:100%;object-fit:fill}#reference-menu-panel{top:5%;right:2%;min-width:145px}}
+
+@media(max-width:900px),(hover:none) and (pointer:coarse){
+ .reference-cover{display:block;width:100%;height:auto;min-height:0;overflow:hidden;background:#78a9d0}
+ .reference-cover:before{inset:-18px;background-size:cover;background-position:center top;filter:blur(18px);opacity:.28}
+ .reference-cover:after{display:none}
+ .reference-frame{display:block;width:100%;height:auto;max-height:none;max-width:none;aspect-ratio:450/799;box-shadow:none;margin:0 auto}
+ .reference-art{display:block;width:100%;height:auto;aspect-ratio:450/799;object-fit:contain}
+ #reference-cloud-motion{width:100%;height:100%}
+ #reference-menu-panel{top:5%;right:2%;min-width:145px}
+}
+@media(max-width:430px){
+ .reference-cover{width:100vw;max-width:100%;margin:0}
+ .reference-frame{width:100%;aspect-ratio:450/799}
+ .reference-hotspot{touch-action:manipulation}
+}
 @media(prefers-reduced-motion:reduce){#reference-cloud-motion{display:none}}
 `;
   document.head.appendChild(style);
