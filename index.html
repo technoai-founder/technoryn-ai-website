@@ -196,7 +196,24 @@ html,body{max-width:100%;overflow-x:hidden}
 .below-footer-links a:hover{color:#83c1e6}
 @media(max-width:700px){.below-footer{padding:34px 0 26px}.below-footer-inner{gap:20px}.below-footer-links{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;padding:20px 0}.below-footer-links a{font-size:16px}.below-footer-copyright{font-size:13px}}
 @media(max-width:380px){.below-footer-links{grid-template-columns:1fr}}
-</style></head>
+</style><style id="motionsites-inspired-footer">
+.below-footer{background:#101010!important;color:#f4f4f4;padding:64px 0 30px!important;font-family:"Outfit",system-ui,sans-serif}
+.below-footer .footer-brand-block{max-width:620px;margin-bottom:54px}
+.below-footer .footer-brand{display:inline-block;color:#f7f7f7;text-decoration:none;font-size:clamp(27px,4vw,36px);font-weight:600;letter-spacing:-.045em}
+.below-footer .footer-brand span{color:#83c1e6}
+.below-footer .footer-description{max-width:560px;margin:18px 0 20px;color:#a5a5a5;font-size:17px;line-height:1.75}
+.below-footer .footer-official{color:#999;font-size:14px;line-height:1.75;margin:0}
+.below-footer .footer-official strong{color:#eee;font-weight:600}
+.below-footer .footer-columns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 38px;padding:0 0 56px}
+.below-footer .footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:17px;min-width:0}
+.below-footer .footer-column h3{font-size:17px;color:#f5f5f5;font-weight:600;margin:0 0 8px}
+.below-footer .footer-column a{color:#a7a7a7;text-decoration:none;font-size:16px;line-height:1.5;overflow-wrap:anywhere;transition:color .2s ease}
+.below-footer .footer-column a:hover{color:#fff}
+.below-footer .footer-bottom{border-top:1px solid #333;padding-top:27px;display:flex;justify-content:space-between;gap:18px;color:#929292;font-size:14px;line-height:1.7}
+@media(max-width:760px){.below-footer{padding:48px 0 28px!important}.below-footer .footer-brand-block{margin-bottom:42px}.below-footer .footer-description{font-size:16px}.below-footer .footer-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:42px 24px;padding-bottom:42px}.below-footer .footer-column{gap:16px}.below-footer .footer-column h3{font-size:16px}.below-footer .footer-column a{font-size:15px}.below-footer .footer-bottom{flex-direction:column;gap:8px}}
+@media(max-width:360px){.below-footer .footer-columns{grid-template-columns:1fr 1fr;gap:34px 16px}.below-footer .footer-column a{font-size:14px}}
+</style>
+</head>
 <body>
   <header class="nav" id="nav">
     <div class="pill">
@@ -365,13 +382,36 @@ body{height:auto;min-height:100vh;min-height:100svh;justify-content:flex-start}
  <div class="below-founder-panel"><h3>Sreetej M.</h3><p class="role">Founder &amp; Chief Executive Officer, TECHNORYN AI</p><p>Driven by curiosity and a belief in the possibilities of technology, Sreetej founded TECHNORYN AI with a clear ambition: to turn thoughtful ideas into useful digital experiences. He leads the company’s vision and its work to explore, build and improve practical AI-powered creative tools.</p><p>His approach is rooted in experimentation, continuous learning and purposeful innovation — building step by step, with the future in mind.</p></div>
 </div></div></section>
 <section class="below-section below-contact" id="contact"><div class="below-wrap below-contact-box"><div><div class="below-kicker">05 / Start a conversation</div><h2 class="below-title">Have an <em>idea?</em></h2><p>We'd love to hear what you're imagining, building or exploring. Let's start with a conversation.</p></div><a class="below-cta" href="mailto:technorynai@gmail.com?subject=TECHNORYN%20AI%20Enquiry">Contact TECHNORYN AI ↗</a></div></section>
-<footer class="below-footer">
- <div class="below-wrap below-footer-inner">
-  <div class="below-footer-brand"><strong>TECHNORYN <span>AI</span></strong><small>Building Intelligence. Engineering Tomorrow.</small></div>
-  <nav class="below-footer-links" aria-label="Footer navigation">
-   <a href="about.html">About</a><a href="projects.html">Projects</a><a href="services.html">Services</a><a href="team.html">Leadership</a><a href="#contact">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a>
-  </nav>
-  <small class="below-footer-copyright">© <span id="footer-year">2026</span> TECHNORYN AI. All rights reserved.</small>
+<footer class="below-footer" id="site-footer">
+ <div class="below-wrap">
+  <div class="footer-brand-block">
+   <a class="footer-brand" href="#home">TECHNORYN <span>AI</span></a>
+   <p class="footer-description">Building useful AI-powered creative tools and digital experiences for a smarter tomorrow.</p>
+   <p class="footer-official"><strong>TECHNORYN AI</strong><br>Building Intelligence. Engineering Tomorrow.</p>
+  </div>
+  <div class="footer-columns">
+   <div class="footer-column"><h3>Products</h3>
+    <a href="https://creator.technorynai.us.ci/">Creator Studio</a>
+    <a href="https://creator.technorynai.us.ci/">AI Image Creator</a>
+    <a href="https://creator.technorynai.us.ci/">AI Video Creator</a>
+    <a href="https://creator.technorynai.us.ci/writer.html">AI Writer</a>
+    <a href="https://creator.technorynai.us.ci/">Thumbnail Maker</a>
+   </div>
+   <div class="footer-column"><h3>Get started</h3>
+    <a href="#home">Home</a><a href="#about">About TECHNORYN AI</a>
+    <a href="#projects">Our projects</a><a href="#services">Services</a>
+   </div>
+   <div class="footer-column"><h3>Company</h3>
+    <a href="about.html">About</a><a href="projects.html">Projects</a>
+    <a href="services.html">Services</a><a href="team.html">Leadership</a>
+    <a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of service</a>
+   </div>
+   <div class="footer-column"><h3>Get in touch</h3>
+    <a href="mailto:technorynai@gmail.com">technorynai@gmail.com</a>
+    <a href="#contact">Contact</a>
+   </div>
+  </div>
+  <div class="footer-bottom"><span>© <span id="footer-year">2026</span> TECHNORYN AI. All rights reserved.</span><span>Building Intelligence. Engineering Tomorrow.</span></div>
  </div>
 </footer>
 </main>
