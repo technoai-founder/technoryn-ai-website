@@ -184,6 +184,18 @@ html,body{max-width:100%;overflow-x:hidden}
 .below-founder .below-founder-panel p{font-size:23px;line-height:1.8;margin-top:22px}
 .below-founder .below-founder-panel .role{font-size:19px;line-height:1.6}
 }
+</style><style id="expanded-footer-navigation">
+.below-footer{background:#102338;color:#fff;padding:42px 0 30px}
+.below-footer-inner{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:24px}
+.below-footer-brand{display:flex;flex-direction:column;gap:8px}
+.below-footer-brand strong{font-size:clamp(23px,3vw,28px);font-weight:650;letter-spacing:-.025em}
+.below-footer-brand strong span{color:#83c1e6}
+.below-footer-brand small,.below-footer-copyright{color:rgba(255,255,255,.65);font-size:14px;line-height:1.6}
+.below-footer-links{display:flex;flex-wrap:wrap;gap:14px 28px;width:100%;padding:22px 0;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}
+.below-footer-links a{color:#e8f3fa;text-decoration:none;font-size:16px;line-height:1.6;transition:color .2s ease}
+.below-footer-links a:hover{color:#83c1e6}
+@media(max-width:700px){.below-footer{padding:34px 0 26px}.below-footer-inner{gap:20px}.below-footer-links{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;padding:20px 0}.below-footer-links a{font-size:16px}.below-footer-copyright{font-size:13px}}
+@media(max-width:380px){.below-footer-links{grid-template-columns:1fr}}
 </style></head>
 <body>
   <header class="nav" id="nav">
@@ -353,7 +365,15 @@ body{height:auto;min-height:100vh;min-height:100svh;justify-content:flex-start}
  <div class="below-founder-panel"><h3>Sreetej M.</h3><p class="role">Founder &amp; Chief Executive Officer, TECHNORYN AI</p><p>Driven by curiosity and a belief in the possibilities of technology, Sreetej founded TECHNORYN AI with a clear ambition: to turn thoughtful ideas into useful digital experiences. He leads the company’s vision and its work to explore, build and improve practical AI-powered creative tools.</p><p>His approach is rooted in experimentation, continuous learning and purposeful innovation — building step by step, with the future in mind.</p></div>
 </div></div></section>
 <section class="below-section below-contact" id="contact"><div class="below-wrap below-contact-box"><div><div class="below-kicker">05 / Start a conversation</div><h2 class="below-title">Have an <em>idea?</em></h2><p>We'd love to hear what you're imagining, building or exploring. Let's start with a conversation.</p></div><a class="below-cta" href="mailto:technorynai@gmail.com?subject=TECHNORYN%20AI%20Enquiry">Contact TECHNORYN AI ↗</a></div></section>
-<footer class="below-footer"><div class="below-wrap below-footer-inner"><strong>TECHNORYN <span>AI</span></strong><small>Building Intelligence. Engineering Tomorrow. · © TECHNORYN AI</small></div></footer>
+<footer class="below-footer">
+ <div class="below-wrap below-footer-inner">
+  <div class="below-footer-brand"><strong>TECHNORYN <span>AI</span></strong><small>Building Intelligence. Engineering Tomorrow.</small></div>
+  <nav class="below-footer-links" aria-label="Footer navigation">
+   <a href="about.html">About</a><a href="projects.html">Projects</a><a href="services.html">Services</a><a href="team.html">Leadership</a><a href="#contact">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a>
+  </nav>
+  <small class="below-footer-copyright">© <span id="footer-year">2026</span> TECHNORYN AI. All rights reserved.</small>
+ </div>
+</footer>
 </main>
 <script>
 document.querySelectorAll('.menu a').forEach(function(link){link.addEventListener('click',function(){document.getElementById('nav').classList.remove('open');document.getElementById('burger').setAttribute('aria-expanded','false');});});
