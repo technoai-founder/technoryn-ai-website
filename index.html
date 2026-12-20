@@ -163,7 +163,28 @@
     .nav{ transform:translateX(-50%) !important; }
   }
 </style>
-</head>
+<style id="founder-mobile-layout-fix">
+html,body{max-width:100%;overflow-x:hidden}
+.below-founder,.below-founder *{box-sizing:border-box}
+.below-founder .below-wrap{width:min(1120px,calc(100% - 40px));max-width:100%;margin-left:auto;margin-right:auto}
+.below-founder .below-founder-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,48px);align-items:center;width:100%;min-width:0}
+.below-founder .below-founder-grid>div{min-width:0;max-width:100%}
+.below-founder .below-founder-photo{display:block;width:100%;height:auto;max-width:430px;aspect-ratio:auto;object-fit:contain;object-position:center;border-radius:22px}
+.below-founder .below-founder-panel{width:100%;min-width:0;max-width:100%;padding:clamp(24px,4vw,42px);overflow-wrap:anywhere}
+.below-founder .below-founder-panel h3{font-size:clamp(34px,4vw,46px);line-height:1.15}
+.below-founder .below-founder-panel p{font-size:clamp(22px,2vw,25px);line-height:1.8;color:rgba(255,255,255,.94);font-weight:450;margin-top:22px;overflow-wrap:anywhere}
+.below-founder .below-founder-panel .role{font-size:clamp(19px,1.8vw,21px);line-height:1.55}
+@media(max-width:700px){
+.below-founder .below-wrap{width:calc(100% - 32px)}
+.below-founder .below-founder-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+.below-founder .below-founder-grid>div{width:100%;min-width:0}
+.below-founder .below-founder-photo{width:100%;max-width:100%;height:auto;aspect-ratio:auto;object-fit:contain;border-radius:20px}
+.below-founder .below-founder-panel{padding:26px 22px}
+.below-founder .below-founder-panel h3{font-size:clamp(36px,9vw,44px)}
+.below-founder .below-founder-panel p{font-size:23px;line-height:1.8;margin-top:22px}
+.below-founder .below-founder-panel .role{font-size:19px;line-height:1.6}
+}
+</style></head>
 <body>
   <header class="nav" id="nav">
     <div class="pill">
