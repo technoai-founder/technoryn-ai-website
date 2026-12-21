@@ -216,6 +216,34 @@
     </div>
   </main>
 <style>
+.studio-overview{position:relative;z-index:2;background:#f5f9fd;color:#14263a;padding:clamp(40px,7vw,88px) 0;font-family:"Outfit",system-ui,sans-serif}
+.studio-overview *{box-sizing:border-box}
+.studio-inner{width:min(1100px,calc(100% - 36px));margin:auto}
+.studio-kicker{font-family:"Barlow Condensed",sans-serif;letter-spacing:.2em;font-size:13px;color:#347eac;text-transform:uppercase}
+.studio-overview h2{font-size:clamp(32px,6vw,60px);font-weight:500;line-height:1.05;letter-spacing:-.04em;margin:12px 0}
+.studio-intro{max-width:720px;color:#52677a;line-height:1.65;margin:12px 0 24px}
+.studio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.studio-tile{background:#fff;border:1px solid #dce8f1;border-radius:20px;padding:22px;box-shadow:0 10px 28px rgba(35,75,105,.06)}
+.studio-tile h3{font-size:21px;font-weight:500;margin:8px 0}
+.studio-tile p,.studio-tile li{font-size:15px;line-height:1.6;color:#52677a}
+.studio-tile ul{padding-left:20px;margin:8px 0 0}
+.studio-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.studio-links a{display:inline-block;background:#142b42;color:#fff;padding:12px 18px;border-radius:999px;text-decoration:none;font-size:14px}
+@media(max-width:700px){.studio-grid{grid-template-columns:1fr}.studio-tile{padding:18px}}
+</style>
+<section class="studio-overview" id="studio-overview" aria-labelledby="studio-title">
+<div class="studio-inner">
+<div class="studio-kicker">Discover TECHNORYN AI</div>
+<h2 id="studio-title">Our services, tools &amp; experience</h2>
+<p class="studio-intro">Explore our founder-led work in AI-powered creative tools, digital experiences and visual content. We build, experiment and improve with a focus on practical creativity.</p>
+<div class="studio-grid">
+<article class="studio-tile"><div class="studio-kicker">01 / Services</div><h3>What we do</h3><ul><li>AI image and video creation</li><li>AI writing and content support</li><li>Thumbnail and cinematic branding</li><li>Websites and digital experiences</li></ul></article>
+<article class="studio-tile"><div class="studio-kicker">02 / Tools</div><h3>Creator Studio</h3><p>A creative workspace bringing AI tools together.</p><ul><li>AI Image Creator</li><li>AI Video Creator</li><li>AI Writer</li><li>Thumbnail Maker</li></ul></article>
+<article class="studio-tile"><div class="studio-kicker">03 / Experience</div><h3>Our approach</h3><p>Our work spans creative tool development, AI-assisted content, website building and product experimentation. We are an independent, founder-led venture focused on continuous learning.</p></article>
+</div>
+<div class="studio-links"><a href="https://creator.technorynai.us.ci/">Explore Creator Studio ↗</a><a href="#services">View services</a><a href="#contact">Get in touch</a></div>
+</div></section>
+<style>
 /* Long-form sections beneath the supplied reference hero */
 html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:auto}
 body{height:auto;min-height:100vh;min-height:100svh;justify-content:flex-start}
