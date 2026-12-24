@@ -1,295 +1,215 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore AI and software development services from TECHNORYN AI.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#040806">
   <title>Our Services | TECHNORYN AI</title>
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      background: #f7f5f0;
-      color: #292724;
-      font-family: Arial, sans-serif;
-      line-height: 1.7;
-    }
-
-    header {
-      padding: 25px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #e5e0d7;
-    }
-
-    .logo {
-      font-size: 21px;
-      font-weight: bold;
-      letter-spacing: 2px;
-    }
-
-    nav a {
-      color: #292724;
-      text-decoration: none;
-      margin-left: 22px;
-      font-size: 14px;
-    }
-
-    .hero {
-      padding: 105px 8% 75px;
-      text-align: center;
-    }
-
-    .eyebrow {
-      color: #9b8267;
-      letter-spacing: 4px;
-      font-size: 12px;
-      margin-bottom: 22px;
-    }
-
-    h1, h2 {
-      font-family: Georgia, serif;
-      font-weight: normal;
-    }
-
-    h1 {
-      font-size: clamp(42px, 7vw, 72px);
-      line-height: 1.15;
-      margin-bottom: 25px;
-    }
-
-    .hero p {
-      max-width: 650px;
-      margin: auto;
-      color: #716b63;
-      font-size: 17px;
-    }
-
-    .services {
-      max-width: 1150px;
-      margin: auto;
-      padding: 30px 8% 100px;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 45px;
-    }
-
-    .section-heading h2 {
-      font-size: 38px;
-      margin-bottom: 12px;
-    }
-
-    .section-heading p {
-      color: #716b63;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
-    }
-
-    .card {
-      background: #eeebe4;
-      padding: 38px;
-      border: 1px solid #e2ddd3;
-      transition: transform 0.25s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-    }
-
-    .number {
-      color: #9b8267;
-      font-size: 13px;
-      letter-spacing: 2px;
-      margin-bottom: 15px;
-    }
-
-    .card h2 {
-      font-size: 27px;
-      margin-bottom: 15px;
-    }
-
-    .card p {
-      color: #716b63;
-    }
-
-    .cta {
-      margin-top: 85px;
-      background: #292724;
-      color: #f7f5f0;
-      text-align: center;
-      padding: 70px 25px;
-    }
-
-    .cta h2 {
-      font-size: 38px;
-      margin-bottom: 15px;
-    }
-
-    .cta p {
-      color: #d0c9bd;
-      margin-bottom: 25px;
-    }
-
-    .cta a {
-      display: inline-block;
-      background: #f7f5f0;
-      color: #292724;
-      text-decoration: none;
-      padding: 13px 25px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 28px;
-      color: #827a70;
-      font-size: 13px;
-    }
-
-    @media (max-width: 650px) {
-      header {
-        flex-direction: column;
-        gap: 15px;
-      }
-
-      nav a {
-        margin: 0 8px;
-      }
-
-      .hero {
-        padding: 75px 7% 55px;
-      }
-
-      .grid {
-        grid-template-columns: 1fr;
-      }
-
-      .card {
-        padding: 28px;
-      }
-    }
-  </style>
+  <meta name="description" content="Explore AI image, video, writing, music, thumbnail and assistant tools from TECHNORYN AI, plus intelligent software and automation services.">
+  <link rel="canonical" href="https://technorynai.us.ci/services.html">
+  <link rel="icon" href="technoryn-compass-favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/redesign/site.css">
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <header>
-    <div class="logo">TECHNORYN AI</div>
-
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="services.html">Services</a>
-      <a href="index.html#products">Products</a>
-      <a href="index.html#contact">Contact</a>
+  <header class="site-header" id="site-header">
+    <div class="nav-bar">
+      <a class="brand" href="index.html" aria-label="TECHNORYN AI — home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 52 36" fill="currentColor"><path d="M0 0h52l-5 8H31L20 36h-10L21 8H6zM8 12h9l-3 7z"/></svg></span>
+        <span class="brand-name">TECHNORYN <em>AI</em></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html" aria-current="page">Services</a>
+        <a href="projects.html">Projects</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm nav-cta" href="https://creator.technorynai.us.ci/" target="_blank" rel="noopener">Creator Studio <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+      <a href="index.html">Home <span aria-hidden="true">→</span></a>
+      <a href="about.html">About <span aria-hidden="true">→</span></a>
+      <a href="services.html">Services <span aria-hidden="true">→</span></a>
+      <a href="projects.html">Projects <span aria-hidden="true">→</span></a>
+      <a href="index.html#contact">Contact <span aria-hidden="true">→</span></a>
+      <a class="mobile-cta" href="https://creator.technorynai.us.ci/" target="_blank" rel="noopener">Creator Studio <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
-  <section class="hero">
-    <div class="eyebrow">WHAT WE DO</div>
-
-    <h1>Technology With<br>Purpose.</h1>
-
-    <p>
-      Exploring intelligent solutions through artificial
-      intelligence, software engineering and digital innovation.
-    </p>
-  </section>
-
-  <main class="services">
-
-    <div class="section-heading">
-      <h2>Our Services</h2>
-      <p>Technology possibilities we aim to develop and deliver.</p>
-    </div>
-
-    <section class="grid">
-
-      <article class="card">
-        <div class="number">01 / AI SOLUTIONS</div>
-        <h2>AI Assistants & Chatbots</h2>
-        <p>
-          Intelligent conversational assistants designed to
-          help answer questions, support users and streamline
-          everyday digital interactions.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="number">02 / WEB DEVELOPMENT</div>
-        <h2>AI-Powered Websites</h2>
-        <p>
-          Modern, responsive website experiences with
-          opportunities to integrate intelligent features
-          and automation.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="number">03 / AUTOMATION</div>
-        <h2>Business Automation</h2>
-        <p>
-          Exploring software workflows that can reduce
-          repetitive tasks, improve efficiency and simplify
-          business operations.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="number">04 / SOFTWARE</div>
-        <h2>Custom Software Development</h2>
-        <p>
-          Purpose-built digital applications and software
-          concepts designed around practical user and
-          business requirements.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="number">05 / AI INTEGRATION</div>
-        <h2>AI Integration Solutions</h2>
-        <p>
-          Exploring ways to connect AI capabilities with
-          digital products, applications and existing
-          technology workflows.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="number">06 / INNOVATION</div>
-        <h2>Technology Research</h2>
-        <p>
-          Learning, experimenting and exploring emerging
-          technologies to identify useful ideas and
-          opportunities for future development.
-        </p>
-      </article>
-
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="kicker">What we do</p>
+        <h1>Technology With <em>Purpose.</em></h1>
+        <p class="lead">Exploring intelligent solutions through artificial intelligence, software engineering and digital innovation.</p>
+      </div>
     </section>
 
-    <section class="cta">
-      <h2>Have an Idea?</h2>
-      <p>Let's explore what technology can make possible.</p>
-      <a href="index.html#contact">Contact TECHNORYN AI</a>
-    </section>
+    <section class="page-body">
+      <div class="wrap">
+        <div class="section-head" style="margin-bottom:26px">
+          <h2 class="section-title">Our <em>services.</em></h2>
+          <p class="lead">Technology possibilities we develop and deliver through TECHNORYN AI Creator Studio and custom work.</p>
+        </div>
 
+        <div class="services-grid">
+          <article class="service" data-reveal>
+            <div class="service-top">
+              <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5"/></svg></span>
+              <span class="service-num">01</span>
+            </div>
+            <h3>AI Image Creator</h3>
+            <p>Turn prompts into original imagery and visual concepts for brands, stories and everyday creativity.</p>
+            <a class="service-link" href="https://creator.technorynai.us.ci/" target="_blank" rel="noopener">Open in Creator Studio <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="service" data-reveal>
+            <div class="service-top">
+              <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></svg></span>
+              <span class="service-num">02</span>
+            </div>
+            <h3>AI Video Creator</h3>
+            <p>Shape moving visuals and cinematic short-form concepts without a heavy production setup.</p>
+            <a class="service-link" href="https://creator.technorynai.us.ci/" target="_blank" rel="noopener">Open in Creator Studio <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="service" data-reveal>
+            <div class="service-top">
+              <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m13.5 7.5 3 3"/><path d="M19 20h3"/></svg></span>
+              <span class="service-num">03</span>
+            </div>
+            <h3>AI Writer</h3>
+            <p>Support for ideas, drafts, descriptions and everyday content, written in a voice that fits you.</p>
+            <a class="service-link" href="https://creator.technorynai.us.ci/writer.html" target="_blank" rel="noopener">Open AI Writer <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="service" data-reveal>
+            <div class="service-top">
+              <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></span>
+              <span class="service-num">04</span>
+            </div>
+            <h3>AI Music Studio</h3>
+            <p>Explore original music and sound ideas for videos, projects and creative experiments.</p>
+            <a class="service-link" href="https://creator.technorynai.us.ci/" target="_blank" rel="noopener">Open in Creator Studio <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="service" data-reveal>
+            <div class="service-top">
+              <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 14h18M9 4v10M15 4v10"/></svg></span>
+              <span class="service-num">05</span>
+            </div>
+            <h3>Thumbnail Maker</h3>
+            <p>Create bold thumbnail assets and visual directions for digital publishing and video.</p>
+            <a class="service-link" href="https://creator.technorynai.us.ci/" target="_blank" rel="noopener">Open in Creator Studio <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="service" data-reveal>
+            <div class="service-top">
+              <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 14 8l4.5 2-4.5 2-2 4.5L10 12l-4.5-2L10 8l2-4.5Z"/><path d="M18 15.5 19 18l2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5Z"/></svg></span>
+              <span class="service-num">06</span>
+            </div>
+            <h3>AI Assistant</h3>
+            <p>An intelligent assistant for questions, ideas, drafts and everyday digital tasks.</p>
+            <a class="service-link" href="https://creator.technorynai.us.ci/" target="_blank" rel="noopener">Open in Creator Studio <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+
+        <div class="section-head" style="margin:clamp(50px,7vw,86px) 0 24px">
+          <h2 class="section-title">More ways we <em>explore.</em></h2>
+          <p class="lead">Technology directions we aim to develop and deliver.</p>
+        </div>
+
+        <div class="inner-grid three">
+          <article class="info-card" data-reveal>
+            <div class="num">01 / WEB DEVELOPMENT</div>
+            <h2>AI-Powered Websites</h2>
+            <p>Modern, responsive website experiences with opportunities to integrate intelligent features and automation.</p>
+          </article>
+          <article class="info-card" data-reveal>
+            <div class="num">02 / AUTOMATION</div>
+            <h2>Business Automation</h2>
+            <p>Exploring software workflows that can reduce repetitive tasks, improve efficiency and simplify business operations.</p>
+          </article>
+          <article class="info-card" data-reveal>
+            <div class="num">03 / SOFTWARE</div>
+            <h2>Custom Software Development</h2>
+            <p>Purpose-built digital applications and software concepts designed around practical user and business requirements.</p>
+          </article>
+          <article class="info-card" data-reveal>
+            <div class="num">04 / AI INTEGRATION</div>
+            <h2>AI Integration Solutions</h2>
+            <p>Exploring ways to connect AI capabilities with digital products, applications and existing technology workflows.</p>
+          </article>
+          <article class="info-card" data-reveal>
+            <div class="num">05 / INNOVATION</div>
+            <h2>Technology Research</h2>
+            <p>Learning, experimenting and exploring emerging technologies to identify useful ideas and opportunities for future development.</p>
+          </article>
+        </div>
+
+        <div class="contact-panel" style="margin-top:clamp(44px,6vw,72px)" data-reveal>
+          <div>
+            <p class="kicker">Start a conversation</p>
+            <h2>Have an <em>idea?</em></h2>
+            <p class="lead">Let's explore what technology can make possible.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn-primary" href="index.html#contact">Contact TECHNORYN AI <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+            <a class="contact-email" href="mailto:technorynai@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg> technorynai@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    © 2026 TECHNORYN AI. All rights reserved.
+  <footer class="site-footer" id="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" aria-label="TECHNORYN AI — home">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 52 36" fill="currentColor"><path d="M0 0h52l-5 8H31L20 36h-10L21 8H6zM8 12h9l-3 7z"/></svg></span>
+            <span class="brand-name">TECHNORYN <em>AI</em></span>
+          </a>
+          <p>An independent, founder-led technology venture building AI-powered creative tools, intelligent software and thoughtful digital experiences.</p>
+          <p class="footer-tag">Building Intelligence. Engineering Tomorrow.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="projects.html">Projects</a>
+          <a href="index.html#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <a href="https://creator.technorynai.us.ci/" target="_blank" rel="noopener">Creator Studio ↗</a>
+          <a href="https://creator.technorynai.us.ci/writer.html" target="_blank" rel="noopener">AI Writer ↗</a>
+          <a href="https://creator.technorynai.us.ci/" target="_blank" rel="noopener">AI Image Creator ↗</a>
+          <a href="https://creator.technorynai.us.ci/" target="_blank" rel="noopener">AI Video Creator ↗</a>
+          <a href="https://creator.technorynai.us.ci/" target="_blank" rel="noopener">Thumbnail Maker ↗</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="about.html">Our story</a>
+          <a href="team.html">Team</a>
+          <a href="projects.html">Projects</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="mailto:technorynai@gmail.com">Contact</a>
+          <a href="https://github.com/technoai-founder/technoryn-ai-website" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> TECHNORYN AI. All rights reserved.</span>
+        <span>Ideas made real.</span>
+      </div>
+    </div>
   </footer>
 
+  <script src="assets/redesign/site.js" defer></script>
 </body>
 </html>
