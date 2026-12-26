@@ -181,6 +181,13 @@
   .btn svg{width:calc(18*var(--u));height:calc(18*var(--u));stroke-width:2.2}
   .btn.dark{width:calc(246*var(--u))}
   .btn.ghost{width:calc(206*var(--u));border:max(2px,calc(3*var(--u))) solid #fff;background:rgba(20,60,110,.8)}
+
+  /* Updated upper-section cloud preview: one clipped, continuously looping cloud layer. */
+  .cw{position:absolute;left:0;width:100%;overflow:hidden;pointer-events:none}
+  .cw.top{top:0;height:75.4%}
+  .cw.top .cl{top:0;height:100%;background-size:calc(1440*var(--u)) 132.6% !important;background-position:0 0}
+  .cw.top .cloudA{left:0;width:calc(2160*var(--u));background-image:var(--cloudA);animation-duration:55s}
+
 </style>
 <style>
 /* Footer and founder responsive presentation */
@@ -244,8 +251,8 @@
   <div class="sky"></div>
 
   <main class="stage" id="home">
-    <div class="artwrap"><div class="art" role="img" aria-label="Technoryn AI vending machine illustration">
-      <div class="l plate"></div><div class="l cl cloudA"></div><div class="l cl cloudB"></div><div class="l cl cloudC"></div><div class="l fore"></div>
+    <div class="artwrap"><div class="art" role="img" aria-label="Technoryn AI cloud artwork">
+      <div class="l plate"></div><div class="cw top"><div class="l cl cloudA"></div></div><div class="l fore"></div>
     </div></div>
     <div class="content">
       <div class="tag rise d1" data-fit="360" data-ls>BUILDING INTELLIGENCE. ENGINEERING TOMORROW.</div>
