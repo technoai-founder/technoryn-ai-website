@@ -104,7 +104,31 @@
     font-weight:300; font-size:calc(15.5*var(--u)); line-height:calc(19.5*var(--u));
     white-space:nowrap; color:rgba(255,255,255,.97); letter-spacing:.005em;
   }
-  .btns{ position:absolute; left:calc(46*var(--u)); top:calc(641*var(--u)); display:flex; gap:calc(18*var(--u)); }
+  /* Refined hero typography: the metallic gold treatment is intentionally limited to this text block. */
+  h1 .real{
+    background:linear-gradient(105deg,#fff1b8 0%,#d8a63d 24%,#fff3c4 48%,#b77b19 72%,#f7df9a 100%);
+    background-size:220% 100%;
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+    text-shadow:0 2px 18px rgba(189,137,42,.16);
+    animation:heroGoldShimmer 7s ease-in-out infinite;
+  }
+  @keyframes heroGoldShimmer{0%{background-position:100% 0}100%{background-position:0 0}}
+  .lead{
+    top:calc(565*var(--u));
+    font-size:calc(18*var(--u));
+    line-height:calc(23.5*var(--u));
+    font-weight:400;
+    letter-spacing:.006em;
+    color:rgba(255,255,255,.98);
+    text-shadow:0 2px 10px rgba(9,24,42,.38);
+  }
+  .lead-accent{
+    color:#ffe3a0;
+    font-weight:600;
+    text-shadow:0 1px 9px rgba(194,139,44,.3);
+  }
+  .btns{ position:absolute; left:calc(46*var(--u)); top:calc(662*var(--u)); display:flex; gap:calc(18*var(--u)); }
   .btn{
     display:inline-flex; align-items:center; justify-content:center; gap:calc(12*var(--u));
     height:calc(39*var(--u)); padding:0;
@@ -274,7 +298,7 @@
     <div class="content">
       <div class="tag rise d1" data-fit="360" data-ls>BUILDING INTELLIGENCE. ENGINEERING TOMORROW.</div>
       <h1 class="rise d2" data-fit="260">Ideas made<span class="real">real.</span></h1>
-      <p class="lead rise d3" data-fit="250">A next-generation AI company crafting<br>tools, experiences and solutions for<br>a smarter tomorrow.</p>
+      <p class="lead rise d3" data-fit="300">A <span class="lead-accent">next-generation AI company</span> crafting<br>tools, experiences and solutions for<br>a <span class="lead-accent">smarter tomorrow.</span></p>
       <div class="btns rise d4">
         <a class="btn dark" href="#projects"><span>Explore our work</span>
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
