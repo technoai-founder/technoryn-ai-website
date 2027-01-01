@@ -6,6 +6,7 @@ on:
     paths:
       - "python-migration/**"
       - ".github/workflows/python-worker-validation.yml"
+      - ".assetsignore"
   pull_request:
     paths:
       - "python-migration/**"
