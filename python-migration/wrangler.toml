@@ -2,3 +2,7 @@ name = "technoryn-website-python-migration"
 main = "src/entry.py"
 compatibility_date = "2026-12-01"
 compatibility_flags = ["python_workers"]
+
+[assets]
+directory = ".."
+binding = "ASSETS"
