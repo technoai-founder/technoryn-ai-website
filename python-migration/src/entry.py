@@ -12,7 +12,7 @@ class Default(WorkerEntrypoint):
             return Response.json(
                 {
                     "ok": True,
-                    "service": "SERVICE",
+                    "service": "technoryn-ai-website",
                     "runtime": "python-workers",
                     "stage": "isolated-migration",
                     "production": False,
