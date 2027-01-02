@@ -243,11 +243,40 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "TECHNORYN AI",
-    "url": "https://technorynai.us.ci/",
-    "logo": "https://technorynai.us.ci/technoryn-google-favicon-512.png",
-    "description": "Building Intelligence. Engineering Tomorrow."
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://technorynai.us.ci/#organization",
+        "name": "TECHNORYN AI",
+        "url": "https://technorynai.us.ci/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://technorynai.us.ci/technoryn-google-favicon-512.png"
+        },
+        "description": "Building Intelligence. Engineering Tomorrow.",
+        "founder": {
+          "@id": "https://technorynai.us.ci/#sreetej-m"
+        },
+        "sameAs": [
+          "https://www.instagram.com/technoryn_ai/",
+          "https://youtube.com/@technorynai2026"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://technorynai.us.ci/#sreetej-m",
+        "name": "Sreetej M.",
+        "jobTitle": "Founder & Chief Executive Officer",
+        "url": "https://technorynai.us.ci/#founder",
+        "image": "https://d2ol7oe51mr4n9.cloudfront.net/user_3NSuu6b0mqC5StJ1k808DKKqme9/e104f81c-3f70-4edc-b614-6198d5283376.png",
+        "worksFor": {
+          "@id": "https://technorynai.us.ci/#organization"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/sreetej-m-094029459/"
+        ]
+      }
+    ]
   }
   </script>
 </head>
